@@ -44,6 +44,38 @@ flowchart TB
     KML -.->|"P70 documents"| Persia1886
     KML -.->|"P70 documents"| Persia1890
     KML -.->|"P70 documents"| Persia1906
+
+    subgraph Photographs["Rabat-gur photograph selection"]
+        Selection["Project-curated selection<br/>E78 Collection"]
+        Production["Six photographic production events<br/>E12 Production"]
+        Photo0239["1026.0239<br/>E84 Information Carrier"]
+        Photo0240["1026.0240<br/>E84 Information Carrier"]
+        Photo0265["1026.0265<br/>E84 Information Carrier"]
+        Photo0266["1026.0266<br/>E84 Information Carrier"]
+        Photo0602["1026.0602<br/>E84 Information Carrier"]
+        Photo0647["1026.0647<br/>E84 Information Carrier"]
+        Selection -->|"P46 is composed of"| Photo0239
+        Selection -->|"P46 is composed of"| Photo0240
+        Selection -->|"P46 is composed of"| Photo0265
+        Selection -->|"P46 is composed of"| Photo0266
+        Selection -->|"P46 is composed of"| Photo0602
+        Selection -->|"P46 is composed of"| Photo0647
+        Production -->|"P108 has produced"| Photo0239
+        Production -->|"P108 has produced"| Photo0240
+        Production -->|"P108 has produced"| Photo0265
+        Production -->|"P108 has produced"| Photo0266
+        Production -->|"P108 has produced"| Photo0602
+        Production -->|"P108 has produced"| Photo0647
+    end
+
+    Hedin -->|"inverse P14"| Production
+    DigitalImages["Six catalogue web images<br/>CRMdig D1 Digital Object"]
+    Carlotta["Six Carlotta records<br/>E31 Documents"]
+    Carlotta -.->|"P70 documents"| Selection
+    Carlotta -.->|"P70 documents"| DigitalImages
+    DigitalImages -.->|"refers to, P67"| Site["Candidate site identification<br/>Rabat-gur / Robat-e Shur"]
+    PlannedManifest["Future Internet Archive IIIF Manifest<br/>CRMdig D1 · not yet created"]
+    PlannedManifest -.->|"future grouping"| DigitalImages
 ```
 
 ## Shared modelling conventions
@@ -80,7 +112,55 @@ The expedition year bounds express the full possible interval for each year, not
 
 Once an Iran itinerary is supported by sources, represent each evidenced movement as an `E9 Move`, using `P25 moved` for Hedin and `P27 moved from` / `P26 moved to` for the endpoints. Use a separate time-span for each leg only where the evidence supports that precision. Keep the expedition (`E7 Activity`), its movements, and field activities such as surveying or photography distinct; do not treat a map depicting a route as the route event itself.
 
-The map, drawings, photographs, and publications can then be added as separate information or physical objects, linked to the activities they document or result from. Any Internet Archive upload and IIIF link should be added only after the rights for that particular item are confirmed. The cited museum records have item-specific rights statements; a rights notice on one record does not automatically apply to its references or related objects.
+The photographs section below models six catalogue-selected objects and their production events. The map, drawings, and publications can be added as separate information or physical objects, linked to the activities they document or result from. Any Internet Archive upload and IIIF link should be added only after the rights for that particular item are confirmed. The cited museum records have item-specific rights statements; a rights notice on one record does not automatically apply to its references or related objects.
+
+## Rabat-gur photographs and digital resources
+
+Six Carlotta catalogue photographs are now represented individually as `E84 Information Carrier` objects, each with its own `E42 Identifier` containing the museum's image-archive number. Each is the output of a distinct `E12 Production` activity carried out by Hedin, without an unverified date. The submitted AAT type (`300046300`) is used as the photograph type; its Getty label should be checked before publication. Each catalogue record is an `E31 Document` that documents its physical photograph, production activity, and corresponding web-accessible digital image. Those digital images are modelled separately as CRMdig `D1 Digital Object` resources: they are not the glass-plate objects, and a digitisation event has not been inferred from the catalogue pages.
+
+| Carlotta image-archive number | Carlotta record | Catalogue description |
+|---|---|---|
+| `1026.0239` | [1543528](https://collections.smvk.se/carlotta-em/web/object/1543528) | *Rabat-gur (Coloured)* |
+| `1026.0240` | [1543529](https://collections.smvk.se/carlotta-em/web/object/1543529) | Caravanserai, arch seen at a distance |
+| `1026.0265` | [1543531](https://collections.smvk.se/carlotta-em/web/object/1543531) | Trade caravan ready to set out from Rabat-gur |
+| `1026.0266` | [1543532](https://collections.smvk.se/carlotta-em/web/object/1543532) | Caravanserai arch seen at close range |
+| `1026.0602` | [1559661](https://collections.smvk.se/carlotta-em/web/object/1559661) | Rabat-gur caravanserai |
+| `1026.0647` | [1543572](https://collections.smvk.se/carlotta-em/web/object/1543572) | Rabat-gur with the old caravanserai in the background |
+
+The six objects are grouped in an `E78 Collection` created for this case study; this does not assert that the museum or Hedin assembled them as a historical album. The candidate place is deliberately cautious: the catalogue spells the name “Rabat-gur” and at least one record places it in South Khorasan, while the proposed Wikidata match, [Robat-e Shur Caravanserai (Q138647507)](https://www.wikidata.org/wiki/Q138647507), gives the supplied matching coordinates but places it in Razavi Khorasan. “Rabat-gur” may reflect a transcription, transliteration, or local pronunciation reported to Hedin; the available sources do not establish which. The project preserves the catalogue spelling and records the potential identity as a note and reference, not as `owl:sameAs` or an unqualified identity. Razavi Khorasan is separately aligned to [Getty TGN 7564929](http://vocab.getty.edu/page/tgn/7564929); it is not asserted as the region for all six photographs.
+
+The Carlotta pages display a Public Domain Mark 1.0 and identify Sven Hedin's Foundation under media copyright; each record's rights and attribution details must be checked before reuse or Internet Archive upload. A rights notice on the catalogue page is not by itself permission to treat every derivative or related record as unrestricted.
+
+### IIIF / Internet Archive album scaffold
+
+No Internet Archive album or IIIF Manifest is asserted in the Turtle model: the catalogue records currently provide web images, not a IIIF collection. Once an upload has been made and its manifest and Canvas URLs are known, the following pattern can represent the digital Manifest and the per-photograph Canvases. Replace the example URLs and ensure the Manifest actually includes those Canvases before publishing the triples:
+
+```turtle
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.cidoc-crm.org/cidoc-crm/CRMdig/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/cidoc_crm_persian_heritage/entity/sven_hedin/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:robat_gur_iiif_manifest
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "IIIF Manifest for the Rabat-gur photograph selection"@en ;
+    rdfs:seeAlso <REPLACE_WITH_THE_INTERNET_ARCHIVE_MANIFEST_URL> ;
+    dcterms:hasPart
+        ex:iiif_canvas_1026_0239,
+        ex:iiif_canvas_1026_0240,
+        ex:iiif_canvas_1026_0265,
+        ex:iiif_canvas_1026_0266,
+        ex:iiif_canvas_1026_0602,
+        ex:iiif_canvas_1026_0647 .
+
+ex:iiif_canvas_1026_0239
+    a crmdig:D1_Digital_Object ;
+    rdfs:seeAlso <REPLACE_WITH_CANVAS_URL_FOR_1026_0239> ;
+    crm:P67_refers_to ex:photograph_1026_0239 .
+```
+
+Repeat the Canvas pattern for the other five identifiers. CRMdig `D1 Digital Object` describes the digital resources; the IIIF Presentation API provides the Manifest/Canvas structure. If digitisation provenance is later documented, add a sourced CRMdig digitisation activity and its input/output relations rather than inferring a process from the existence of image files.
 
 ## Book and future text enrichment
 
@@ -138,6 +218,10 @@ Keep the annotation separate from the resolved CRM entity: the annotation record
 - [Sven Hedin Foundation KML route file](https://svenhedinfoundation.org/wp-content/uploads//kml/exp_routes_v2.kml) — route visualization and Persia-related placemark labels.
 - [Swedish National Museums: Sven Hedin person record and references](https://collections.smvk.se/carlotta-vkm/web/object/1238679/REFERENCES/1441) — biographical summary and expedition date ranges.
 - [Swedish National Museums: second Central Asian expedition, 1899–1902](https://collections.smvk.se/carlotta-em/web/object/2778964/REFERENCES/6054449) — expedition description and itinerary; description includes a Wikipedia 2015 citation.
+- [Getty Thesaurus of Geographic Names: Razavi Khorasan (7564929)](http://vocab.getty.edu/page/tgn/7564929) — geographic authority alignment supplied for this case study.
+- [Wikidata: Robat-e Shur Caravanserai (Q138647507)](https://www.wikidata.org/wiki/Q138647507) — proposed candidate site match; its location and the Carlotta regional description require further reconciliation.
+- [Carlotta: photograph 1026.0239](https://collections.smvk.se/carlotta-em/web/object/1543528), [1026.0240](https://collections.smvk.se/carlotta-em/web/object/1543529), [1026.0265](https://collections.smvk.se/carlotta-em/web/object/1543531), [1026.0266](https://collections.smvk.se/carlotta-em/web/object/1543532), [1026.0602](https://collections.smvk.se/carlotta-em/web/object/1559661), and [1026.0647](https://collections.smvk.se/carlotta-em/web/object/1543572) — item identifiers, descriptions, and catalogue web images.
+- [CRMdig](https://www.cidoc-crm.org/crmdig/) — ontology for digital objects and digitisation provenance; the case study uses `D1 Digital Object` for catalogue web images and does not infer a digitisation event.
 - [CIDOC CRM periodic table](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E1) — visual exploration aid.
 
 ## Modelling status
