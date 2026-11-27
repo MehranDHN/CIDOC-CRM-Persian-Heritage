@@ -23,6 +23,44 @@ In the CIDOC CRM this is normally done with properties such as:
 
 The vocabulary term (or its URI) becomes the object of the property. This is one of the most direct ways the CRM participates in Linked Data.
 
+## How CRM/OWL and SKOS Fit Together
+
+These standards answer different questions:
+
+- **CIDOC CRM, commonly published as an OWL ontology**, defines classes for kinds of heritage entities and properties for relationships between them.
+- **SKOS** describes the controlled concepts used to classify those entities, and groups the concepts into schemes.
+- **RDF** is the graph format that lets the model link instances, properties, and vocabulary concepts.
+
+```mermaid
+flowchart LR
+    Activity["Expedition activity<br/>E7 Activity"]
+    Hedin["Sven Hedin<br/>E21 Person"]
+    Type["expedition<br/>E55 Type + SKOS Concept"]
+    Scheme["Project activity-type scheme<br/>SKOS ConceptScheme"]
+    Activity -->|"P14 carried out by<br/>object property"| Hedin
+    Activity -->|"P2 has type"| Type
+    Type -->|"skos:inScheme"| Scheme
+```
+
+In this example, the CRM class says what kind of entity the activity is. The `P2 has type` relationship points to a controlled SKOS concept that gives it a shared category. The concept can also be represented as CRM `E55 Type`, so the controlled term fits directly into a CRM graph.
+
+```turtle
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix ex: <https://example.org/cidoc_crm_persian_heritage/entity/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vocab: <https://example.org/cidoc_crm_persian_heritage/vocab/> .
+
+ex:expedition_001 a crm:E7_Activity ;
+    crm:P14_carried_out_by ex:sven_hedin ;
+    crm:P2_has_type vocab:expedition .
+
+vocab:expedition a crm:E55_Type, skos:Concept ;
+    skos:inScheme vocab:case_study_types ;
+    skos:prefLabel "expedition"@en .
+```
+
+An **OWL class** (for example `E7 Activity`) is not the same thing as a **SKOS concept** (for example the controlled term `expedition`). Likewise, an **object property** links resources, while a **datatype property** links a resource to a literal such as a date value. A property's domain and range describe the classes expected on either side; OWL uses them for semantic inference, while explicit validation rules require a validation approach such as SHACL.
+
 ## The Main Vocabularies in This Repository
 
 | Vocabulary | Full name / Provider | Best used for | Typical CRM property | Persian relevance |

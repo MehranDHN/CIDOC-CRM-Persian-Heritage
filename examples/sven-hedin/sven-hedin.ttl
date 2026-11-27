@@ -1,0 +1,179 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix ex: <https://example.org/cidoc_crm_persian_heritage/entity/sven_hedin/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vocab: <https://example.org/cidoc_crm_persian_heritage/vocab/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:sven_hedin
+    a crm:E21_Person ;
+    rdfs:label "Sven Hedin"@en ;
+    skos:exactMatch wd:Q154759 ;
+    crm:P1_is_identified_by ex:wikidata_identifier .
+
+ex:wikidata_identifier
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "Q154759" ;
+    crm:P2_has_type vocab:wikidata_identifier .
+
+ex:birth
+    a crm:E67_Birth ;
+    rdfs:label "Birth of Sven Hedin"@en ;
+    crm:P98_brought_into_life ex:sven_hedin ;
+    crm:P4_has_time-span ex:birth_timespan .
+
+ex:birth_timespan
+    a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "1865-02-19"^^xsd:date ;
+    crm:P82b_end_of_the_end "1865-02-19"^^xsd:date .
+
+ex:death
+    a crm:E69_Death ;
+    rdfs:label "Death of Sven Hedin"@en ;
+    crm:P100_was_death_of ex:sven_hedin ;
+    crm:P4_has_time-span ex:death_timespan .
+
+ex:death_timespan
+    a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "1952-11-26"^^xsd:date ;
+    crm:P82b_end_of_the_end "1952-11-26"^^xsd:date .
+
+ex:central_asia_expedition_1
+    a crm:E7_Activity ;
+    rdfs:label "First Central Asian expedition of Sven Hedin"@en ;
+    crm:P2_has_type vocab:expedition ;
+    crm:P14_carried_out_by ex:sven_hedin ;
+    crm:P4_has_time-span ex:central_asia_expedition_1_timespan .
+
+ex:central_asia_expedition_1_timespan
+    a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "1893-01-01"^^xsd:date ;
+    crm:P82b_end_of_the_end "1897-12-31"^^xsd:date .
+
+ex:central_asia_expedition_2
+    a crm:E7_Activity ;
+    rdfs:label "Second Central Asian expedition of Sven Hedin"@en ;
+    crm:P2_has_type vocab:expedition ;
+    crm:P14_carried_out_by ex:sven_hedin ;
+    crm:P4_has_time-span ex:central_asia_expedition_2_timespan .
+
+ex:central_asia_expedition_2_timespan
+    a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "1899-01-01"^^xsd:date ;
+    crm:P82b_end_of_the_end "1902-12-31"^^xsd:date .
+
+ex:central_asia_expedition_3
+    a crm:E7_Activity ;
+    rdfs:label "Third Central Asian expedition of Sven Hedin"@en ;
+    crm:P2_has_type vocab:expedition ;
+    crm:P14_carried_out_by ex:sven_hedin ;
+    crm:P4_has_time-span ex:central_asia_expedition_3_timespan ;
+    crm:P5_consists_of ex:persia_route_segment_1906 .
+
+ex:central_asia_expedition_3_timespan
+    a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "1905-01-01"^^xsd:date ;
+    crm:P82b_end_of_the_end "1909-12-31"^^xsd:date .
+
+ex:middle_east_journey_1916
+    a crm:E7_Activity ;
+    rdfs:label "Sven Hedin's 1916 journey to the Middle East"@en ;
+    crm:P2_has_type vocab:journey ;
+    crm:P14_carried_out_by ex:sven_hedin ;
+    crm:P4_has_time-span ex:middle_east_journey_1916_timespan .
+
+ex:middle_east_journey_1916_timespan
+    a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "1916-01-01"^^xsd:date ;
+    crm:P82b_end_of_the_end "1916-12-31"^^xsd:date .
+
+ex:persia_journey_1886
+    a crm:E7_Activity ;
+    rdfs:label "Hedin's 1886 Persia journey as represented in the Foundation KML"@en ;
+    crm:P2_has_type vocab:journey ;
+    crm:P14_carried_out_by ex:sven_hedin ;
+    crm:P4_has_time-span ex:persia_journey_1886_timespan .
+
+ex:persia_journey_1886_timespan
+    a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "1886-01-01"^^xsd:date ;
+    crm:P82b_end_of_the_end "1886-12-31"^^xsd:date .
+
+ex:persia_journey_1890_1891
+    a crm:E7_Activity ;
+    rdfs:label "Hedin's 1890-1891 journey with a route to Damavand in the Foundation KML"@en ;
+    crm:P2_has_type vocab:journey ;
+    crm:P14_carried_out_by ex:sven_hedin ;
+    crm:P4_has_time-span ex:persia_journey_1890_1891_timespan .
+
+ex:persia_journey_1890_1891_timespan
+    a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "1890-01-01"^^xsd:date ;
+    crm:P82b_end_of_the_end "1891-12-31"^^xsd:date .
+
+ex:persia_route_segment_1906
+    a crm:E7_Activity ;
+    rdfs:label "Persia route segment labelled 1906 in the Foundation KML"@en ;
+    crm:P2_has_type vocab:journey ;
+    crm:P14_carried_out_by ex:sven_hedin ;
+    crm:P4_has_time-span ex:persia_route_segment_1906_timespan .
+
+ex:persia_route_segment_1906_timespan
+    a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "1906-01-01"^^xsd:date ;
+    crm:P82b_end_of_the_end "1906-12-31"^^xsd:date .
+
+ex:wikidata_record
+    a crm:E31_Document ;
+    rdfs:label "Wikidata record for Sven Hedin"@en ;
+    rdfs:seeAlso <https://www.wikidata.org/wiki/Q154759> ;
+    crm:P70_documents ex:sven_hedin, ex:birth, ex:death .
+
+ex:carlotta_hedin_record
+    a crm:E31_Document ;
+    rdfs:label "Swedish National Museums record for Sven Hedin"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-vkm/web/object/1238679> ;
+    crm:P70_documents
+        ex:central_asia_expedition_1,
+        ex:central_asia_expedition_2,
+        ex:central_asia_expedition_3,
+        ex:middle_east_journey_1916 .
+
+ex:carlotta_second_expedition_record
+    a crm:E31_Document ;
+    rdfs:label "Swedish National Museums record for the second Central Asian expedition"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/2778964> ;
+    crm:P70_documents ex:central_asia_expedition_2 .
+
+ex:foundation_routes_kml
+    a crm:E31_Document ;
+    rdfs:label "Sven Hedin Foundation KML of expedition routes"@en ;
+    rdfs:seeAlso
+        <https://svenhedinfoundation.org/explore-hedins-expeditions-in-google-earth/>,
+        <https://svenhedinfoundation.org/wp-content/uploads//kml/exp_routes_v2.kml> ;
+    crm:P3_has_note "A cartographic route representation. Its route labels are treated as leads and should be corroborated before detailed itineraries are asserted."@en ;
+    crm:P70_documents
+        ex:central_asia_expedition_1,
+        ex:central_asia_expedition_2,
+        ex:central_asia_expedition_3,
+        ex:persia_journey_1886,
+        ex:persia_journey_1890_1891,
+        ex:persia_route_segment_1906 .
+
+ex:foundation_routes_page
+    a crm:E31_Document ;
+    rdfs:label "Sven Hedin Foundation expedition routes page"@en ;
+    rdfs:seeAlso <https://svenhedinfoundation.org/explore-hedins-expeditions-in-google-earth/> ;
+    crm:P70_documents ex:birth, ex:death .
+
+ex:through_asia_work
+    a crm:E73_Information_Object ;
+    rdfs:label "Through Asia"@en ;
+    crm:P3_has_note "Provisional work-level record. Verify the bibliographic identity, original title, languages, editions, and publication dates against catalog records before adding those claims."@en .
+
+ex:through_asia_creation
+    a crm:E65_Creation ;
+    rdfs:label "Creation of the work Through Asia"@en ;
+    crm:P14_carried_out_by ex:sven_hedin ;
+    crm:P94_has_created ex:through_asia_work .

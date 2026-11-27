@@ -15,24 +15,24 @@ This document collects practical starting points. Most concrete examples will la
 @prefix tgn: <http://vocab.getty.edu/tgn/> .
 @prefix wd:  <http://www.wikidata.org/entity/> .
 
-<http://example.org/object/manuscript-001> a crm:E22_Human-Made_Object ;
+<https://example.org/cidoc_crm_persian_heritage/entity/manuscript_001> a crm:E22_Human-Made_Object ;
     crm:P2_has_type aat:300026877 ;          # manuscript (example AAT term)
-    crm:P108_was_produced_by <http://example.org/event/production-001> .
+    crm:P108_was_produced_by <https://example.org/cidoc_crm_persian_heritage/event/production_001> .
 
-<http://example.org/event/production-001> a crm:E12_Production ;
+<https://example.org/cidoc_crm_persian_heritage/event/production_001> a crm:E12_Production ;
     crm:P7_took_place_at tgn:7000000 ;       # replace with real TGN place
     crm:P14_carried_out_by wd:Q000000 ;      # replace with real Wikidata person
-    crm:P4_has_time-span <http://example.org/timespan/1520s> .
+    crm:P4_has_time-span <https://example.org/cidoc_crm_persian_heritage/timespan/1520s> .
 ```
 
 ### Pattern B – Linking an Internet Archive IIIF Resource
 ```turtle
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 
-<http://example.org/object/manuscript-001> a crm:E22_Human-Made_Object ;
-    crm:P138_represents <http://example.org/digital/ia-manifest-001> .  # or a more precise surrogate property
+<https://example.org/cidoc_crm_persian_heritage/entity/manuscript_001> a crm:E22_Human-Made_Object ;
+    crm:P138_represents <https://example.org/cidoc_crm_persian_heritage/digital/ia_manifest_001> .  # or a more precise surrogate property
 
-<http://example.org/digital/ia-manifest-001> a crm:E73_Information_Object ;
+<https://example.org/cidoc_crm_persian_heritage/digital/ia_manifest_001> a crm:E73_Information_Object ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300264578> ;  # digital image (example)
     # Link to actual Internet Archive IIIF Manifest URL in documentation or via a dedicated property
     .
@@ -86,7 +86,7 @@ When you add a new example (especially one based on material from your other rep
 
 ## 5. How This Section Will Grow
 
-- Concrete Turtle files and full examples will be added from related repositories.
+- The [Sven Hedin case study](../examples/sven-hedin/README.md) is the first worked example, with a corresponding [Turtle model](../examples/sven-hedin/sven-hedin.ttl).
 - Bilingual (Persian/English) versions of key explanations can be introduced.
 - Additional patterns (ownership histories, architectural modification sequences, etc.) will be included as they are developed.
 - Validation shapes (SHACL) may be added later if lightweight quality control becomes useful.

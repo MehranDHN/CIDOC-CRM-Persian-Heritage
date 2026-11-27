@@ -1,0 +1,29 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vocab: <https://example.org/cidoc_crm_persian_heritage/vocab/> .
+
+vocab:case_study_types
+    a skos:ConceptScheme ;
+    skos:prefLabel "Persian heritage case study types"@en .
+
+vocab:expedition
+    a crm:E55_Type, skos:Concept ;
+    rdfs:label "expedition"@en ;
+    skos:definition "An expedition activity, as used in this project's case studies."@en ;
+    skos:inScheme vocab:case_study_types ;
+    skos:prefLabel "expedition"@en .
+
+vocab:journey
+    a crm:E55_Type, skos:Concept ;
+    rdfs:label "journey"@en ;
+    skos:definition "A journey activity, as used in this project's case studies."@en ;
+    skos:inScheme vocab:case_study_types ;
+    skos:prefLabel "journey"@en .
+
+vocab:wikidata_identifier
+    a crm:E55_Type, skos:Concept ;
+    rdfs:label "Wikidata identifier"@en ;
+    skos:definition "An identifier whose symbolic content is a Wikidata entity ID."@en ;
+    skos:inScheme vocab:case_study_types ;
+    skos:prefLabel "Wikidata identifier"@en .

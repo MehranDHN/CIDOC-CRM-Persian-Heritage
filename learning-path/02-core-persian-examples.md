@@ -81,6 +81,8 @@ E21 Person
 
 Wikidata and ULAN are natural places to align person records. Once the person is stably identified, all the events they participated in can be linked.
 
+The [Sven Hedin case study](../examples/sven-hedin/README.md) develops this pattern from a person record into separately modelled life events and expeditions, while documenting which route claims still need evidence.
+
 ## Pattern 4: An Iconographic Subject
 
 **Example**: A scene from the Shahnameh or a biblical/quranic narrative depicted in a Persian manuscript or wall painting.

@@ -1,7 +1,7 @@
 # Learn CIDOC CRM with Persian Cultural Heritage
 
 **Learning CIDOC CRM through Persian art, architecture, and history**  
-Object-oriented and event-based modelling with AAT, TGN, Iconclass, Wikidata, and Internet Archive IIIF.
+Beginner-friendly visual introductions to entities, events, RDF, CRM, OWL, SKOS, and linked cultural-heritage data.
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![CIDOC CRM](https://img.shields.io/badge/CIDOC-CRM%207.x-blue)](https://cidoc-crm.org/)
@@ -17,6 +17,7 @@ Most formal CIDOC CRM documentation and published examples remain strongly orien
 This repository provides a progressive learning path that:
 
 - Introduces the **object-oriented** and **event-centric** nature of the CIDOC CRM using concrete Persian examples.
+- Explains core Digital Humanities data concepts visually, without assuming prior RDF or ontology experience.
 - Treats **indexing and cataloguing** of Persian cultural heritage as the core practical goal.
 - Demonstrates systematic use of established controlled vocabularies (**AAT**, **TGN**, **Iconclass**) and **Wikidata** as a knowledge base.
 - Shows how the **Internet Archive** (especially its IIIF service) can serve as a low-barrier participation platform for making currently inaccessible or under-documented resources available and linked.
@@ -29,13 +30,13 @@ The materials are organised as a progressive path. Start here:
 
 | # | Document | Focus |
 |---|----------|-------|
-| **1** | [Object-Oriented and Event-Based Foundations](learning-path/01-object-oriented-and-event-based.md) | Persistent identity, why the CRM is event-centric, relation to Getty CONA/GVP and CRMdig |
+| **1** | [Object-Oriented and Event-Based Foundations](learning-path/01-object-oriented-and-event-based.md) | Visual introduction to entities, events, RDF triples, predicates, domain/range, OWL, and SKOS |
 | **2** | [Core Persian Heritage Patterns](learning-path/02-core-persian-examples.md) | Reusable patterns for manuscripts, architecture, persons, and iconography |
-| **3** | [Controlled Vocabularies and Linked Data](learning-path/03-controlled-vocabularies.md) | AAT, TGN, Iconclass, Wikidata, CONA — and how they create Linked Data links |
+| **3** | [Controlled Vocabularies and Linked Data](learning-path/03-controlled-vocabularies.md) | How CRM/OWL models and SKOS vocabularies work together with AAT, TGN, Iconclass, Wikidata, and CONA |
 | **4** | [Internet Archive and IIIF](learning-path/04-internet-archive-and-iiif.md) | Using IA + IIIF as a participation layer for digital surrogates |
 | **5** | [From Examples to Practice](learning-path/05-from-examples-to-practice.md) | Minimal Turtle patterns, SPARQL starters, and contribution checklist |
 
-Each section can be read independently, but they are designed to be followed in order. Concrete examples drawn from related repositories will be added over time.
+Each section can be read independently, but they are designed to be followed in order. The first worked example, the [Sven Hedin case study](examples/sven-hedin/README.md), applies the event-centric approach while distinguishing documented journeys from claims that still need route evidence.
 
 ## Repository Structure
 
@@ -49,7 +50,11 @@ CIDOC-CRM-Persian-Heritage/
 │   ├── 04-internet-archive-and-iiif.md
 │   └── 05-from-examples-to-practice.md
 ├── examples/
+│   └── sven-hedin/
+│       ├── README.md
+│       └── sven-hedin.ttl
 ├── controlled-vocabularies/
+│   └── case_study_types.ttl
 ├── internet-archive-iiif/
 ├── turtle/
 └── queries/
@@ -62,6 +67,10 @@ CIDOC-CRM-Persian-Heritage/
 - **Controlled vocabularies first**: Prefer AAT, TGN, Iconclass, and Wikidata over free-text strings whenever possible.
 - **Digital surrogates as first-class citizens**: IIIF Manifests and Canvases (especially from Internet Archive) are linked to the conceptual objects they represent.
 - **Minimal but expandable**: Start with a small, correct core and extend only when necessary.
+
+## Shared Model and URI Conventions
+
+All case studies use the CIDOC CRM as their common ontology. Reusable project terms are published as `E55 Type` concepts in the [shared case-study vocabulary](controlled-vocabularies/case_study_types.ttl), rather than being recreated inside each example. Project-controlled URI identifiers use underscores; official CRM and external authority URIs retain their canonical spelling. The `example.org` base used in the starter files is provisional and must be replaced with a project-controlled namespace before publication.
 
 ## Controlled Vocabularies
 
@@ -86,7 +95,7 @@ See the `internet-archive-iiif/` directory for details.
 
 1. Begin with [01 – Object-Oriented and Event-Based Foundations](learning-path/01-object-oriented-and-event-based.md).
 2. Continue through the learning path in order (documents 02–05).
-3. When ready, examine examples in the `examples/` and `turtle/` directories (added over time from related repositories).
+3. Examine the [Sven Hedin case study](examples/sven-hedin/README.md) and its [Turtle model](examples/sven-hedin/sven-hedin.ttl).
 4. Use the contribution checklist in document 05 if you wish to add material.
 
 ## Contributing
@@ -110,6 +119,9 @@ Please open an issue or pull request. When adding examples, prefer small, comple
 - [Wikidata](https://www.wikidata.org/)
 - [Internet Archive IIIF](https://archive.org/services/docs/api/iiif.html)
 - [IIIF Presentation API](https://iiif.io/api/presentation/3.0/)
+- [CIDOC CRM periodic table](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E1)
+- [OntoME CIDOC CRM version 7.1.3](https://ontome.net/namespace/188)
+- [Linked Art](https://linked.art/model/)
 
 ## License
 
