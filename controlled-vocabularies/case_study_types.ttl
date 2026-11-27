@@ -27,3 +27,154 @@ vocab:wikidata_identifier
     skos:definition "An identifier whose symbolic content is a Wikidata entity ID."@en ;
     skos:inScheme vocab:case_study_types ;
     skos:prefLabel "Wikidata identifier"@en .
+
+vocab:catalogue_identifier
+    a crm:E55_Type, skos:Concept ;
+    rdfs:label "Catalogue identifier"@en ;
+    skos:definition "An identifier assigned to an object in a catalogue or collection information system."@en ;
+    skos:inScheme vocab:case_study_types ;
+    skos:prefLabel "Catalogue identifier"@en .
+
+vocab:archival_identifier
+    a crm:E55_Type, skos:Concept ;
+    rdfs:label "Archival identifier"@en ;
+    skos:definition "An identifier assigned to an archival document, archival component, or archival series."@en ;
+    skos:inScheme vocab:case_study_types ;
+    skos:prefLabel "Archival identifier"@en .
+
+vocab:catalogue_describes
+    a crm:E55_Type, skos:Concept ;
+    rdfs:label "Catalogue describes"@en ;
+    skos:definition "A catalogue field states that one record or archival component describes another identified object."@en ;
+    skos:inScheme vocab:case_study_types ;
+    skos:prefLabel "Catalogue describes"@en .
+
+vocab:catalogue_related_to
+    a crm:E55_Type, skos:Concept ;
+    rdfs:label "Catalogue related to"@en ;
+    skos:definition "A catalogue states that two objects are related without specifying a narrower semantic relation."@en ;
+    skos:inScheme vocab:case_study_types ;
+    skos:prefLabel "Catalogue related to"@en .
+
+vocab:carlotta_motif_concepts
+    a skos:ConceptScheme ;
+    skos:prefLabel "Carlotta motif terms used in the Sven Hedin case study"@en ;
+    skos:note "Project cross-references to motif authorities linked from the Carlotta records; source labels are preserved."@en .
+
+vocab:motif_arch
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "valv"@sv ;
+    skos:altLabel "arch"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/26766344> .
+
+vocab:motif_alcove
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "alkov"@sv ;
+    skos:altLabel "alcove"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/25924028> .
+
+vocab:motif_baggage
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "packning"@sv ;
+    skos:altLabel "baggage"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/25979240> .
+
+vocab:motif_brick
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "tegel"@sv ;
+    skos:altLabel "brick"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/26765605> .
+
+vocab:motif_building
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "byggnad"@sv ;
+    skos:altLabel "building"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/25924109> .
+
+vocab:motif_camel
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "kamel"@sv ;
+    skos:altLabel "camel"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/26762229> .
+
+vocab:motif_caravan
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "karavan"@sv ;
+    skos:altLabel "caravan"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/26762284> .
+
+vocab:motif_caravanserai
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "karavanseraj"@sv ;
+    skos:altLabel "caravanserai"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/26762285> .
+
+vocab:motif_desert
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "öken"@sv ;
+    skos:altLabel "desert"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/26766799> .
+
+vocab:motif_dromedary
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "dromedar"@sv ;
+    skos:altLabel "dromedary"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/26760076> .
+
+vocab:motif_group_portrait
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "gruppbild"@sv ;
+    skos:altLabel "group portrait"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/25924233> .
+
+vocab:motif_headwear
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "huvudbonad"@sv ;
+    skos:altLabel "headwear"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/25979309> .
+
+vocab:motif_men
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "män"@sv ;
+    skos:altLabel "men"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/26154331> .
+
+vocab:motif_mountain
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "berg"@sv ;
+    skos:altLabel "mountain"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/25979673> .
+
+vocab:motif_saddle
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "sadel"@sv ;
+    skos:altLabel "saddle"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/26764581> .
+
+vocab:motif_sacks
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "säckar"@sv ;
+    skos:altLabel "sacks"@en ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/26765485> .
+
+vocab:motif_turban
+    a crm:E55_Type, skos:Concept ;
+    skos:prefLabel "turban"@sv ;
+    skos:inScheme vocab:carlotta_motif_concepts ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/26765917> .

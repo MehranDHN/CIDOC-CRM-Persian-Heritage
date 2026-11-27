@@ -2,11 +2,11 @@
 
 This is the first worked case study in the learning path. It starts with Sven Hedin as a persistent person, models documented life events and expeditions as events, and adds source-qualified Persia route activities from the Sven Hedin Foundation's KML. It also establishes a work-level scaffold for *Through Asia* so bibliographic detail and future text harvesting can be added without conflating the work, editions, scans, or extracted entities.
 
-![Sven Hedin](https://iiif.archive.org/image/iiif/3/arkivkopia.se-digmus-nm-NMA.0033027%2F032s8YmUMfi2.jpg/full/1700,/0/default.jpg)
+![Sven Hedin](https://iiif.archive.org/image/iiif/3/arkivkopia.se-digmus-nm-NMA.0033027%2F032s8YmUMfi2.jpg/full/900,/0/default.jpg)
 
 ## Selected model relationships
 
-This Mermaid diagram is a reading aid, not a complete graph export. The tree-like layout starts at Hedin, so person-to-event arrows are labelled as the inverse of the CRM properties; the 1906 route segment is nested under the expedition using `P5`. Dashed arrows show documentary evidence.
+This Mermaid diagram is a reading aid, not a complete graph export. The tree-like layout starts at Hedin, so person-to-event arrows are labelled as the inverse of the CRM properties; the 1906 route segment is nested under the expedition using `P5`. Dashed arrows show documentary evidence, while the register section separates its physical hierarchy from catalogue references.
 
 ```mermaid
 flowchart TB
@@ -71,16 +71,45 @@ flowchart TB
     Hedin -->|"inverse P14"| Production
     DigitalImages["Six catalogue web images<br/>CRMdig D1 Digital Object"]
     Carlotta["Six Carlotta records<br/>E31 Documents"]
+    Photo0239 -->|"P65 shows"| Visual0239["Visual content<br/>E36 Visual Item"]
+    Visual0239 -->|"P138 represents"| Motifs["Carlotta motif concepts<br/>E55 Type · SKOS"]
     Carlotta -.->|"P70 documents"| Selection
     Carlotta -.->|"P70 documents"| DigitalImages
     DigitalImages -.->|"refers to, P67"| Site["Candidate site identification<br/>Rabat-gur / Robat-e Shur"]
-    PlannedManifest["Future Internet Archive IIIF Manifest<br/>CRMdig D1 · not yet created"]
-    PlannedManifest -.->|"future grouping"| DigitalImages
+
+    subgraph Register["Register and nested references"]
+        RegisterCarrier["text-SHv1<br/>E84 Information Carrier"]
+        RegisterPage["text-SHv1.0039<br/>E84 Information Carrier"]
+        RegisterText["Register text<br/>E33 Linguistic Object"]
+        RegisterPageText["Page text<br/>E33 Linguistic Object"]
+        Entry["H.494 entry<br/>E33 Linguistic Object"]
+        PageRecord["Carlotta page record 4345287<br/>E31 Document"]
+        Assignment["21 catalogue-describes assignments<br/>E13 Attribute Assignment"]
+        RegisterManifest["Internet Archive IIIF Manifest<br/>CRMdig D1 · 74 canvases"]
+        Canvas39["Canvas 39<br/>CRMdig D1"]
+        RegisterCarrier -->|"P46 is composed of"| RegisterPage
+        RegisterCarrier -->|"P128 carries"| RegisterText
+        RegisterPage -->|"P128 carries"| RegisterPageText
+        RegisterText -->|"P106 is composed of"| RegisterPageText
+        RegisterPageText -->|"P106 is composed of"| Entry
+        Entry -->|"P67 refers to"| Photo0239
+        PageRecord -.->|"P70 documents"| RegisterPage
+        PageRecord -.->|"P70 documents"| Assignment
+        RegisterManifest -->|"IIIF contains"| Canvas39
+        Canvas39 -.->|"refers to, P67"| RegisterPage
+    end
+
+    Drawing["Drawing onr;0005<br/>E84 Information Carrier"]
+    DrawingLink["Carlotta 'related to'<br/>E13 Attribute Assignment"]
+    Drawing -->|"P65 shows"| DrawingVisual["Drawing visual content<br/>E36 Visual Item"]
+    DrawingLink -->|"P140 assigned subject"| Drawing
+    DrawingLink -->|"P140 subject / P141 target"| Photo0239
+    DrawingLink -.->|"documented by"| DrawingRecord["Carlotta record 25768363<br/>E31 Document"]
 ```
 
 ## Shared modelling conventions
 
-CIDOC CRM is the common ontology across case studies. Reuse shared project terms from [`case_study_types.ttl`](../../controlled-vocabularies/case_study_types.ttl) with `P2 has type`; do not create a duplicate local "journey" or "expedition" type in each case study. Project-minted URI identifiers use underscores. Canonical CRM, Wikidata, and other external URIs must not be rewritten.
+CIDOC CRM is the common ontology across case studies. Reuse shared project terms from [`case_study_types.ttl`](../../controlled-vocabularies/case_study_types.ttl) with `P2 has type`; do not create a duplicate local "journey" or "expedition" type in each case study. The Carlotta motif terms are also defined there as shared, bilingual SKOS concepts and retain links to their source authorities. Project-minted URI identifiers use underscores. Canonical CRM, Wikidata, and other external URIs must not be rewritten.
 
 ## Scope and evidence
 
@@ -112,7 +141,7 @@ The expedition year bounds express the full possible interval for each year, not
 
 Once an Iran itinerary is supported by sources, represent each evidenced movement as an `E9 Move`, using `P25 moved` for Hedin and `P27 moved from` / `P26 moved to` for the endpoints. Use a separate time-span for each leg only where the evidence supports that precision. Keep the expedition (`E7 Activity`), its movements, and field activities such as surveying or photography distinct; do not treat a map depicting a route as the route event itself.
 
-The photographs section below models six catalogue-selected objects and their production events. The map, drawings, and publications can be added as separate information or physical objects, linked to the activities they document or result from. Any Internet Archive upload and IIIF link should be added only after the rights for that particular item are confirmed. The cited museum records have item-specific rights statements; a rights notice on one record does not automatically apply to its references or related objects.
+The photographs section below models six catalogue-selected objects and their production events. It also distinguishes each photograph's physical carrier from its visual content and catalogue-supplied motifs. The drawing `onr;0005` is modelled as a separate object: Carlotta says it is "related to" photograph `1026.0239`, but does not state that it was copied or colored from that photograph. The map, drawings, and publications remain separate resources, linked only where evidence supports a relation.
 
 ## Rabat-gur photographs and digital resources
 
@@ -131,9 +160,21 @@ The six objects are grouped in an `E78 Collection` created for this case study; 
 
 The Carlotta pages display a Public Domain Mark 1.0 and identify Sven Hedin's Foundation under media copyright; each record's rights and attribution details must be checked before reuse or Internet Archive upload. A rights notice on the catalogue page is not by itself permission to treat every derivative or related record as unrestricted.
 
-### IIIF / Internet Archive album scaffold
+### Register, page, entries, and catalogue references
 
-No Internet Archive album or IIIF Manifest is asserted in the Turtle model: the catalogue records currently provide web images, not a IIIF collection. Once an upload has been made and its manifest and Canvas URLs are known, the following pattern can represent the digital Manifest and the per-photograph Canvases. Replace the example URLs and ensure the Manifest actually includes those Canvases before publishing the triples:
+The archival register `text-SHv1` is an `E84 Information Carrier`; its page `text-SHv1.0039` is a physical part (`P46`). Their carried texts and the entry on the page are separate `E33 Linguistic Object` instances, linked by symbolic composition (`P106`). The entry "494 Karavanseraj Rabat-gur" refers to photograph `1026.0239` (`P67`), and the photograph retains three distinct identifiers: image-archive number `1026.0239`, prior identifier `1021.III.0239`, and Hedin slide number `H.494`. The catalogue cautions that slide numbers and print numbers belong to different sequences.
+
+Carlotta page record `4345287` links to 21 image records through its `Bildarkivnummer - Beskriver` field. These are represented as source-qualified `E13 Attribute Assignment` instances typed `catalogue_describes`, not as physical containment. The 21 linked catalogue identifiers are:
+
+`1026.0231`, `1026.0239`, `1026.0267`, `1026.0269`, `1026.0271`, `1026.0272`, `1026.0273`, `1026.0274`, `1026.0276`, `1026.0278`, `1026.0281`, `1026.0284`, `1026.0285`, `1026.0286`, `1026.0287`, `1026.0288`, `1026.0290`, `1026.0291`, `1026.0301`, `1026.0304`, and `1026.2380`.
+
+The Internet Archive item has an existing IIIF Presentation 3 Manifest with 74 canvases. In this model, the item, Manifest, PDF, OCR text, and Canvas 39 are separate CRMdig `D1 Digital Object` resources referring to the register, its text, or the identified page. The Manifest is for the register scan—not an album of the 21 photographs—and Canvas 39 is linked to page `text-SHv1.0039` based on the matching page numbering. This Canvas-page alignment is a useful machine-readable hypothesis, not a claim that the digital Canvas and physical page are the same thing.
+
+Rights are kept source-specific: Internet Archive reports CC0 1.0 for its digitized item, while Carlotta's scan page shows CC BY-NC-ND 4.0. Neither statement is inherited by the other resource or by the underlying physical photographs; verify rights for every object and derivative before reuse.
+
+### Future IIIF scaffold for the six photographs
+
+The existing Manifest above is for the register and does not contain the six photograph access images. If a separate Internet Archive photo album is later created and its rights are confirmed, the following pattern can model that independent Manifest and its per-photograph Canvases. Replace the example URLs and ensure the Manifest actually includes those Canvases before publishing the triples:
 
 ```turtle
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
@@ -144,7 +185,7 @@ No Internet Archive album or IIIF Manifest is asserted in the Turtle model: the 
 
 ex:robat_gur_iiif_manifest
     a crmdig:D1_Digital_Object ;
-    rdfs:label "IIIF Manifest for the Rabat-gur photograph selection"@en ;
+    rdfs:label "Future IIIF Manifest for the Rabat-gur photograph selection"@en ;
     rdfs:seeAlso <REPLACE_WITH_THE_INTERNET_ARCHIVE_MANIFEST_URL> ;
     dcterms:hasPart
         ex:iiif_canvas_1026_0239,

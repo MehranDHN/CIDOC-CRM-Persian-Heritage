@@ -387,3 +387,862 @@ ex:digital_image_1026_0647
     rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543572> ;
     crm:P67_refers_to ex:robat_gur_place ;
     crm:P3_has_note "Digital access image exposed by the catalogue record; no digitisation event or IIIF manifest is asserted."@en .
+
+ex:photograph_1026_0239
+    crm:P65_shows_visual_item ex:visual_item_1026_0239 .
+
+ex:photograph_1026_0240
+    crm:P65_shows_visual_item ex:visual_item_1026_0240 .
+
+ex:photograph_1026_0265
+    crm:P65_shows_visual_item ex:visual_item_1026_0265 .
+
+ex:photograph_1026_0266
+    crm:P65_shows_visual_item ex:visual_item_1026_0266 .
+
+ex:photograph_1026_0602
+    crm:P65_shows_visual_item ex:visual_item_1026_0602 .
+
+ex:photograph_1026_0647
+    crm:P65_shows_visual_item ex:visual_item_1026_0647 .
+
+ex:identifier_1026_0239
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:identifier_1026_0240
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:identifier_1026_0265
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:identifier_1026_0266
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:identifier_1026_0602
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:identifier_1026_0647
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_production_1026_0239
+    crm:P4_has_time-span ex:photograph_1026_0239_timespan ;
+    crm:P7_took_place_at ex:robat_gur_place ;
+    crm:P9_consists_of ex:photograph_1026_0239_creation .
+
+ex:photograph_1026_0239_timespan
+    a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "1906-02-25"^^xsd:date ;
+    crm:P82b_end_of_the_end "1906-02-26"^^xsd:date ;
+    crm:P3_has_note "Carlotta records the photodate as 1906-02-25 with an uncertainty marker and gives 1906-02-26 as the upper date."@en .
+
+ex:photograph_1026_0239_creation
+    a crm:E65_Creation ;
+    rdfs:label "Creation of the visual image in photograph 1026.0239"@en ;
+    crm:P14_carried_out_by ex:sven_hedin ;
+    crm:P4_has_time-span ex:photograph_1026_0239_timespan ;
+    crm:P7_took_place_at ex:robat_gur_place ;
+    crm:P94_has_created ex:visual_item_1026_0239 .
+
+ex:photograph_production_1026_0239
+    crm:P9_consists_of ex:photograph_1026_0239_creation .
+
+ex:central_asia_expedition_3
+    crm:P9_consists_of
+        ex:photograph_production_1026_0239,
+        ex:photograph_production_1026_0265 .
+
+ex:photograph_production_1026_0265
+    crm:P7_took_place_at ex:robat_gur_place .
+
+ex:photograph_production_1026_0266
+    crm:P7_took_place_at ex:robat_gur_place .
+
+ex:photograph_production_1026_0602
+    crm:P7_took_place_at ex:robat_gur_place .
+
+ex:photograph_production_1026_0647
+    crm:P7_took_place_at ex:robat_gur_place .
+
+ex:visual_item_1026_0239
+    a crm:E36_Visual_Item ;
+    rdfs:label "Visual content of photograph 1026.0239"@en ;
+    crm:P138_represents
+        ex:robat_gur_place,
+        vocab:motif_arch,
+        vocab:motif_baggage,
+        vocab:motif_brick,
+        vocab:motif_building,
+        vocab:motif_camel,
+        vocab:motif_caravanserai,
+        vocab:motif_men,
+        vocab:motif_mountain,
+        vocab:motif_saddle,
+        vocab:motif_sacks,
+        vocab:motif_turban .
+
+ex:visual_item_1026_0240
+    a crm:E36_Visual_Item ;
+    rdfs:label "Visual content of photograph 1026.0240"@en ;
+    crm:P138_represents
+        ex:robat_gur_place,
+        vocab:motif_arch,
+        vocab:motif_baggage,
+        vocab:motif_brick,
+        vocab:motif_building,
+        vocab:motif_camel,
+        vocab:motif_caravanserai,
+        vocab:motif_men,
+        vocab:motif_saddle,
+        vocab:motif_sacks .
+
+ex:visual_item_1026_0265
+    a crm:E36_Visual_Item ;
+    rdfs:label "Visual content of photograph 1026.0265"@en ;
+    crm:P138_represents
+        ex:robat_gur_place,
+        vocab:motif_caravan .
+
+ex:visual_item_1026_0266
+    a crm:E36_Visual_Item ;
+    rdfs:label "Visual content of photograph 1026.0266"@en ;
+    crm:P138_represents
+        ex:robat_gur_place,
+        vocab:motif_arch,
+        vocab:motif_baggage,
+        vocab:motif_brick,
+        vocab:motif_building,
+        vocab:motif_camel,
+        vocab:motif_caravanserai,
+        vocab:motif_headwear,
+        vocab:motif_men,
+        vocab:motif_saddle,
+        vocab:motif_sacks,
+        vocab:motif_turban .
+
+ex:visual_item_1026_0602
+    a crm:E36_Visual_Item ;
+    rdfs:label "Visual content of photograph 1026.0602"@en ;
+    crm:P138_represents
+        ex:robat_gur_place,
+        vocab:motif_alcove,
+        vocab:motif_arch,
+        vocab:motif_baggage,
+        vocab:motif_camel,
+        vocab:motif_caravanserai,
+        vocab:motif_group_portrait .
+
+ex:visual_item_1026_0647
+    a crm:E36_Visual_Item ;
+    rdfs:label "Visual content of photograph 1026.0647"@en ;
+    crm:P138_represents
+        ex:robat_gur_place,
+        vocab:motif_arch,
+        vocab:motif_baggage,
+        vocab:motif_camel,
+        vocab:motif_caravanserai,
+        vocab:motif_desert,
+        vocab:motif_dromedary .
+
+ex:visual_item_drawing_onr_0005
+    a crm:E36_Visual_Item ;
+    rdfs:label "Visual content of drawing onr;0005"@en ;
+    crm:P138_represents
+        ex:robat_gur_place,
+        vocab:motif_building,
+        vocab:motif_camel,
+        vocab:motif_caravanserai,
+        vocab:motif_men .
+
+ex:drawing_onr_0005
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Drawing onr;0005: caravanserai with two men and a camel"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/25768363> ;
+    crm:P1_is_identified_by ex:identifier_onr_0005 ;
+    crm:P2_has_type <https://collections.smvk.se/carlotta-em/web/object/26154352> ;
+    crm:P65_shows_visual_item ex:visual_item_drawing_onr_0005 ;
+    crm:P3_has_note "Carlotta describes this as a drawing and links it to photograph 1026.0239. The source does not establish that it is a colorized copy or was derived from that photograph."@en .
+
+ex:identifier_onr_0005
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "onr;0005" ;
+    crm:P2_has_type vocab:archival_identifier .
+
+ex:drawing_production_onr_0005
+    a crm:E12_Production ;
+    rdfs:label "Production of drawing onr;0005"@en ;
+    crm:P14_carried_out_by ex:sven_hedin ;
+    crm:P4_has_time-span ex:drawing_production_onr_0005_timespan ;
+    crm:P108_has_produced ex:drawing_onr_0005 ;
+    crm:P9_consists_of ex:drawing_creation_onr_0005 .
+
+ex:drawing_creation_onr_0005
+    a crm:E65_Creation ;
+    rdfs:label "Creation of the visual content of drawing onr;0005"@en ;
+    crm:P14_carried_out_by ex:sven_hedin ;
+    crm:P4_has_time-span ex:drawing_production_onr_0005_timespan ;
+    crm:P94_has_created ex:visual_item_drawing_onr_0005 .
+
+ex:drawing_production_onr_0005_timespan
+    a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "1905-01-01"^^xsd:date ;
+    crm:P82b_end_of_the_end "1908-12-31"^^xsd:date .
+
+ex:carlotta_drawing_photo_association
+    a crm:E13_Attribute_Assignment ;
+    rdfs:label "Carlotta association of drawing onr;0005 with photograph 1026.0239"@en ;
+    crm:P140_assigned_attribute_to ex:drawing_onr_0005 ;
+    crm:P141_assigned ex:photograph_1026_0239 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_related_to .
+
+ex:carlotta_drawing_record_25768363
+    a crm:E31_Document ;
+    rdfs:label "Carlotta catalogue record for drawing onr;0005"@en ;
+    rdfs:seeAlso
+        <https://collections.smvk.se/carlotta-em/web/object/25768363>,
+        <http://kulturarvsdata.se/SMVK-EM/objekt/25768363>,
+        <http://www.kringla.nu/kringla/objekt?referens=SMVK-EM%2Fobjekt%2F25768363> ;
+    crm:P70_documents
+        ex:drawing_onr_0005,
+        ex:drawing_production_onr_0005,
+        ex:carlotta_drawing_photo_association .
+
+ex:carlotta_catalogue_card_25768190
+    a crm:E31_Document ;
+    rdfs:label "Carlotta catalogue card for reproductions of Hedin's drawings"@en ;
+    rdfs:seeAlso
+        <https://collections.smvk.se/carlotta-em/web/object/25768190>,
+        <http://kulturarvsdata.se/SMVK-EM/arkiv/25768190>,
+        <http://www.kringla.nu/kringla/objekt?referens=SMVK-EM%2Farkiv%2F25768190> ;
+    crm:P70_documents ex:photograph_1026_0239, ex:drawing_onr_0005 .
+
+ex:carlotta_photo_1543528
+    rdfs:seeAlso
+        <http://kulturarvsdata.se/SMVK-EM/fotografi/1543528>,
+        <http://www.kringla.nu/kringla/objekt?referens=SMVK-EM%2Ffotografi%2F1543528> ;
+    crm:P70_documents
+        ex:visual_item_1026_0239,
+        vocab:motif_arch,
+        vocab:motif_baggage,
+        vocab:motif_brick,
+        vocab:motif_building,
+        vocab:motif_camel,
+        vocab:motif_caravanserai,
+        vocab:motif_men,
+        vocab:motif_mountain,
+        vocab:motif_saddle,
+        vocab:motif_sacks,
+        vocab:motif_turban .
+
+ex:carlotta_photo_1543529
+    rdfs:seeAlso
+        <http://kulturarvsdata.se/SMVK-EM/fotografi/1543529>,
+        <http://www.kringla.nu/kringla/objekt?referens=SMVK-EM%2Ffotografi%2F1543529> ;
+    crm:P70_documents
+        ex:visual_item_1026_0240,
+        vocab:motif_arch,
+        vocab:motif_baggage,
+        vocab:motif_brick,
+        vocab:motif_building,
+        vocab:motif_camel,
+        vocab:motif_caravanserai,
+        vocab:motif_men,
+        vocab:motif_saddle,
+        vocab:motif_sacks .
+
+ex:carlotta_photo_1543531
+    rdfs:seeAlso
+        <http://kulturarvsdata.se/SMVK-EM/fotografi/1543531>,
+        <http://www.kringla.nu/kringla/objekt?referens=SMVK-EM%2Ffotografi%2F1543531> ;
+    crm:P70_documents ex:visual_item_1026_0265, vocab:motif_caravan .
+
+ex:carlotta_photo_1543532
+    rdfs:seeAlso
+        <http://kulturarvsdata.se/SMVK-EM/fotografi/1543532>,
+        <http://www.kringla.nu/kringla/objekt?referens=SMVK-EM%2Ffotografi%2F1543532> ;
+    crm:P70_documents
+        ex:visual_item_1026_0266,
+        vocab:motif_arch,
+        vocab:motif_baggage,
+        vocab:motif_brick,
+        vocab:motif_building,
+        vocab:motif_camel,
+        vocab:motif_caravanserai,
+        vocab:motif_headwear,
+        vocab:motif_men,
+        vocab:motif_saddle,
+        vocab:motif_sacks,
+        vocab:motif_turban .
+
+ex:carlotta_photo_1559661
+    rdfs:seeAlso
+        <http://kulturarvsdata.se/SMVK-EM/fotografi/1559661>,
+        <http://www.kringla.nu/kringla/objekt?referens=SMVK-EM%2Ffotografi%2F1559661> ;
+    crm:P70_documents
+        ex:visual_item_1026_0602,
+        vocab:motif_alcove,
+        vocab:motif_arch,
+        vocab:motif_baggage,
+        vocab:motif_camel,
+        vocab:motif_caravanserai,
+        vocab:motif_group_portrait .
+
+ex:carlotta_photo_1543572
+    rdfs:seeAlso
+        <http://kulturarvsdata.se/SMVK-EM/fotografi/1543572>,
+        <http://www.kringla.nu/kringla/objekt?referens=SMVK-EM%2Ffotografi%2F1543572> ;
+    crm:P70_documents
+        ex:visual_item_1026_0647,
+        vocab:motif_arch,
+        vocab:motif_baggage,
+        vocab:motif_camel,
+        vocab:motif_caravanserai,
+        vocab:motif_desert,
+        vocab:motif_dromedary .
+
+ex:slide_register
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Register of Sven Hedin's skioptikon images, text-SHv1"@en ;
+    crm:P1_is_identified_by ex:identifier_text_shv1 ;
+    crm:P46_is_composed_of ex:register_page_0039 ;
+    crm:P128_carries ex:register_text .
+
+ex:identifier_text_shv1
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "text-SHv1" ;
+    crm:P2_has_type vocab:archival_identifier .
+
+ex:register_page_0039
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Register page text-SHv1.0039"@en ;
+    crm:P1_is_identified_by ex:identifier_text_shv1_0039 ;
+    crm:P46i_forms_part_of ex:slide_register ;
+    crm:P128_carries ex:register_text_page_0039 .
+
+ex:identifier_text_shv1_0039
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "text-SHv1.0039" ;
+    crm:P2_has_type vocab:archival_identifier .
+
+ex:register_text
+    a crm:E33_Linguistic_Object ;
+    rdfs:label "Text of register text-SHv1"@en ;
+    crm:P106_is_composed_of ex:register_text_page_0039 .
+
+ex:register_text_page_0039
+    a crm:E33_Linguistic_Object ;
+    rdfs:label "Text of register page text-SHv1.0039"@en ;
+    crm:P106_is_composed_of ex:register_entry_h_494 .
+
+ex:register_entry_h_494
+    a crm:E33_Linguistic_Object ;
+    rdfs:label "Register entry H.494: caravanserai at Rabat-gur"@en ;
+    crm:P190_has_symbolic_content "494 Karavanseraj Rabat-gur"@sv ;
+    crm:P67_refers_to ex:photograph_1026_0239 .
+
+ex:photograph_1026_0239
+    crm:P1_is_identified_by
+        ex:identifier_h_494,
+        ex:identifier_1021_III_0239,
+        ex:identifier_olti_71 .
+
+ex:identifier_h_494
+    a crm:E42_Identifier ;
+    rdfs:label "Hedin slide number H.494"@en ;
+    crm:P190_has_symbolic_content "H.494" ;
+    crm:P2_has_type vocab:archival_identifier .
+
+ex:identifier_1021_III_0239
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1021.III.0239" ;
+    crm:P2_has_type vocab:archival_identifier .
+
+ex:identifier_olti_71
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "OLTI:71" ;
+    crm:P2_has_type vocab:archival_identifier .
+
+ex:carl_hedin
+    a crm:E21_Person ;
+    rdfs:label "Carl Hedin (Sven Hedin's brother)"@en .
+
+ex:register_production
+    a crm:E12_Production ;
+    rdfs:label "Production of register text-SHv1"@en ;
+    crm:P14_carried_out_by ex:carl_hedin ;
+    crm:P4_has_time-span ex:register_production_timespan ;
+    crm:P108_has_produced ex:slide_register .
+
+ex:register_production_timespan
+    a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "1937-01-01"^^xsd:date ;
+    crm:P82b_end_of_the_end "1937-12-31"^^xsd:date .
+
+ex:carlotta_register_record_4345113
+    a crm:E31_Document ;
+    rdfs:label "Carlotta catalogue record for register text-SHv1"@en ;
+    rdfs:seeAlso
+        <https://collections.smvk.se/carlotta-em/web/object/4345113>,
+        <http://kulturarvsdata.se/SMVK-EM/arkiv/4345113>,
+        <http://www.kringla.nu/kringla/objekt?referens=SMVK-EM%2Farkiv%2F4345113> ;
+    crm:P70_documents ex:slide_register, ex:register_production ;
+    crm:P3_has_note "The catalogue describes the register as compiled by Sven Hedin's brother Carl in 1937. It also warns that the Hedin skioptikon-number sequence differs from the print-number sequence."@en .
+
+ex:carlotta_register_page_record_4345287
+    a crm:E31_Document ;
+    rdfs:label "Carlotta catalogue record for register page text-SHv1.0039"@en ;
+    rdfs:seeAlso
+        <https://collections.smvk.se/carlotta-em/web/object/4345287>,
+        <http://kulturarvsdata.se/SMVK-EM/arkiv/4345287>,
+        <http://www.kringla.nu/kringla/objekt?referens=SMVK-EM%2Farkiv%2F4345287> ;
+    crm:P70_documents
+        ex:register_page_0039,
+        ex:register_text_page_0039,
+        ex:register_entry_h_494 ;
+    crm:P3_has_note "The Carlotta field 'Arkivdokument - ingår i' places this archival page in text-SHv1. The 'Bildarkivnummer - Beskriver' field links this page record to 21 image records; these are catalogue description/reference links, not physical components of the page."@en .
+
+ex:register_page_describes_1026_0231
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0231 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0239
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0239 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0267
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0267 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0269
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0269 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0271
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0271 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0272
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0272 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0273
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0273 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0274
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0274 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0276
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0276 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0278
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0278 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0281
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0281 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0284
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0284 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0285
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0285 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0286
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0286 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0287
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0287 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0288
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0288 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0290
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0290 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0291
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0291 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0301
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0301 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_0304
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_0304 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:register_page_describes_1026_2380
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to ex:register_page_0039 ;
+    crm:P141_assigned ex:photograph_1026_2380 ;
+    crm:P177_assigned_property_of_type vocab:catalogue_describes .
+
+ex:carlotta_register_page_record_4345287
+    crm:P70_documents
+        ex:register_page_describes_1026_0231,
+        ex:register_page_describes_1026_0239,
+        ex:register_page_describes_1026_0267,
+        ex:register_page_describes_1026_0269,
+        ex:register_page_describes_1026_0271,
+        ex:register_page_describes_1026_0272,
+        ex:register_page_describes_1026_0273,
+        ex:register_page_describes_1026_0274,
+        ex:register_page_describes_1026_0276,
+        ex:register_page_describes_1026_0278,
+        ex:register_page_describes_1026_0281,
+        ex:register_page_describes_1026_0284,
+        ex:register_page_describes_1026_0285,
+        ex:register_page_describes_1026_0286,
+        ex:register_page_describes_1026_0287,
+        ex:register_page_describes_1026_0288,
+        ex:register_page_describes_1026_0290,
+        ex:register_page_describes_1026_0291,
+        ex:register_page_describes_1026_0301,
+        ex:register_page_describes_1026_0304,
+        ex:register_page_describes_1026_2380 .
+
+ex:photograph_1026_0231
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0231"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1526583> ;
+    crm:P1_is_identified_by ex:identifier_1026_0231 .
+
+ex:identifier_1026_0231
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0231" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0267
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0267"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543533> ;
+    crm:P1_is_identified_by ex:identifier_1026_0267 .
+
+ex:identifier_1026_0267
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0267" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0269
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0269"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543534> ;
+    crm:P1_is_identified_by ex:identifier_1026_0269 .
+
+ex:identifier_1026_0269
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0269" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0271
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0271"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543536> ;
+    crm:P1_is_identified_by ex:identifier_1026_0271 .
+
+ex:identifier_1026_0271
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0271" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0272
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0272"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543537> ;
+    crm:P1_is_identified_by ex:identifier_1026_0272 .
+
+ex:identifier_1026_0272
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0272" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0273
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0273"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/4287960> ;
+    crm:P1_is_identified_by ex:identifier_1026_0273 .
+
+ex:identifier_1026_0273
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0273" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0274
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0274"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543538> ;
+    crm:P1_is_identified_by ex:identifier_1026_0274 .
+
+ex:identifier_1026_0274
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0274" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0276
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0276"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543539> ;
+    crm:P1_is_identified_by ex:identifier_1026_0276 .
+
+ex:identifier_1026_0276
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0276" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0278
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0278"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1526584> ;
+    crm:P1_is_identified_by ex:identifier_1026_0278 .
+
+ex:identifier_1026_0278
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0278" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0281
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0281"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543543> ;
+    crm:P1_is_identified_by ex:identifier_1026_0281 .
+
+ex:identifier_1026_0281
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0281" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0284
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0284"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/4288000> ;
+    crm:P1_is_identified_by ex:identifier_1026_0284 .
+
+ex:identifier_1026_0284
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0284" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0285
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0285"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1526585> ;
+    crm:P1_is_identified_by ex:identifier_1026_0285 .
+
+ex:identifier_1026_0285
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0285" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0286
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0286"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543546> ;
+    crm:P1_is_identified_by ex:identifier_1026_0286 .
+
+ex:identifier_1026_0286
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0286" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0287
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0287"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543547> ;
+    crm:P1_is_identified_by ex:identifier_1026_0287 .
+
+ex:identifier_1026_0287
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0287" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0288
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0288"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543548> ;
+    crm:P1_is_identified_by ex:identifier_1026_0288 .
+
+ex:identifier_1026_0288
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0288" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0290
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0290"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543549> ;
+    crm:P1_is_identified_by ex:identifier_1026_0290 .
+
+ex:identifier_1026_0290
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0290" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0291
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0291"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543550> ;
+    crm:P1_is_identified_by ex:identifier_1026_0291 .
+
+ex:identifier_1026_0291
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0291" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0301
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0301"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/4288004> ;
+    crm:P1_is_identified_by ex:identifier_1026_0301 .
+
+ex:identifier_1026_0301
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0301" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_0304
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.0304"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1526587> ;
+    crm:P1_is_identified_by ex:identifier_1026_0304 .
+
+ex:identifier_1026_0304
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.0304" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:photograph_1026_2380
+    a crm:E84_Information_Carrier ;
+    rdfs:label "Image carrier 1026.2380"@en ;
+    rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1559753> ;
+    crm:P1_is_identified_by ex:identifier_1026_2380 .
+
+ex:identifier_1026_2380
+    a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "1026.2380" ;
+    crm:P2_has_type vocab:catalogue_identifier .
+
+ex:internet_archive_register_item
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "Internet Archive digitized register text-SHv1_images"@en ;
+    rdfs:seeAlso <https://archive.org/details/text-SHv1_images> ;
+    crm:P67_refers_to ex:slide_register ;
+    crm:P106_is_composed_of
+        ex:internet_archive_register_iiif_manifest,
+        ex:internet_archive_register_pdf,
+        ex:internet_archive_register_ocr ;
+    crm:P3_has_note "The Internet Archive item reports CC0 1.0. Carlotta gives a separate CC BY-NC-ND 4.0 statement for its page scan; reconcile rights for each resource before reuse."@en .
+
+ex:internet_archive_register_iiif_manifest
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "IIIF Presentation 3 Manifest for register text-SHv1_images"@en ;
+    rdfs:seeAlso
+        <https://iiif.archive.org/iiif/3/text-SHv1_images/manifest.json>,
+        <https://iiif.archive.org/iiif/text-SHv1_images/manifest.json> ;
+    crm:P67_refers_to ex:slide_register ;
+    crm:P106_is_composed_of <https://iiif.archive.org/iiif/text-SHv1_images$39/canvas> ;
+    crm:P3_has_note "The Manifest contains 74 canvases of the digitized register. Its canvases represent register pages, not the 21 physical image carriers linked from page text-SHv1.0039."@en .
+
+<https://iiif.archive.org/iiif/text-SHv1_images$39/canvas>
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "Internet Archive IIIF Canvas 39 for text-SHv1_images"@en ;
+    crm:P67_refers_to ex:register_page_0039 .
+
+ex:internet_archive_register_pdf
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "PDF derivative of register text-SHv1_images"@en ;
+    rdfs:seeAlso <https://archive.org/download/text-SHv1_images/text-SHv1.pdf> ;
+    crm:P67_refers_to ex:slide_register .
+
+ex:internet_archive_register_ocr
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "OCR text derivative of register text-SHv1_images"@en ;
+    rdfs:seeAlso <https://archive.org/stream/text-SHv1_images/text-SHv1_djvu.txt> ;
+    crm:P67_refers_to ex:register_text ;
+    crm:P3_has_note "Internet Archive metadata identifies ABBYY FineReader 11.0 (Extended OCR) as the OCR process. The OCR is a digital derivative, not the physical register text."@en .
+
+ex:internet_archive_metadata_record
+    a crm:E31_Document ;
+    rdfs:label "Internet Archive metadata record for text-SHv1_images"@en ;
+    rdfs:seeAlso
+        <https://archive.org/metadata/text-SHv1_images>,
+        <https://archive.org/details/text-SHv1_images> ;
+    crm:P70_documents
+        ex:internet_archive_register_item,
+        ex:internet_archive_register_iiif_manifest,
+        ex:internet_archive_register_pdf,
+        ex:internet_archive_register_ocr .
+
+ex:carlotta_register_page_record_4345287
+    crm:P70_documents
+        ex:internet_archive_register_iiif_manifest,
+        <https://iiif.archive.org/iiif/text-SHv1_images$39/canvas> .
+
+ex:carlotta_drawing_record_25768363
+    crm:P3_has_note "The museum record gives the drawing's production period as 1905-1908 and names Sven Hedin as maker. It calls the relation to photograph 1026.0239 'related to'; it does not state that the drawing was copied or colored from the photograph."@en .
+
+ex:carlotta_photo_1543528
+    crm:P3_has_note "The Carlotta record lists the image-archive number 1026.0239, prior identifiers 1021.III.0239 and OLTI:71, and Hedin slide number H.494. The register warns that Hedin's slide-number sequence differs from the print-number sequence."@en .
+
+ex:carlotta_photo_1543529
+    crm:P3_has_note "The Carlotta record identifies Sven Hedin as photographer and lists a 13 x 18 cm glass-plate carrier."@en .
+
+ex:carlotta_photo_1543531
+    crm:P3_has_note "The Carlotta record identifies Sven Hedin as photographer and lists a 13 x 18 cm glass-plate carrier."@en .
+
+ex:carlotta_photo_1543532
+    crm:P3_has_note "The Carlotta record identifies Sven Hedin as photographer and lists a 13 x 18 cm glass-plate carrier."@en .
+
+ex:carlotta_photo_1559661
+    crm:P3_has_note "The Carlotta record identifies Sven Hedin as photographer and lists a 13 x 18 cm glass-plate carrier."@en .
+
+ex:carlotta_photo_1543572
+    crm:P3_has_note "The Carlotta record identifies Sven Hedin as photographer and lists a 13 x 18 cm glass-plate carrier."@en .
