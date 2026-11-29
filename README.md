@@ -30,7 +30,7 @@ The materials are organised as a progressive path. Start here:
 
 | # | Document | Focus |
 |---|----------|-------|
-| **1** | [Object-Oriented and Event-Based Foundations](learning-path/01-object-oriented-and-event-based.md) | Visual introduction to entities, events, RDF triples, predicates, domain/range, OWL, and SKOS |
+| **1** | [Object-Oriented and Event-Based Foundations](learning-path/01-object-oriented-and-event-based.md) | Visual introduction to entities, events, RDF triples, first-order logic, cardinality (quantification), domain/range, OWL, and SKOS |
 | **2** | [Core Persian Heritage Patterns](learning-path/02-core-persian-examples.md) | Reusable patterns for manuscripts, architecture, persons, and iconography |
 | **3** | [Controlled Vocabularies and Linked Data](learning-path/03-controlled-vocabularies.md) | How CRM/OWL models and SKOS vocabularies work together with AAT, TGN, Iconclass, Wikidata, and CONA |
 | **4** | [Internet Archive and IIIF](learning-path/04-internet-archive-and-iiif.md) | Using IA + IIIF as a participation layer for digital surrogates |
@@ -52,12 +52,17 @@ CIDOC-CRM-Persian-Heritage/
 ├── examples/
 │   └── sven-hedin/
 │       ├── README.md
+│       ├── report.md
 │       └── sven-hedin.ttl
 ├── controlled-vocabularies/
 │   └── case_study_types.ttl
+├── scripts/
+│   ├── README.md
+│   └── rdf_to_markdown_report.py
+├── queries/
+│   └── sven-hedin-report/
 ├── internet-archive-iiif/
 ├── turtle/
-└── queries/
 ```
 
 ## Core Principles
@@ -95,8 +100,9 @@ See the `internet-archive-iiif/` directory for details.
 
 1. Begin with [01 – Object-Oriented and Event-Based Foundations](learning-path/01-object-oriented-and-event-based.md).
 2. Continue through the learning path in order (documents 02–05).
-3. Examine the [Sven Hedin case study](examples/sven-hedin/README.md) and its [Turtle model](examples/sven-hedin/sven-hedin.ttl).
-4. Use the contribution checklist in document 05 if you wish to add material.
+3. Examine the [Sven Hedin case study](examples/sven-hedin/README.md), its [Turtle model](examples/sven-hedin/sven-hedin.ttl), and the [illustrated report](examples/sven-hedin/report.md) generated from that graph.
+4. Optionally render other views with [`scripts/rdf_to_markdown_report.py`](scripts/rdf_to_markdown_report.py).
+5. Use the contribution checklist in document 05 if you wish to add material.
 
 ## Contributing
 
