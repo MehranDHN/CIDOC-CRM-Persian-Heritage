@@ -40,7 +40,19 @@ This document collects practical starting points. Most concrete examples will la
 
 (These are intentionally minimal. Real examples will replace the placeholder URIs with terms and identifiers taken from actual Persian heritage material.)
 
-## 2. Useful SPARQL Query Starting Points
+## 2. Rendering human-readable output from the graph
+
+CRM RDF is not bound to one display. The same typed nodes can be projected into a narrative, a timeline, an illustrated catalogue, or a register reading. The Sven Hedin case study includes a Python projection that writes Markdown, including images already linked as `crmdig:D1 Digital Object` resources:
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/rdf_to_markdown_report.py --online --view illustrated
+python scripts/rdf_to_markdown_report.py --view timeline --output -
+```
+
+The generated [illustrated report](../examples/sven-hedin/report.md) is a complement to the [modelling notes](../examples/sven-hedin/README.md). Change the SPARQL lenses to emit HTML, a map list, or another layout; leave the Turtle as the source of truth. See [`scripts/README.md`](../scripts/README.md).
+
+## 3. Useful SPARQL Query Starting Points
 
 ### Find all production events and their places
 ```sparql
@@ -64,7 +76,7 @@ WHERE {
 }
 ```
 
-## 3. Contribution Checklist
+## 4. Contribution Checklist
 
 When you add a new example (especially one based on material from your other repositories or a new Internet Archive upload), try to include:
 
@@ -75,18 +87,19 @@ When you add a new example (especially one based on material from your other rep
 - [ ] Short human-readable explanation
 - [ ] Valid Turtle (or other RDF serialisation)
 
-## 4. Suggested Directory Usage
+## 5. Suggested Directory Usage
 
 | Location | Purpose |
 |----------|---------|
 | `turtle/` | Small, self-contained `.ttl` files implementing the patterns above |
 | `examples/` | One folder per worked example (Markdown explanation + Turtle) |
 | `queries/` | SPARQL queries that can be run against the example data |
+| `scripts/` | Projections from CRM RDF into human-readable output (Markdown report) |
 | `internet-archive-iiif/` | Focused notes and workflows for IA contributions |
 
-## 5. How This Section Will Grow
+## 6. How This Section Will Grow
 
-- The [Sven Hedin case study](../examples/sven-hedin/README.md) is the first worked example, with a corresponding [Turtle model](../examples/sven-hedin/sven-hedin.ttl).
+- The [Sven Hedin case study](../examples/sven-hedin/README.md) is the first worked example, with a corresponding [Turtle model](../examples/sven-hedin/sven-hedin.ttl) and an [illustrated report](../examples/sven-hedin/report.md) generated from that graph.
 - Bilingual (Persian/English) versions of key explanations can be introduced.
 - Additional patterns (ownership histories, architectural modification sequences, etc.) will be included as they are developed.
 - Validation shapes (SHACL) may be added later if lightweight quality control becomes useful.
@@ -108,4 +121,5 @@ These five parts form a coherent starting point. Each section can now be revised
 **Next practical actions**
 - Add the first real examples (from your other repositories) into `examples/` and `turtle/`.
 - Test the minimal patterns with a triple store or RDF tool of your choice.
+- Render a human-readable view from CRM RDF with `scripts/rdf_to_markdown_report.py`.
 - Invite others to contribute additional Persian examples following the checklist above.
