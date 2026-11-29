@@ -2,6 +2,10 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix vocab: <https://example.org/cidoc_crm_persian_heritage/vocab/> .
+@prefix ex: <https://example.org/cidoc_crm_persian_heritage/entity/sven_hedin/> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 vocab:case_study_types
     a skos:ConceptScheme ;
@@ -178,3 +182,39 @@ vocab:motif_turban
     skos:prefLabel "turban"@sv ;
     skos:inScheme vocab:carlotta_motif_concepts ;
     rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/26765917> .
+
+ex:robat_gur_place
+    a crm:E53_Place ;
+    rdfs:label "Rabat-gur, Iran (catalogue place-name)"@en ;
+    crm:P3_has_note "Rabat-gur is retained as the spelling used in the Carlotta catalogue. It may reflect a transcription, transliteration, or local pronunciation reported to Hedin; the current evidence does not establish which. One record gives the region as South Khorasan. Do not equate this catalogue place-name with the proposed Robat-e Shur identification without further evidence."@en .
+
+ex:razavi_khorasan
+    a crm:E53_Place ;
+    rdfs:label "Razavi Khorasan"@en ;
+    skos:exactMatch <http://vocab.getty.edu/page/tgn/7564929> .
+
+ex:tabas_place
+    a crm:E53_Place ;
+    rdfs:label "Tabas, South Khorasan, Iran"@en ;
+    skos:exactMatch
+        <http://id.loc.gov/authorities/names/n90725425>,
+        <http://vocab.getty.edu/page/tgn/8904423> ;
+    geo:lat "33.5958333333"^^xsd:decimal ;
+    geo:long "56.9244444444"^^xsd:decimal ;
+    crm:P3_has_note "The Tabas coordinates supplied for this case study; they identify the city/place and are not asserted as the exact camera position for every image."@en .
+
+ex:carlotta_tabas_photo_reference_point
+    a crm:E53_Place ;
+    rdfs:label "Carlotta-reported photographic reference point near Tabas"@en ;
+    geo:lat "33.600914"^^xsd:decimal ;
+    geo:long "56.942462"^^xsd:decimal ;
+    crm:P3_has_note "Carlotta RDF repeatedly gives this WGS 84 point as the photographed-from coordinate. It is kept separate from the project-supplied Tabas city coordinate and is not assumed to be the camera position for every image."@en .
+
+ex:carlotta_tabas_drawing_reference_point
+    a crm:E53_Place ;
+    rdfs:label "Carlotta-reported drawing reference point for Tabas"@en ;
+    geo:lat "33.583333333333"^^xsd:decimal ;
+    geo:long "56.666666666667"^^xsd:decimal ;
+    crm:P3_has_note "Coordinate extracted from the Carlotta RDF for the selected drawing records; it differs from the project-supplied Tabas city coordinate and is retained as a separate source reference."@en .
+
+
