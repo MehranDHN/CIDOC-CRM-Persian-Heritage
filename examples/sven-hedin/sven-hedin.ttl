@@ -345,42 +345,187 @@ ex:digital_image_1026_0239
     rdfs:label "Carlotta web image for photograph 1026.0239"@en ;
     rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543528> ;
     crm:P67_refers_to ex:robat_gur_place ;
-    crm:P3_has_note "Digital access image exposed by the catalogue record; no digitisation event or IIIF manifest is asserted."@en .
+    crm:P3_has_note "Digital access image exposed by the catalogue record. The Internet Archive IIIF Manifest for the same photograph is a separate D1; no digitisation event is inferred from either file."@en .
 
 ex:digital_image_1026_0240
     a crmdig:D1_Digital_Object ;
     rdfs:label "Carlotta web image for photograph 1026.0240"@en ;
     rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543529> ;
     crm:P67_refers_to ex:robat_gur_place ;
-    crm:P3_has_note "Digital access image exposed by the catalogue record; no digitisation event or IIIF manifest is asserted."@en .
+    crm:P3_has_note "Digital access image exposed by the catalogue record. The Internet Archive IIIF Manifest for the same photograph is a separate D1; no digitisation event is inferred from either file."@en .
 
 ex:digital_image_1026_0265
     a crmdig:D1_Digital_Object ;
     rdfs:label "Carlotta web image for photograph 1026.0265"@en ;
     rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543531> ;
     crm:P67_refers_to ex:robat_gur_place ;
-    crm:P3_has_note "Digital access image exposed by the catalogue record; no digitisation event or IIIF manifest is asserted."@en .
+    crm:P3_has_note "Digital access image exposed by the catalogue record. The Internet Archive IIIF Manifest for the same photograph is a separate D1; no digitisation event is inferred from either file."@en .
 
 ex:digital_image_1026_0266
     a crmdig:D1_Digital_Object ;
     rdfs:label "Carlotta web image for photograph 1026.0266"@en ;
     rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543532> ;
     crm:P67_refers_to ex:robat_gur_place ;
-    crm:P3_has_note "Digital access image exposed by the catalogue record; no digitisation event or IIIF manifest is asserted."@en .
+    crm:P3_has_note "Digital access image exposed by the catalogue record. The Internet Archive IIIF Manifest for the same photograph is a separate D1; no digitisation event is inferred from either file."@en .
 
 ex:digital_image_1026_0602
     a crmdig:D1_Digital_Object ;
     rdfs:label "Carlotta web image for photograph 1026.0602"@en ;
     rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1559661> ;
     crm:P67_refers_to ex:robat_gur_place ;
-    crm:P3_has_note "Digital access image exposed by the catalogue record; no digitisation event or IIIF manifest is asserted."@en .
+    crm:P3_has_note "Digital access image exposed by the catalogue record. The Internet Archive IIIF Manifest for the same photograph is a separate D1; no digitisation event is inferred from either file."@en .
 
 ex:digital_image_1026_0647
     a crmdig:D1_Digital_Object ;
     rdfs:label "Carlotta web image for photograph 1026.0647"@en ;
     rdfs:seeAlso <https://collections.smvk.se/carlotta-em/web/object/1543572> ;
     crm:P67_refers_to ex:robat_gur_place ;
-    crm:P3_has_note "Digital access image exposed by the catalogue record; no digitisation event or IIIF manifest is asserted."@en .
+    crm:P3_has_note "Digital access image exposed by the catalogue record. The Internet Archive IIIF Manifest for the same photograph is a separate D1; no digitisation event is inferred from either file."@en .
+
+ex:robat_gur_iiif_manifest
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "Project grouping of six Rabat-gur Internet Archive IIIF Manifests"@en ;
+    crm:P67_refers_to ex:robat_gur_photo_selection ;
+    dcterms:hasPart
+        ex:iiif_manifest_1026_0239,
+        ex:iiif_manifest_1026_0240,
+        ex:iiif_manifest_1026_0265,
+        ex:iiif_manifest_1026_0266,
+        ex:iiif_manifest_1026_0602,
+        ex:iiif_manifest_1026_0647 ;
+    crm:P3_has_note "A CRM grouping of six independent IIIF Presentation 3 Manifests (one Internet Archive item per photograph). It is not itself an IIIF Collection JSON; each Manifest is also listed in IA's opensource_image collection. Internet Archive reports CC BY-NC-ND 4.0 on these items."@en .
+
+ex:internet_archive_item_1026_0239
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "Internet Archive item SvenHedin_1026_0239"@en ;
+    rdfs:seeAlso <https://archive.org/details/SvenHedin_1026_0239> ;
+    crm:P67_refers_to ex:photograph_1026_0239 ;
+    crm:P106_is_composed_of ex:iiif_manifest_1026_0239 .
+
+ex:iiif_manifest_1026_0239
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "IIIF Presentation 3 Manifest for photograph 1026.0239"@en ;
+    rdfs:seeAlso
+        <https://iiif.archive.org/iiif/3/SvenHedin_1026_0239/manifest.json>,
+        <https://iiif.archive.org/iiif/SvenHedin_1026_0239/manifest.json> ;
+    crm:P67_refers_to ex:photograph_1026_0239 ;
+    crm:P106_is_composed_of ex:iiif_canvas_1026_0239 .
+
+ex:iiif_canvas_1026_0239
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "IIIF Canvas for photograph 1026.0239"@en ;
+    rdfs:seeAlso <https://iiif.archive.org/iiif/SvenHedin_1026_0239/canvas> ;
+    crm:P67_refers_to ex:photograph_1026_0239 .
+
+ex:internet_archive_item_1026_0240
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "Internet Archive item SvenHedin_1026_0240"@en ;
+    rdfs:seeAlso <https://archive.org/details/SvenHedin_1026_0240> ;
+    crm:P67_refers_to ex:photograph_1026_0240 ;
+    crm:P106_is_composed_of ex:iiif_manifest_1026_0240 .
+
+ex:iiif_manifest_1026_0240
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "IIIF Presentation 3 Manifest for photograph 1026.0240"@en ;
+    rdfs:seeAlso
+        <https://iiif.archive.org/iiif/3/SvenHedin_1026_0240/manifest.json>,
+        <https://iiif.archive.org/iiif/SvenHedin_1026_0240/manifest.json> ;
+    crm:P67_refers_to ex:photograph_1026_0240 ;
+    crm:P106_is_composed_of ex:iiif_canvas_1026_0240 .
+
+ex:iiif_canvas_1026_0240
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "IIIF Canvas for photograph 1026.0240"@en ;
+    rdfs:seeAlso <https://iiif.archive.org/iiif/SvenHedin_1026_0240/canvas> ;
+    crm:P67_refers_to ex:photograph_1026_0240 .
+
+ex:internet_archive_item_1026_0265
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "Internet Archive item SvenHedin_1026_0265"@en ;
+    rdfs:seeAlso <https://archive.org/details/SvenHedin_1026_0265> ;
+    crm:P67_refers_to ex:photograph_1026_0265 ;
+    crm:P106_is_composed_of ex:iiif_manifest_1026_0265 .
+
+ex:iiif_manifest_1026_0265
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "IIIF Presentation 3 Manifest for photograph 1026.0265"@en ;
+    rdfs:seeAlso
+        <https://iiif.archive.org/iiif/3/SvenHedin_1026_0265/manifest.json>,
+        <https://iiif.archive.org/iiif/SvenHedin_1026_0265/manifest.json> ;
+    crm:P67_refers_to ex:photograph_1026_0265 ;
+    crm:P106_is_composed_of ex:iiif_canvas_1026_0265 .
+
+ex:iiif_canvas_1026_0265
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "IIIF Canvas for photograph 1026.0265"@en ;
+    rdfs:seeAlso <https://iiif.archive.org/iiif/SvenHedin_1026_0265/canvas> ;
+    crm:P67_refers_to ex:photograph_1026_0265 .
+
+ex:internet_archive_item_1026_0266
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "Internet Archive item SvenHedin_1026_0266"@en ;
+    rdfs:seeAlso <https://archive.org/details/SvenHedin_1026_0266> ;
+    crm:P67_refers_to ex:photograph_1026_0266 ;
+    crm:P106_is_composed_of ex:iiif_manifest_1026_0266 .
+
+ex:iiif_manifest_1026_0266
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "IIIF Presentation 3 Manifest for photograph 1026.0266"@en ;
+    rdfs:seeAlso
+        <https://iiif.archive.org/iiif/3/SvenHedin_1026_0266/manifest.json>,
+        <https://iiif.archive.org/iiif/SvenHedin_1026_0266/manifest.json> ;
+    crm:P67_refers_to ex:photograph_1026_0266 ;
+    crm:P106_is_composed_of ex:iiif_canvas_1026_0266 .
+
+ex:iiif_canvas_1026_0266
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "IIIF Canvas for photograph 1026.0266"@en ;
+    rdfs:seeAlso <https://iiif.archive.org/iiif/SvenHedin_1026_0266/canvas> ;
+    crm:P67_refers_to ex:photograph_1026_0266 .
+
+ex:internet_archive_item_1026_0602
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "Internet Archive item SvenHedin_1026_0602"@en ;
+    rdfs:seeAlso <https://archive.org/details/SvenHedin_1026_0602> ;
+    crm:P67_refers_to ex:photograph_1026_0602 ;
+    crm:P106_is_composed_of ex:iiif_manifest_1026_0602 .
+
+ex:iiif_manifest_1026_0602
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "IIIF Presentation 3 Manifest for photograph 1026.0602"@en ;
+    rdfs:seeAlso
+        <https://iiif.archive.org/iiif/3/SvenHedin_1026_0602/manifest.json>,
+        <https://iiif.archive.org/iiif/SvenHedin_1026_0602/manifest.json> ;
+    crm:P67_refers_to ex:photograph_1026_0602 ;
+    crm:P106_is_composed_of ex:iiif_canvas_1026_0602 .
+
+ex:iiif_canvas_1026_0602
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "IIIF Canvas for photograph 1026.0602"@en ;
+    rdfs:seeAlso <https://iiif.archive.org/iiif/SvenHedin_1026_0602/canvas> ;
+    crm:P67_refers_to ex:photograph_1026_0602 .
+
+ex:internet_archive_item_1026_0647
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "Internet Archive item SvenHedin_1026_0647"@en ;
+    rdfs:seeAlso <https://archive.org/details/SvenHedin_1026_0647> ;
+    crm:P67_refers_to ex:photograph_1026_0647 ;
+    crm:P106_is_composed_of ex:iiif_manifest_1026_0647 .
+
+ex:iiif_manifest_1026_0647
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "IIIF Presentation 3 Manifest for photograph 1026.0647"@en ;
+    rdfs:seeAlso
+        <https://iiif.archive.org/iiif/3/SvenHedin_1026_0647/manifest.json>,
+        <https://iiif.archive.org/iiif/SvenHedin_1026_0647/manifest.json> ;
+    crm:P67_refers_to ex:photograph_1026_0647 ;
+    crm:P106_is_composed_of ex:iiif_canvas_1026_0647 .
+
+ex:iiif_canvas_1026_0647
+    a crmdig:D1_Digital_Object ;
+    rdfs:label "IIIF Canvas for photograph 1026.0647"@en ;
+    rdfs:seeAlso <https://iiif.archive.org/iiif/SvenHedin_1026_0647/canvas> ;
+    crm:P67_refers_to ex:photograph_1026_0647 .
 
 ex:photograph_1026_0239
     crm:P65_shows_visual_item ex:visual_item_1026_0239 .

@@ -73,11 +73,13 @@ flowchart TB
     Hedin -->|"inverse P14"| Production
     DigitalImages["Six catalogue web images<br/>CRMdig D1 Digital Object"]
     Carlotta["Six Carlotta records<br/>E31 Documents"]
+    IaIiif["Six IA IIIF Manifests<br/>one item and Canvas each"]
     Photo0239 -->|"P65 shows"| Visual0239["Visual content<br/>E36 Visual Item"]
     Visual0239 -->|"P138 represents"| Motifs["Carlotta motif concepts<br/>E55 Type · SKOS"]
     Carlotta -.->|"P70 documents"| Selection
     Carlotta -.->|"P70 documents"| DigitalImages
     DigitalImages -.->|"refers to, P67"| Site["Candidate site identification<br/>Rabat-gur / Robat-e Shur"]
+    IaIiif -.->|"P67 refers to"| Photo0239
 
     subgraph TabasImages["Tabas image selection"]
         TabasSelection["Project-curated selection<br/>E78 Collection"]
@@ -373,36 +375,44 @@ The Internet Archive item has an existing IIIF Presentation 3 Manifest with 74 c
 
 Rights are kept source-specific: Internet Archive reports CC0 1.0 for its digitized item, while Carlotta's scan page shows CC BY-NC-ND 4.0. Neither statement is inherited by the other resource or by the underlying physical photographs; verify rights for every object and derivative before reuse.
 
-### Future IIIF scaffold for the six photographs
+### Internet Archive IIIF for the six photographs
 
-The existing Manifest above is for the register and does not contain the six photograph access images. If a separate Internet Archive photo album is later created and its rights are confirmed, the following pattern can model that independent Manifest and its per-photograph Canvases. Replace the example URLs and ensure the Manifest actually includes those Canvases before publishing the triples:
+The register Manifest above does not contain these photographs. Each plate is now a separate Internet Archive item with its own IIIF Presentation 3 Manifest and one Canvas. `ex:robat_gur_iiif_manifest` is a CRM grouping of those six Manifests; it is not an IIIF Collection JSON (IA lists each item in `opensource_image`). Carlotta access images remain separate `D1` nodes. Internet Archive reports CC BY-NC-ND 4.0 on these items.
+
+| Photograph | IA item | IIIF Manifest | Canvas |
+|---|---|---|---|
+| `1026.0239` | [SvenHedin_1026_0239](https://archive.org/details/SvenHedin_1026_0239) | [manifest](https://iiif.archive.org/iiif/3/SvenHedin_1026_0239/manifest.json) | [canvas](https://iiif.archive.org/iiif/SvenHedin_1026_0239/canvas) |
+| `1026.0240` | [SvenHedin_1026_0240](https://archive.org/details/SvenHedin_1026_0240) | [manifest](https://iiif.archive.org/iiif/3/SvenHedin_1026_0240/manifest.json) | [canvas](https://iiif.archive.org/iiif/SvenHedin_1026_0240/canvas) |
+| `1026.0265` | [SvenHedin_1026_0265](https://archive.org/details/SvenHedin_1026_0265) | [manifest](https://iiif.archive.org/iiif/3/SvenHedin_1026_0265/manifest.json) | [canvas](https://iiif.archive.org/iiif/SvenHedin_1026_0265/canvas) |
+| `1026.0266` | [SvenHedin_1026_0266](https://archive.org/details/SvenHedin_1026_0266) | [manifest](https://iiif.archive.org/iiif/3/SvenHedin_1026_0266/manifest.json) | [canvas](https://iiif.archive.org/iiif/SvenHedin_1026_0266/canvas) |
+| `1026.0602` | [SvenHedin_1026_0602](https://archive.org/details/SvenHedin_1026_0602) | [manifest](https://iiif.archive.org/iiif/3/SvenHedin_1026_0602/manifest.json) | [canvas](https://iiif.archive.org/iiif/SvenHedin_1026_0602/canvas) |
+| `1026.0647` | [SvenHedin_1026_0647](https://archive.org/details/SvenHedin_1026_0647) | [manifest](https://iiif.archive.org/iiif/3/SvenHedin_1026_0647/manifest.json) | [canvas](https://iiif.archive.org/iiif/SvenHedin_1026_0647/canvas) |
 
 ```turtle
-@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
-@prefix crmdig: <http://www.cidoc-crm.org/cidoc-crm/CRMdig/> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ex: <https://example.org/cidoc_crm_persian_heritage/entity/sven_hedin/> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-
 ex:robat_gur_iiif_manifest
     a crmdig:D1_Digital_Object ;
-    rdfs:label "Future IIIF Manifest for the Rabat-gur photograph selection"@en ;
-    rdfs:seeAlso <REPLACE_WITH_THE_INTERNET_ARCHIVE_MANIFEST_URL> ;
+    crm:P67_refers_to ex:robat_gur_photo_selection ;
     dcterms:hasPart
-        ex:iiif_canvas_1026_0239,
-        ex:iiif_canvas_1026_0240,
-        ex:iiif_canvas_1026_0265,
-        ex:iiif_canvas_1026_0266,
-        ex:iiif_canvas_1026_0602,
-        ex:iiif_canvas_1026_0647 .
+        ex:iiif_manifest_1026_0239,
+        ex:iiif_manifest_1026_0240,
+        ex:iiif_manifest_1026_0265,
+        ex:iiif_manifest_1026_0266,
+        ex:iiif_manifest_1026_0602,
+        ex:iiif_manifest_1026_0647 .
+
+ex:iiif_manifest_1026_0239
+    a crmdig:D1_Digital_Object ;
+    rdfs:seeAlso <https://iiif.archive.org/iiif/3/SvenHedin_1026_0239/manifest.json> ;
+    crm:P67_refers_to ex:photograph_1026_0239 ;
+    crm:P106_is_composed_of ex:iiif_canvas_1026_0239 .
 
 ex:iiif_canvas_1026_0239
     a crmdig:D1_Digital_Object ;
-    rdfs:seeAlso <REPLACE_WITH_CANVAS_URL_FOR_1026_0239> ;
+    rdfs:seeAlso <https://iiif.archive.org/iiif/SvenHedin_1026_0239/canvas> ;
     crm:P67_refers_to ex:photograph_1026_0239 .
 ```
 
-Repeat the Canvas pattern for the other five identifiers. CRMdig `D1 Digital Object` describes the digital resources; the IIIF Presentation API provides the Manifest/Canvas structure. If digitisation provenance is later documented, add a sourced CRMdig digitisation activity and its input/output relations rather than inferring a process from the existence of image files.
+The same item / Manifest / Canvas pattern is repeated for the other five identifiers. CRMdig `D1` describes the digital resources; the IIIF Presentation API supplies Manifest and Canvas structure. No digitisation activity is inferred from the upload.
 
 ## Book and future text enrichment
 
@@ -464,6 +474,7 @@ Keep the annotation separate from the resolved CRM entity: the annotation record
 - [Library of Congress Authorities: Tabas (n90725425)](https://id.loc.gov/authorities/names/n90725425) and [Getty TGN: Tabas (8904423)](http://vocab.getty.edu/page/tgn/8904423) — place alignments supplied for the Tabas selection.
 - [Wikidata: Robat-e Shur Caravanserai (Q138647507)](https://www.wikidata.org/wiki/Q138647507) — proposed candidate site match; its location and the Carlotta regional description require further reconciliation.
 - [Carlotta: photograph 1026.0239](https://collections.smvk.se/carlotta-em/web/object/1543528), [1026.0240](https://collections.smvk.se/carlotta-em/web/object/1543529), [1026.0265](https://collections.smvk.se/carlotta-em/web/object/1543531), [1026.0266](https://collections.smvk.se/carlotta-em/web/object/1543532), [1026.0602](https://collections.smvk.se/carlotta-em/web/object/1559661), and [1026.0647](https://collections.smvk.se/carlotta-em/web/object/1543572) — item identifiers, descriptions, and catalogue web images.
+- Internet Archive IIIF Manifests for the six Rabat-gur photographs: [1026.0239](https://iiif.archive.org/iiif/3/SvenHedin_1026_0239/manifest.json), [1026.0240](https://iiif.archive.org/iiif/3/SvenHedin_1026_0240/manifest.json), [1026.0265](https://iiif.archive.org/iiif/3/SvenHedin_1026_0265/manifest.json), [1026.0266](https://iiif.archive.org/iiif/3/SvenHedin_1026_0266/manifest.json), [1026.0602](https://iiif.archive.org/iiif/3/SvenHedin_1026_0602/manifest.json), [1026.0647](https://iiif.archive.org/iiif/3/SvenHedin_1026_0647/manifest.json).
 - [K-samsök RDF for Rabat-gur photograph 1026.0239](https://kulturarvsdata.se/SMVK-EM/fotografi/rdf/1543528) — explicit source RDF endpoint represented in the graph.
 - [K-samsök RDF for register page `text-SHv1.0039` (4345287)](https://kulturarvsdata.se/SMVK-EM/arkiv/rdf/4345287) and [register page `text-SHv2.0149` (4470002)](https://kulturarvsdata.se/SMVK-EM/arkiv/rdf/4470002) — source record identifiers, page transcriptions, and record-to-record photograph links.
 - [Carlotta/K-samsök RDF for drawing `onr;0005`](https://kulturarvsdata.se/SMVK-EM/objekt/rdf/25768363) and [its archival catalogue card](https://kulturarvsdata.se/SMVK-EM/arkiv/rdf/25768190) — distinct object and archival-record endpoints.
@@ -500,4 +511,4 @@ The SPARQL sequence is listed at the top of the generated report and stored in [
 
 ## Modelling status
 
-This is a teaching model, not a complete biography or a definitive reconstruction of Hedin's travels. The `example.org` namespace in the Turtle and shared vocabulary is a placeholder and must be replaced with a project-controlled persistent namespace before publication. The next enrichment pass should resolve `1026.54`, verify rights and attributions before any Internet Archive upload, replace the Tabas IIIF placeholders once a Manifest exists, corroborate the KML routes, and add sourced bibliographic records for *Through Asia*.
+This is a teaching model, not a complete biography or a definitive reconstruction of Hedin's travels. The `example.org` namespace in the Turtle and shared vocabulary is a placeholder and must be replaced with a project-controlled persistent namespace before publication. The next enrichment pass should resolve `1026.54`, keep source-specific rights on the six Rabat-gur IA items (CC BY-NC-ND 4.0) distinct from Carlotta and from the register scan, replace the Tabas IIIF placeholders once Manifests exist, corroborate the KML routes, and add sourced bibliographic records for *Through Asia*.
