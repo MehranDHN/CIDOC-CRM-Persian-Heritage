@@ -1,4 +1,4 @@
-# 05 – From Examples to Practice
+# 06 – From Examples to Practice
 
 **Audience**: Scholars, students, and practitioners who have followed the learning path and now want reusable patterns, queries, and contribution templates they can adapt.
 
@@ -109,12 +109,13 @@ When you add a new example (especially one based on material from your other rep
 You have now seen:
 
 1. The object-oriented and event-based foundations of the CIDOC CRM
-2. Core modelling patterns for Persian heritage
-3. The role of controlled vocabularies in Linked Data
-4. How Internet Archive + IIIF can serve as a participation layer
-5. Practical patterns and contribution habits
+2. How the CRM defines Event, Time, Place, and Actor
+3. Core modelling patterns for Persian heritage
+4. The role of controlled vocabularies in Linked Data
+5. How Internet Archive + IIIF can serve as a participation layer
+6. Practical patterns and contribution habits
 
-These five parts form a coherent starting point. Each section can now be revised and enriched independently while the overall structure remains stable.
+These six parts form a coherent starting point. Each section can now be revised and enriched independently while the overall structure remains stable.
 
 ---
 

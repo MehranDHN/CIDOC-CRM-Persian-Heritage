@@ -1,4 +1,4 @@
-# 04 – Internet Archive and IIIF as a Participation Layer
+# 05 – Internet Archive and IIIF as a Participation Layer
 
 **Audience**: Scholars, students, and practitioners in the humanities who want to make Persian cultural heritage material more accessible and to describe it with the CIDOC CRM.
 
@@ -74,7 +74,7 @@ The result is a contribution that is both human-readable and machine-actionable.
 
 ## Next Steps in the Learning Path
 
-- Continue to **05 – From Examples to Practice**, where reusable Turtle patterns, queries, and contribution templates are collected.
+- Continue to **06 – From Examples to Practice**, where reusable Turtle patterns, queries, and contribution templates are collected.
 - Or return to earlier sections to add concrete examples from your other repositories.
 - Examine the `internet-archive-iiif/` directory (when populated) for shorter focused guides.
 

@@ -1,6 +1,6 @@
-# 02 – Core Persian Heritage Patterns
+# 03 – Core Persian Heritage Patterns
 
-**Audience**: Scholars and students in the humanities who have read the foundations document (01) and are now ready to see the object-oriented and event-based ideas applied to concrete Persian material.
+**Audience**: Scholars and students in the humanities who have read the foundations (01) and the four pillars Event, Time, Place, and Actor (02), and are now ready to apply them to concrete Persian material.
 
 This document presents a small set of recurring modelling patterns using examples from Persian art, architecture, and history. Each pattern starts from a persistent object, then shows the main events that shaped it, and indicates where controlled vocabularies and Linked Data links can later be attached.
 
@@ -13,12 +13,12 @@ The goal is not to produce a complete catalogue record, but to give you a clear 
 **Example**: A 16th-century illustrated Shahnameh manuscript produced in Tabriz.
 
 ### What is the persistent thing?
-- The physical codex itself → **E22 Human-Made Object**
-- The text of the Shahnameh (or a particular version of it) → **E73 Information Object** (distinct from any physical carrier)
+- The physical codex itself → **[E22 Human-Made Object](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E22)**
+- The text of the Shahnameh (or a particular version of it) → **[E73 Information Object](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E73)** (distinct from any physical carrier)
 
 ### Main events
-- **E12 Production** – the making of this particular manuscript
-- Optionally **E65 Creation** – the creation of specific illustrations or the original composition of the text (if you wish to model them separately)
+- **[E12 Production](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E12)** – the making of this particular manuscript
+- Optionally **[E65 Creation](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E65)** – the creation of specific illustrations or the original composition of the text (if you wish to model them separately)
 
 ### Simplified structure
 ```
@@ -42,11 +42,11 @@ This pattern keeps the physical object, its content, and its production history 
 **Example**: A caravanserai or a mosque that was built in one period and enlarged or restored later.
 
 ### What is the persistent thing?
-- The building as a whole → **E24 Physical Human-Made Thing** (or E22 if you prefer a simpler class)
+- The building as a whole → **[E24 Physical Human-Made Thing](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E24)** (or [E22](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E22) if you prefer a simpler class)
 
 ### Main events
-- **E12 Production** (or E63 Beginning of Existence) – original construction
-- One or more **E11 Modification** events – later enlargements, restorations, or changes of function
+- **[E12 Production](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E12)** (or [E63 Beginning of Existence](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E63)) – original construction
+- One or more **[E11 Modification](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E11)** events – later enlargements, restorations, or changes of function
 
 ### Simplified structure
 ```
@@ -65,10 +65,10 @@ This pattern is especially useful for Persian architecture, where buildings freq
 **Example**: A calligrapher, painter, or patron.
 
 ### What is the persistent thing?
-- The person → **E21 Person**
+- The person → **[E21 Person](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E21)**
 
 ### Main events
-- Activities they carried out (E7 Activity, E12 Production, E65 Creation, etc.)
+- Activities they carried out ([E7 Activity](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E7), [E12 Production](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E12), [E65 Creation](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E65), etc.)
 - Events that affected them (birth, death, holding an office, etc.)
 
 ### Simplified structure
@@ -88,11 +88,11 @@ The [Sven Hedin case study](../examples/sven-hedin/README.md) develops this patt
 **Example**: A scene from the Shahnameh or a biblical/quranic narrative depicted in a Persian manuscript or wall painting.
 
 ### What is the persistent thing?
-- The visual item or the conceptual subject → often modelled via **E36 Visual Item** or simply referenced through Iconclass
-- The physical carrier remains an E22
+- The visual item or the conceptual subject → often modelled via **[E36 Visual Item](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E36)** or simply referenced through Iconclass
+- The physical carrier remains an [E22](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E22)
 
 ### Linking
-- Use **P129 is about** or **P67 refers to** to connect the object or image to an Iconclass notation (or a Wikidata item).
+- Use **[P129 is about](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P129)** or **[P67 refers to](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P67)** to connect the object or image to an Iconclass notation (or a Wikidata item).
 
 This pattern shows how controlled vocabularies for subject matter fit into the object- and event-based model without replacing it.
 
@@ -121,7 +121,7 @@ Because the CRM insists on persistent identity and explicit events, these extern
 ## Next Steps
 
 - Examine the ready-to-use Turtle files in the `turtle/` directory (when available) that implement these patterns.
-- Continue to **03 – Controlled Vocabularies**, where AAT, TGN, Iconclass, and Wikidata are treated in more detail and their role in Linked Data is expanded.
+- Continue to **04 – Controlled Vocabularies**, where AAT, TGN, Iconclass, and Wikidata are treated in more detail and their role in Linked Data is expanded.
 - Or move to the Internet Archive + IIIF section if your immediate interest is digital participation.
 
 ---

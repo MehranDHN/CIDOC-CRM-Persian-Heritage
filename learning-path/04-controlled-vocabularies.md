@@ -1,6 +1,6 @@
-# 03 – Controlled Vocabularies and Their Role in Linked Data
+# 04 – Controlled Vocabularies and Their Role in Linked Data
 
-**Audience**: Scholars and students in the humanities who have read the foundations (01) and core patterns (02) and now want to understand how controlled vocabularies turn CRM models into Linked Data.
+**Audience**: Scholars and students in the humanities who have read the foundations (01), the four pillars (02), and core patterns (03) and now want to understand how controlled vocabularies turn CRM models into Linked Data.
 
 Controlled vocabularies are essential for indexing and cataloguing Persian cultural heritage. They replace free-text strings with stable, shared identifiers so that data created by different people and institutions can be connected.
 
@@ -15,11 +15,11 @@ When both use the same identifier from a controlled vocabulary, the link becomes
 
 In the CIDOC CRM this is normally done with properties such as:
 
-- `P2 has type`
-- `P45 consists of`
-- `P7 took place at`
-- `P129 is about`
-- `P67 refers to`
+- [`P2 has type`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P2)
+- [`P45 consists of`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P45)
+- [`P7 took place at`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P7)
+- [`P129 is about`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P129)
+- [`P67 refers to`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P67)
 
 The vocabulary term (or its URI) becomes the object of the property. This is one of the most direct ways the CRM participates in Linked Data.
 
@@ -113,7 +113,7 @@ Each arrow that points to an external vocabulary creates a Linked Data connectio
 
 ## Next Steps in the Learning Path
 
-- Continue to **04 – Internet Archive and IIIF**, where digital surrogates are linked to the objects and events modelled here.
+- Continue to **05 – Internet Archive and IIIF**, where digital surrogates are linked to the objects and events modelled here.
 - Or examine concrete Turtle examples (drawn from related repositories) that show these vocabulary links in practice.
 - Later revisions of this document will add more detailed Persian examples and ready-to-copy patterns for each vocabulary.
 

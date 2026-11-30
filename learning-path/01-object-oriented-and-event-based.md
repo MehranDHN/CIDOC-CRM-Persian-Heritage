@@ -2,6 +2,8 @@
 
 **Audience**: Scholars and students in the humanities (art history, architecture, history, manuscript studies, etc.) who are new to object-oriented approaches in data modelling.
 
+CRM class and property names in this path link to the [CIDOC CRM periodic table](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E1).
+
 This document introduces four conceptual ideas that you will meet throughout the CIDOC CRM:
 
 1. Its **object-oriented** character (persistent identity of things).
@@ -33,10 +35,10 @@ In CRM terms this is expressed through classes such as:
 
 | CRM Class | Typical Persian example | What it represents |
 |-----------|-------------------------|--------------------|
-| **E22 Human-Made Object** | A specific Shahnameh manuscript | A physical object made by humans |
-| **E24 Physical Human-Made Thing** | A caravanserai or mosque | A physical structure that can be modified over time |
-| **E73 Information Object** | The text of the Shahnameh, a particular inscription | The conceptual content (distinct from its physical carriers) |
-| **E21 Person** | Ferdowsi, Shah Tahmasp, a calligrapher | A historical individual |
+| **[E22 Human-Made Object](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E22)** | A specific Shahnameh manuscript | A physical object made by humans |
+| **[E24 Physical Human-Made Thing](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E24)** | A caravanserai or mosque | A physical structure that can be modified over time |
+| **[E73 Information Object](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E73)** | The text of the Shahnameh, a particular inscription | The conceptual content (distinct from its physical carriers) |
+| **[E21 Person](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E21)** | Ferdowsi, Shah Tahmasp, a calligrapher | A historical individual |
 
 The crucial point for cataloguing is: **we first decide what the “thing” is**, then we describe its history.
 
@@ -152,6 +154,8 @@ When you later open a property page on [cidoc-crm.org](https://cidoc-crm.org/), 
 
 Cultural heritage objects almost never exist in isolation. They are produced, modified, moved, used, damaged, restored, documented, and digitised. The CRM models this reality by treating **events** as first-class citizens.
 
+An **event** represents a change of state in cultural, social, or physical phenomena happening within a specific space and time. Chapter 02 develops that definition through the four pillars Event, Time, Place, and Actor, and shows how the CRM traces those changes on **endurants** (things that persist: [`E77 Persistent Item`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E77)) by recording **perdurants** (things that happen: [`E2 Temporal Entity`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E2)).
+
 ### Core idea
 
 Instead of writing a long static description (“this manuscript was made in the 16th century in Tabriz by calligrapher X and later owned by Y”), we record a sequence of events that affected the object.
@@ -160,11 +164,11 @@ Typical event classes:
 
 | CRM Class | Meaning | Persian example |
 |-----------|---------|-----------------|
-| **E12 Production** | The making of an object | Production of a Shahnameh manuscript in Tabriz, 1520s |
-| **E11 Modification** | A change to an existing object | Later addition of illumination, rebinding, or architectural enlargement of a mosque |
-| **E7 Activity** | A broader intentional action | Commissioning of a manuscript by a royal patron |
-| **E65 Creation** | Creation of conceptual content | Composition of a particular illustration or poem |
-| **E63 Beginning of Existence** | The moment something starts to exist | Founding of a caravanserai |
+| **[E12 Production](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E12)** | The making of an object | Production of a Shahnameh manuscript in Tabriz, 1520s |
+| **[E11 Modification](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E11)** | A change to an existing object | Later addition of illumination, rebinding, or architectural enlargement of a mosque |
+| **[E7 Activity](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E7)** | A broader intentional action | Commissioning of a manuscript by a royal patron |
+| **[E65 Creation](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E65)** | Creation of conceptual content | Composition of a particular illustration or poem |
+| **[E63 Beginning of Existence](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E63)** | The moment something starts to exist | Founding of a caravanserai |
 
 A simplified pattern that appears again and again is:
 
@@ -234,13 +238,13 @@ flowchart TB
 
 | Property | Quantification | Reading on our examples |
 |---|---|---|
-| **P98 brought into life** | one to many, necessary, dependent `(1,n:1,1)` | One birth may bring several people into life (twins). **Each person has exactly one birth.** Hedin has one `E67 Birth`. |
-| **P100 was death of** | the same shape `(1,n:1,1)` | Each person has exactly one death event. |
-| **P4 has time-span** | many to one, necessary, dependent `(1,1:1,n)` | **Each activity has exactly one `E52 Time-Span`.** Several events may share a span if the sources justify it. Give each expedition a single `P4` link. |
-| **P14 carried out by** | many to many `(0,n:0,n)` | One journey may list Hedin and other actors. Hedin may carry out many journeys (1886, 1890, the three Central Asia expeditions, 1916). |
-| **P46 is composed of** | many to many `(0,n:0,n)` | The Tabas `E78 Collection` has 67 members. One photograph may also belong to another research grouping. |
-| **P138 represents** | many to many `(0,n:0,n)` | One visual item may represent Tabas, a mosque, a horse, and a square together. One Wikidata concept may be represented on many plates. |
-| **P2 has type** | many to many `(0,n:0,n)` | A plate may carry AAT *photographs* (`aat:300046300`) and a project activity type. |
+| **[P98 brought into life](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P98)** | one to many, necessary, dependent `(1,n:1,1)` | One birth may bring several people into life (twins). **Each person has exactly one birth.** Hedin has one [`E67 Birth`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E67). |
+| **[P100 was death of](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P100)** | the same shape `(1,n:1,1)` | Each person has exactly one death event. |
+| **[P4 has time-span](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P4)** | many to one, necessary, dependent `(1,1:1,n)` | **Each activity has exactly one [`E52 Time-Span`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E52).** Several events may share a span if the sources justify it. Give each expedition a single [`P4`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P4) link. |
+| **[P14 carried out by](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P14)** | many to many `(0,n:0,n)` | One journey may list Hedin and other actors. Hedin may carry out many journeys (1886, 1890, the three Central Asia expeditions, 1916). |
+| **[P46 is composed of](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P46)** | many to many `(0,n:0,n)` | The Tabas [`E78 Collection`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E78) has 67 members. One photograph may also belong to another research grouping. |
+| **[P138 represents](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P138)** | many to many `(0,n:0,n)` | One visual item may represent Tabas, a mosque, a horse, and a square together. One Wikidata concept may be represented on many plates. |
+| **[P2 has type](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P2)** | many to many `(0,n:0,n)` | A plate may carry AAT *photographs* (`aat:300046300`) and a project activity type. |
 
 Cardinality is why the Hedin graph keeps **one person**, **one birth**, **one death**, and **many activities**: those are the `(1,1)` and `(0,n)` distinctions written as nodes.
 
@@ -312,12 +316,14 @@ This sequence—object identity, logical statements, events, cardinality, then v
 
 ### Next steps in this learning path
 
-- Continue to **02 – Core Persian Examples**, where these ideas are applied to concrete cases (manuscript page, architectural object, etc.).
+- Continue to **02 – Events, Time, Place, and Actors**, where the four pillars of a CRM historical claim are set out.
+- Then **03 – Core Persian Examples**, where those ideas are applied to a manuscript, a building, a person, and an iconographic subject.
 - Or jump to the `examples/` and `turtle/` directories if you prefer to see complete worked examples immediately.
 
 ### Further reading (optional)
 
 - CIDOC CRM official site: https://cidoc-crm.org/ — each class and property lists **In First Order Logic** and **Quantification**
+- [CIDOC CRM periodic table](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E1) — lookup for every `E` class and `P` property in this path
 - Getty CONA: https://www.getty.edu/research/tools/vocabularies/cona/
 - CRMdig specification (available from the CIDOC CRM website)
 
