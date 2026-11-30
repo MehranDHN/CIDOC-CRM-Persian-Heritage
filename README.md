@@ -31,10 +31,11 @@ The materials are organised as a progressive path. Start here:
 | # | Document | Focus |
 |---|----------|-------|
 | **1** | [Object-Oriented and Event-Based Foundations](learning-path/01-object-oriented-and-event-based.md) | Visual introduction to entities, events, RDF triples, first-order logic, cardinality (quantification), domain/range, OWL, and SKOS |
-| **2** | [Core Persian Heritage Patterns](learning-path/02-core-persian-examples.md) | Reusable patterns for manuscripts, architecture, persons, and iconography |
-| **3** | [Controlled Vocabularies and Linked Data](learning-path/03-controlled-vocabularies.md) | How CRM/OWL models and SKOS vocabularies work together with AAT, TGN, Iconclass, Wikidata, and CONA |
-| **4** | [Internet Archive and IIIF](learning-path/04-internet-archive-and-iiif.md) | Using IA + IIIF as a participation layer for digital surrogates |
-| **5** | [From Examples to Practice](learning-path/05-from-examples-to-practice.md) | Minimal Turtle patterns, SPARQL starters, and contribution checklist |
+| **2** | [Events, Time, Place, and Actors](learning-path/02-events-time-place-actors.md) | The four CRM pillars: a change of state in space and time, with actors |
+| **3** | [Core Persian Heritage Patterns](learning-path/03-core-persian-examples.md) | Reusable patterns for manuscripts, architecture, persons, and iconography |
+| **4** | [Controlled Vocabularies and Linked Data](learning-path/04-controlled-vocabularies.md) | How CRM/OWL models and SKOS vocabularies work together with AAT, TGN, Iconclass, Wikidata, and CONA |
+| **5** | [Internet Archive and IIIF](learning-path/05-internet-archive-and-iiif.md) | Using IA + IIIF as a participation layer for digital surrogates |
+| **6** | [From Examples to Practice](learning-path/06-from-examples-to-practice.md) | Minimal Turtle patterns, SPARQL starters, and contribution checklist |
 
 Each section can be read independently, but they are designed to be followed in order. The first worked example, the [Sven Hedin case study](examples/sven-hedin/README.md), applies the event-centric approach while distinguishing documented journeys from claims that still need route evidence.
 
@@ -45,10 +46,11 @@ CIDOC-CRM-Persian-Heritage/
 ├── README.md
 ├── learning-path/
 │   ├── 01-object-oriented-and-event-based.md
-│   ├── 02-core-persian-examples.md
-│   ├── 03-controlled-vocabularies.md
-│   ├── 04-internet-archive-and-iiif.md
-│   └── 05-from-examples-to-practice.md
+│   ├── 02-events-time-place-actors.md
+│   ├── 03-core-persian-examples.md
+│   ├── 04-controlled-vocabularies.md
+│   ├── 05-internet-archive-and-iiif.md
+│   └── 06-from-examples-to-practice.md
 ├── examples/
 │   └── sven-hedin/
 │       ├── README.md
@@ -99,10 +101,10 @@ See the `internet-archive-iiif/` directory for details.
 ## Quick Start
 
 1. Begin with [01 – Object-Oriented and Event-Based Foundations](learning-path/01-object-oriented-and-event-based.md).
-2. Continue through the learning path in order (documents 02–05).
+2. Continue through the learning path in order (documents 02–06).
 3. Examine the [Sven Hedin case study](examples/sven-hedin/README.md), its [Turtle model](examples/sven-hedin/sven-hedin.ttl), and the [illustrated report](examples/sven-hedin/report.md) generated from that graph.
 4. Optionally render other views with [`scripts/rdf_to_markdown_report.py`](scripts/rdf_to_markdown_report.py).
-5. Use the contribution checklist in document 05 if you wish to add material.
+5. Use the contribution checklist in document 06 if you wish to add material.
 
 ## Contributing
 
