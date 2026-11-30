@@ -2,6 +2,8 @@
 
 **Audience**: Scholars and students in the humanities who have read the foundations (01) and the four pillars Event, Time, Place, and Actor (02), and are now ready to apply them to concrete Persian material.
 
+CRM class and property names in this document link to the [CIDOC CRM periodic table](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E1).
+
 This document presents a small set of recurring modelling patterns using examples from Persian art, architecture, and history. Each pattern starts from a persistent object, then shows the main events that shaped it, and indicates where controlled vocabularies and Linked Data links can later be attached.
 
 The goal is not to produce a complete catalogue record, but to give you a clear mental template you can reuse.
@@ -21,13 +23,8 @@ The goal is not to produce a complete catalogue record, but to give you a clear 
 - Optionally **[E65 Creation](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E65)** – the creation of specific illustrations or the original composition of the text (if you wish to model them separately)
 
 ### Simplified structure
-```
-E22 Manuscript
-    ← P108 was produced by ← E12 Production
-                               ← P14 carried out by ← E39 Actor (calligrapher, workshop, patron)
-                               ← P7 took place at ← E53 Place
-                               ← P4 has time-span ← E52 Time-Span
-```
+
+[E22](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E22) Manuscript ← [P108 was produced by](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P108) ← [E12 Production](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E12) ← [P14 carried out by](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P14) ← [E39 Actor](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E39) (calligrapher, workshop, patron); [P7 took place at](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P7) ← [E53 Place](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E53); [P4 has time-span](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P4) ← [E52 Time-Span](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E52).
 
 Later you can attach:
 - AAT terms for materials and techniques (paper, ink, illumination)
@@ -49,14 +46,8 @@ This pattern keeps the physical object, its content, and its production history 
 - One or more **[E11 Modification](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E11)** events – later enlargements, restorations, or changes of function
 
 ### Simplified structure
-```
-E24 Building
-    ← P108 was produced by ← E12 Production (original)
-    ← P31 was modified by ← E11 Modification (later phase)
-                            ← P14 carried out by ← Actor
-                            ← P7 took place at ← Place
-                            ← P4 has time-span ← Time-Span
-```
+
+[E24](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E24) Building ← [P108 was produced by](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P108) ← [E12 Production](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E12) (original); ← [P31 was modified by](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P31) ← [E11 Modification](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E11) (later phase) ← [P14 carried out by](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P14) ← [E39 Actor](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E39); [P7 took place at](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P7) ← [E53 Place](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E53); [P4 has time-span](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P4) ← [E52 Time-Span](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E52).
 
 This pattern is especially useful for Persian architecture, where buildings frequently show multiple historical layers. Each modification remains an event linked to the same persistent building.
 
@@ -69,15 +60,11 @@ This pattern is especially useful for Persian architecture, where buildings freq
 
 ### Main events
 - Activities they carried out ([E7 Activity](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E7), [E12 Production](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E12), [E65 Creation](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E65), etc.)
-- Events that affected them (birth, death, holding an office, etc.)
+- Events that affected them ([E67 Birth](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E67), [E69 Death](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E69), holding an office, etc.)
 
 ### Simplified structure
-```
-E21 Person
-    → P14 carried out by ← E7 Activity / E12 Production
-                           ← P7 took place at ← Place
-                           ← P4 has time-span ← Time-Span
-```
+
+[E21 Person](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E21) ← [P14 carried out by](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P14) ← [E7 Activity](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E7) / [E12 Production](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E12); [P7 took place at](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P7) ← [E53 Place](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E53); [P4 has time-span](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P4) ← [E52 Time-Span](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E52).
 
 Wikidata and ULAN are natural places to align person records. Once the person is stably identified, all the events they participated in can be linked.
 
@@ -96,91 +83,103 @@ The [Sven Hedin case study](../examples/sven-hedin/README.md) develops this patt
 
 This pattern shows how controlled vocabularies for subject matter fit into the object- and event-based model without replacing it.
 
-## Modeling a Historical Milestone as Example
+## Pattern 5: A Historical Milestone (the 1906 Mashrouteh)
 
-Applying the CIDOC Conceptual Reference Model (CRM) to a historical milestone like the **1906 Persian (Iranian) Constitutional Revolution (*Mashrouteh*)** illustrates how the ontology transforms historical narratives into structured, machine-readable knowledge.
+Applying the CIDOC CRM to a historical milestone such as the **1906 Persian (Iranian) Constitutional Revolution (*Mashrouteh*)** shows how a narrative becomes a graph of the four pillars from [chapter 02](02-events-time-place-actors.md).
 
-Because CIDOC CRM is **event-centric**, it models history as a network of **perdurants** (events and activities happening in time) that connect and modify **endurants** (people, groups, physical documents, and abstract texts) across specific spatial and temporal boundaries.
+The CRM is event-centric: it models history as **perdurants** ([`E2 Temporal Entity`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E2) — events and activities in time) that connect and modify **endurants** ([`E77 Persistent Item`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E77) — people, groups, physical documents, and abstract texts) across specific spatial and temporal boundaries. An event is a change of state in cultural, social, or physical phenomena happening within a specific space and time.
 
+### Core entity classification
 
-### **1. Core Entity Classification**
+| Component | CRM class | Instance | Nature |
+|---|---|---|---|
+| Macro event / historical era | [`E4 Period`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E4) (or [`E5 Event`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E5)) | 1906 Persian Constitutional Revolution | Perdurant: a coherent set of social, political, and physical interactions |
+| Spatial extent | [`E53 Place`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E53) | Tehran, Qajar Persia (Iran) | Place of the period |
+| Temporal extent | [`E52 Time-Span`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E52) with [`E61 Time Primitive`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E61) | 1905–1911 CE (macro) or August 1906 CE (signing phase) | Time pillar |
+| Actor (person) | [`E21 Person`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E21) | Mozaffar al-Din Shah Qajar | Endurant |
+| Actor (group) | [`E74 Group`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E74) | Persian Constitutionalist Coalition (merchants, clergymen, intellectuals) | Endurant |
+| Intellectual text | [`E33 Linguistic Object`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E33) / [`E28 Conceptual Object`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E28) | Text of the *Farman-e Mashrouteh* (Royal Proclamation) | Endurant (conceptual) |
+| Physical manuscript | [`E22 Human-Made Object`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E22) | Calligraphed and sealed proclamation | Endurant (physical) |
 
-To model the revolution, the CRM first categorizes the key historical components into their primary classes:
+### Sub-event A: protests and sanctuary (*Bast* at the British Legation)
 
-*   **The Macro Event / Historical Era:** 
-    *   **Class:** `E4 Period` (or `E5 Event`)
-    *   **Instance:** *1906 Persian Constitutional Revolution*
-    *   **Nature:** A perdurant (temporal entity) representing a coherent set of social, political, and physical interactions.
-*   **The Spatial Extent:**
-    *   **Class:** `E53 Place`
-    *   **Instance:** *Tehran, Qajar Persia (Iran)*
-    *   **Nature:** A defined 2D/3D spatial area on the surface of the Earth.
-*   **The Temporal Extent:**
-    *   **Class:** `E52 Time-Span`
-    *   **Value (`E61 Time Primitive`):** `1905–1911 CE` (macro) or `August 1906 CE` (signing phase).
-*   **The Key Actors (Endurants):**
-    *   **`E21 Person`:** *Mozaffar al-Din Shah Qajar* (Monarch).
-    *   **`E74 Group`:** *Persian Constitutionalist Coalition* (comprising merchants, clergymen, intellectuals).
-*   **The Intellectual & Physical Deliverables:**
-    *   **`E33 Linguistic Object` / `E28 Conceptual Object`:** The intellectual text of the *Farman-e Mashrouteh* (Royal Proclamation).
-    *   **`E22 Human-Made Object`:** The original calligraphed and sealed physical manuscript of the Royal Proclamation.
+The mass gathering of constitutional protestors in July–August 1906 is an [`E7 Activity`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E7) (intentional [`E5 Event`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E5)).
 
+| Property | Object |
+|---|---|
+| [`P14 carried out by`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P14) | Persian Constitutionalist Coalition ([`E74 Group`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E74)) |
+| [`P7 took place at`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P7) | Grounds of the British Legation, Tehran ([`E53 Place`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E53)) |
+| [`P4 has time-span`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P4) | July–August 1906 ([`E52 Time-Span`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E52)) |
 
-### **2. Step-by-Step Semantic Breakdown of Key Sub-Events**
+### Sub-event B: composing and signing the Royal Decree (*Farman-e Mashrouteh*)
 
-#### **Sub-Event A: The Protests and Sanctuary (*Bast* at the British Legation)**
-*   **Event:** The mass gathering of constitutional protestors in July–August 1906.
-*   **CRM Modeling:**
-    *   The protest is instantiated as an **`E7 Activity`** (a specialized `E5 Event` driven by intentional action).
-    *   It is linked to the social group using **`P14 carried out by`** \\(\rightarrow\\) `Persian Constitutionalist Coalition` (`E74 Group`).
-    *   It is linked to the location using **`P7 took place at`** \\(\rightarrow\\) `Grounds of the British Legation, Tehran` (`E53 Place`).
-    *   It is linked to its timeframe using **`P4 has time-span`** \\(\rightarrow\\) `July–August 1906` (`E52 Time-Span`).
+Mozaffar al-Din Shah Qajar signing the decree on 5 August 1906 is an [`E65 Creation`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E65) (subclass of [`E7 Activity`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E7) and [`E63 Beginning of Existence`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E63)).
 
-#### **Sub-Event B: Composing and Signing the Royal Decree (*Farman-e Mashrouteh*)**
-*   **Event:** Mozaffar al-Din Shah Qajar officially signing the decree granting a constitutional assembly on August 5, 1906.
-*   **CRM Modeling:**
-    *   The act of authoring and issuing the decree is an **`E65 Creation`** event (a subclass of `E7 Activity` and `E63 Beginning of Existence`).
-    *   **`P14 carried out by`** \\(\rightarrow\\) `Mozaffar al-Din Shah Qajar` (`E21 Person`).
-    *   **`P14.1 in the role of`** \\(\rightarrow\\) `Monarch / Signatory` (`E55 Type`).
-    *   **`P17 was motivated by`** \\(\rightarrow\\) `Protests at the British Legation` (`E7 Activity`).
-    *   **`P94 has created`** \\(\rightarrow\\) `Text of the Farman-e Mashrouteh` (`E33 Linguistic Object`).
+| Property | Object |
+|---|---|
+| [`P14 carried out by`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P14) | Mozaffar al-Din Shah Qajar ([`E21 Person`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E21)) |
+| [`P14.1 in the role of`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P14.1) | Monarch / Signatory ([`E55 Type`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E55)) |
+| [`P17 was motivated by`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P17) | Protests at the British Legation ([`E7 Activity`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E7)) |
+| [`P94 has created`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P94) | Text of the *Farman-e Mashrouteh* ([`E33 Linguistic Object`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E33)) |
 
-#### **Sub-Event C: Calligraphing and Producing the Physical Document**
-*   **Event:** The physical drafting, ornamentation, and sealing of the manuscript paper.
-*   **CRM Modeling:**
-    *   The physical creation is an **`E12 Production`** event.
-    *   **`P108 has produced`** \\(\rightarrow\\) `Physical Farman Manuscript` (`E22 Human-Made Object`).
-    *   **`P128 carries`** \\(\rightarrow\\) `Text of the Farman-e Mashrouteh` (`E33 Linguistic Object`).
+### Sub-event C: calligraphing and producing the physical document
 
+The drafting, ornamentation, and sealing of the manuscript is an [`E12 Production`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E12).
 
-### **3. Complete Semantic Knowledge Graph (Triples)**
+| Property | Object |
+|---|---|
+| [`P108 has produced`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P108) | Physical Farman manuscript ([`E22 Human-Made Object`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E22)) |
 
-```text
-[1906 Persian Constitutional Revolution] (E4 Period)
-  ├── P4 has time-span ───────────────> [August 1906 CE] (E52 Time-Span)
-  │                                       └── P82 at some time within ──> "1906-08-05" (E61 Time Primitive)
-  ├── P7 took place at ───────────────> [Tehran, Qajar Persia] (E53 Place)
-  └── P9 consists of (has sub-event) ─> [Signing of the Royal Farman] (E65 Creation)
-                                          ├── P14 carried out by ─────> [Mozaffar al-Din Shah] (E21 Person)
-                                          │                               └── P14.1 in the role of ──> [Qajar Monarch] (E55 Type)
-                                          ├── P17 was motivated by ───> [Bast Sanctuary Protest] (E7 Activity)
-                                          │                               └── P7 took place at ─────> [British Legation Grounds] (E53 Place)
-                                          └── P94 has created ────────> [Text of Farman-e Mashrouteh] (E33 Linguistic Object)
-                                                                          ▲
-                                                                          │ P128 is carried by
-                                                                          │
-                                                                        [Physical Royal Decree Manuscript] (E22 Human-Made Object)
-                                                                          ▲
-                                                                          │ P108 was produced by
-                                                                          │
-                                                                        [Calligraphy & Sealing Work] (E12 Production)
+The physical manuscript [`P128 carries`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P128) the text of the Farman ([`E33 Linguistic Object`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E33)).
+
+### Semantic graph
+
+```mermaid
+flowchart TB
+    Period["E4 Period<br/>1906 Mashrouteh"]
+    Ts["E52 Time-Span<br/>August 1906"]
+    Date["E61 1906-08-05"]
+    Tehran["E53 Place<br/>Tehran, Qajar Persia"]
+    Sign["E65 Creation<br/>Signing of the Farman"]
+    Shah["E21 Mozaffar al-Din Shah"]
+    Role["E55 Qajar Monarch"]
+    Bast["E7 Activity<br/>Bast sanctuary protest"]
+    Legation["E53 British Legation grounds"]
+    Text["E33 Text of Farman-e Mashrouteh"]
+    Ms["E22 Physical royal decree"]
+    Prod["E12 Calligraphy and sealing"]
+    Period -->|"P4 has time-span"| Ts
+    Ts -->|"P82 at some time within"| Date
+    Period -->|"P7 took place at"| Tehran
+    Period -->|"P9 consists of"| Sign
+    Sign -->|"P14 carried out by"| Shah
+    Sign -->|"P14.1 in the role of"| Role
+    Sign -->|"P17 was motivated by"| Bast
+    Bast -->|"P7 took place at"| Legation
+    Sign -->|"P94 has created"| Text
+    Ms -->|"P128 carries"| Text
+    Prod -->|"P108 has produced"| Ms
+    click Period "https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E4"
+    click Ts "https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E52"
+    click Date "https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E61"
+    click Tehran "https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E53"
+    click Sign "https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E65"
+    click Shah "https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E21"
+    click Role "https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E55"
+    click Bast "https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E7"
+    click Legation "https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E53"
+    click Text "https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E33"
+    click Ms "https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E22"
+    click Prod "https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E12"
 ```
 
+Open each code on the [periodic table](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E4): [`E4`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E4), [`E52`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E52), [`E61`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E61), [`E53`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E53), [`E65`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E65), [`E21`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E21), [`E55`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E55), [`E7`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E7), [`E33`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E33), [`E22`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E22), [`E12`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E12), [`P4`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P4), [`P82`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P82), [`P7`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P7), [`P9`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P9), [`P14`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P14), [`P14.1`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P14.1), [`P17`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P17), [`P94`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P94), [`P128`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P128), [`P108`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P108).
 
-### **4. Why This Ontological Precision Matters**
+### Why this precision matters
 
-1. **Separating Message from Medium (`E33` vs. `E22`):** By separating the **abstract text** (`E33 Linguistic Object`) from the **physical paper** (`E22 Human-Made Object`) using `P128 carries`, researchers can document multiple manuscript copies, modern printed books, or digital transcriptions of the 1906 Constitution while linking them all back to a single original creation event (`E65`).
-2. **Disjointness and Logical Reasoning:** The model enforces that the event (signing the decree) is disjoint from the actor (the Shah) and the object (the paper). This prevents data confusion across disparate archival systems when querying for all historical events carried out by Qajar rulers in Tehran during August 1906.
+Separating message from medium keeps the abstract text ([`E33 Linguistic Object`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E33)) distinct from the physical paper ([`E22 Human-Made Object`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E22)) via [`P128 carries`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P128). Copies, printed books, and digital transcriptions of the 1906 Constitution can all point back to one [`E65 Creation`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E65).
+
+The signing event, the Shah, and the paper remain disjoint nodes. A query can then ask for historical events [`P14 carried out by`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P14) Qajar rulers, [`P7 took place at`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P7) Tehran, in August 1906.
 
 
 
@@ -190,11 +189,11 @@ Each pattern above creates stable nodes (the objects and events) that can later 
 
 | External resource | Typical role | Example link |
 |-------------------|--------------|--------------|
-| Getty AAT | Type, material, technique | `P2 has type` → AAT term |
-| Getty TGN | Place | `P7 took place at` → TGN place |
-| Iconclass | Subject / iconography | `P129 is about` → Iconclass notation |
+| Getty AAT | Type, material, technique | [`P2 has type`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P2) → AAT term |
+| Getty TGN | Place | [`P7 took place at`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P7) → TGN place |
+| Iconclass | Subject / iconography | [`P129 is about`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P129) → Iconclass notation |
 | Wikidata | Persons, works, places, identifiers | Direct URI or alignment |
-| Getty CONA | Cultural object authority | Reference for the E22/E24 |
+| Getty CONA | Cultural object authority | Reference for the [`E22`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E22) / [`E24`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E24) |
 | Internet Archive IIIF | Digital surrogate | Link from physical object to digital object |
 
 Because the CRM insists on persistent identity and explicit events, these external links remain meaningful and reusable. This is the practical bridge between traditional cataloguing and Linked Data.
@@ -214,4 +213,4 @@ Because the CRM insists on persistent identity and explicit events, these extern
 
 ---
 
-These four patterns cover the majority of cases you will meet when indexing Persian cultural heritage with the CIDOC CRM. They can be combined and extended as needed.
+These five patterns cover the majority of cases you will meet when indexing Persian cultural heritage with the CIDOC CRM. They can be combined and extended as needed.
