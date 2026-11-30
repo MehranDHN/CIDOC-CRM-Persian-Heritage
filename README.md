@@ -16,7 +16,7 @@ Most formal CIDOC CRM documentation and published examples remain strongly orien
 
 This repository provides a progressive learning path that:
 
-- Introduces the **object-oriented** and **event-centric** nature of the CIDOC CRM using concrete Persian examples.
+- Introduces the **object-oriented** and **event-centric** nature of the CIDOC CRM using concrete Persian examples, including Event, Time, Place, and Actor, and how perdurants trace change of state on endurants.
 - Explains core Digital Humanities data concepts visually, without assuming prior RDF or ontology experience.
 - Treats **indexing and cataloguing** of Persian cultural heritage as the core practical goal.
 - Demonstrates systematic use of established controlled vocabularies (**AAT**, **TGN**, **Iconclass**) and **Wikidata** as a knowledge base.
@@ -31,13 +31,13 @@ The materials are organised as a progressive path. Start here:
 | # | Document | Focus |
 |---|----------|-------|
 | **1** | [Object-Oriented and Event-Based Foundations](learning-path/01-object-oriented-and-event-based.md) | Visual introduction to entities, events, RDF triples, first-order logic, cardinality (quantification), domain/range, OWL, and SKOS |
-| **2** | [Events, Time, Place, and Actors](learning-path/02-events-time-place-actors.md) | The four CRM pillars: a change of state in space and time, with actors |
+| **2** | [Events, Time, Place, and Actors](learning-path/02-events-time-place-actors.md) | Four CRM pillars; events as change of state; endurants and perdurants |
 | **3** | [Core Persian Heritage Patterns](learning-path/03-core-persian-examples.md) | Reusable patterns for manuscripts, architecture, persons, and iconography |
 | **4** | [Controlled Vocabularies and Linked Data](learning-path/04-controlled-vocabularies.md) | How CRM/OWL models and SKOS vocabularies work together with AAT, TGN, Iconclass, Wikidata, and CONA |
 | **5** | [Internet Archive and IIIF](learning-path/05-internet-archive-and-iiif.md) | Using IA + IIIF as a participation layer for digital surrogates |
 | **6** | [From Examples to Practice](learning-path/06-from-examples-to-practice.md) | Minimal Turtle patterns, SPARQL starters, and contribution checklist |
 
-Each section can be read independently, but they are designed to be followed in order. The first worked example, the [Sven Hedin case study](examples/sven-hedin/README.md), applies the event-centric approach while distinguishing documented journeys from claims that still need route evidence.
+Each section can be read independently, but they are designed to be followed in order. The first worked example, the [Sven Hedin case study](examples/sven-hedin/README.md), applies Event, Time, Place, and Actor: Hedin is one endurant; birth, expeditions, and productions are perdurants that change his state. Documented journeys stay distinct from claims that still need route evidence.
 
 ## Repository Structure
 
@@ -69,8 +69,8 @@ CIDOC-CRM-Persian-Heritage/
 
 ## Core Principles
 
-- **Object-oriented**: Every physical or conceptual thing has a persistent identity (E22 Human-Made Object, E24 Physical Human-Made Thing, E73 Information Object, etc.).
-- **Event-centric**: Production, modification, use, and documentation are modelled as events (E12 Production, E11 Modification, E7 Activity, E65 Creation, …).
+- **Object-oriented**: Every physical or conceptual thing has a persistent identity ([`E22 Human-Made Object`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E22), [`E24 Physical Human-Made Thing`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E24), [`E73 Information Object`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E73), [`E77 Persistent Item`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E77)).
+- **Event-centric**: An event is a change of state in cultural, social, or physical phenomena in a specific space and time. Production, modification, use, and documentation are perdurants ([`E2 Temporal Entity`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E2): [`E12 Production`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E12), [`E11 Modification`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E11), [`E7 Activity`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E7), [`E65 Creation`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E65)) attached to those endurants.
 - **Controlled vocabularies first**: Prefer AAT, TGN, Iconclass, and Wikidata over free-text strings whenever possible.
 - **Digital surrogates as first-class citizens**: IIIF Manifests and Canvases (especially from Internet Archive) are linked to the conceptual objects they represent.
 - **Minimal but expandable**: Start with a small, correct core and extend only when necessary.
