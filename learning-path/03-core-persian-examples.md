@@ -181,6 +181,43 @@ Separating message from medium keeps the abstract text ([`E33 Linguistic Object`
 
 The signing event, the Shah, and the paper remain disjoint nodes. A query can then ask for historical events [`P14 carried out by`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P14) Qajar rulers, [`P7 took place at`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P7) Tehran, in August 1906.
 
+## Pattern 6: A Seal Impression on a Manuscript Page
+
+**Example**: A seal impression recorded on folio 1a of a manuscript.
+
+First separate the **physical page**, the **mark on the page**, and their
+**digital images**:
+
+| Thing | Simple meaning | CRM link |
+|---|---|---|
+| Manuscript and leaf | The physical book and one of its physical leaves | [`P46 is composed of`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P46) links the manuscript to the leaf |
+| Seal impression | The physical mark left on the leaf | The leaf [`P56 bears feature`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P56) the impression |
+| Inscription | The writing carried by the physical leaf | The leaf [`P128 carries`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=P128) an [`E34 Inscription`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E34) |
+| IIIF page and seal Canvases | Digital views, not the physical page or impression | Each Canvas refers to the physical thing it shows |
+
+```text
+Physical manuscript
+  └─ P46 is composed of → Physical leaf, folio 1a
+                            ├─ P56 bears feature → Seal impression
+                            └─ P128 carries → Inscription
+
+Source IIIF Collection
+  └─ contains → IIIF Manifest
+                  ├─ Canvas: seal close-up → refers to impression
+                  └─ Canvas: whole page → refers to leaf
+```
+
+The [TÜYEK Seal Database case study](../examples/tuyek-seals/README.md)
+demonstrates this with record `yekmu0001`. The record identifies a manuscript
+and folio, and its IIIF Manifest has separate seal and page Canvases. This is a
+careful working interpretation: the record and images support an impression
+on the page, but they do not prove that the seal matrix itself survives.
+Likewise, the Manifest does not give coordinates that locate the close-up on
+the whole-page Canvas, so do not invent that link.
+
+If the database instead describes a separate seal matrix, model it as another
+physical object. Link it to the impression only when a source supports that
+claim.
 
 
 ## How These Patterns Support Linked Data
@@ -208,9 +245,10 @@ Because the CRM insists on persistent identity and explicit events, these extern
 ## Next Steps
 
 - Examine the ready-to-use Turtle files in the `turtle/` directory (when available) that implement these patterns.
+- Compare the [TÜYEK seal case study](../examples/tuyek-seals/README.md) and its [Turtle graph](../examples/tuyek-seals/tuyek-seals.ttl) with the [Sven Hedin case study](../examples/sven-hedin/README.md).
 - Continue to **04 – Controlled Vocabularies**, where AAT, TGN, Iconclass, and Wikidata are treated in more detail and their role in Linked Data is expanded.
 - Or move to the Internet Archive + IIIF section if your immediate interest is digital participation.
 
 ---
 
-These five patterns cover the majority of cases you will meet when indexing Persian cultural heritage with the CIDOC CRM. They can be combined and extended as needed.
+These six patterns cover recurring cases you will meet when indexing Persian cultural heritage with the CIDOC CRM. They can be combined and extended as needed.

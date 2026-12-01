@@ -17,7 +17,7 @@ The CIDOC CRM is built so that a historical claim can be asked four questions:
 
 The persistent object from chapter 01 (a manuscript, a mosque, a photograph, a person) stays in the graph. Events, time-spans, places, and actors are the nodes that *situate* it.
 
-The [Sven Hedin case study](../examples/sven-hedin/README.md) is the running example: three Central Asian expeditions, year bounds rather than exact days, Tabas as a place, Hedin as actor.
+The [Sven Hedin case study](../examples/sven-hedin/README.md) is the running example for people and events: three Central Asian expeditions, year bounds rather than exact days, Tabas as a place, Hedin as actor. The [TÜYEK seal case study](../examples/tuyek-seals/README.md) adds a different question: how a physical page can bear a seal impression while a catalogue record and IIIF images describe or show it.
 
 ```mermaid
 flowchart TB

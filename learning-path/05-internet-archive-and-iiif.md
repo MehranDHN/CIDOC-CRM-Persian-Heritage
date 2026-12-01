@@ -4,6 +4,8 @@
 
 The Internet Archive (IA) offers a practical, low-barrier way to publish digitised resources that are otherwise inaccessible or scattered. Its IIIF service makes those resources citable and reusable. This document shows how IA + IIIF can be combined with the object-oriented and event-based modelling you have already learned.
 
+IIIF is also used by cultural institutions to publish their own collections. The same ideas apply whether a Manifest comes from Internet Archive or an institutional IIIF server.
+
 ---
 
 ## Why Internet Archive Matters for This Learning Path
@@ -42,6 +44,37 @@ E22 Physical Manuscript
 
 You do not need a full CRMdig implementation at the beginning. Even a clear, documented link from the CRM object to the IA IIIF Manifest or Canvas is already useful.
 
+## Using an Existing IIIF Collection
+
+A IIIF Collection groups Manifests; each Manifest can contain Canvases. A
+research project may select a small number of those records without replacing
+or copying the source Collection.
+
+The [TÜYEK Seal Database case study](../examples/tuyek-seals/README.md) uses
+this structure:
+
+```text
+TÜYEK IIIF Collection (the source, about 3,600 Manifests)
+  └─ selected Manifest
+       ├─ Canvas of the seal
+       └─ Canvas of the manuscript page
+
+Project sample (40 selected catalogue records)
+  └─ points back to the original records and Manifests
+```
+
+Keep the source Collection URI in the model and mark each chosen Manifest as
+part of that source. Make a separate project Collection for the selected
+sample. This makes it clear that the project uses 40 records from a much
+larger source rather than claiming the source itself contains only 40.
+
+A Canvas is a digital view, not the physical object. In the seal example, the
+page Canvas refers to the manuscript leaf and the seal Canvas refers to the
+candidate impression. The physical relationship—“the leaf bears this
+impression”—is modelled separately. Do not treat the two Canvases as proof of
+an exact position on the page unless the Manifest provides an annotation or
+coordinates for it.
+
 ## Contribution Workflow (Lightweight)
 
 This is a practical sequence for people who want to add currently inaccessible material:
@@ -70,6 +103,7 @@ The result is a contribution that is both human-readable and machine-actionable.
 - Always respect copyright and cultural sensitivity when uploading.
 - Prefer high-quality images when possible; IIIF works with the derivatives IA generates.
 - Keep the distinction between the physical/conceptual object and its digital surrogate clear in your documentation.
+- Preserve the source IIIF Collection as well as each selected Manifest; keep any project sample separate from the source Collection.
 - Later revisions of this section will include concrete examples drawn from related repositories and ready-to-adapt Turtle snippets.
 
 ## Next Steps in the Learning Path
@@ -80,4 +114,4 @@ The result is a contribution that is both human-readable and machine-actionable.
 
 ---
 
-The Internet Archive does not replace careful cataloguing. It provides an accessible place to put the digital surrogates so that the object-oriented, event-based, and vocabulary-rich descriptions created with the CIDOC CRM can point to something real and publicly available.
+IIIF does not replace careful cataloguing. Whether the images come from Internet Archive or an institutional Collection, they provide digital views that the object-oriented, event-based, and vocabulary-rich descriptions created with the CIDOC CRM can point to.

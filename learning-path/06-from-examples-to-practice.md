@@ -2,7 +2,7 @@
 
 **Audience**: Scholars, students, and practitioners who have followed the learning path and now want reusable patterns, queries, and contribution templates they can adapt.
 
-This document collects practical starting points. Most concrete examples will later be drawn from related repositories and added here (or linked from here). The focus is on small, correct, and reusable pieces rather than large complete models.
+This document collects practical starting points from the [Sven Hedin](../examples/sven-hedin/README.md) and [TÜYEK seal](../examples/tuyek-seals/README.md) case studies. The focus is on small, correct, and reusable pieces rather than large complete models.
 
 ---
 
@@ -39,6 +39,42 @@ This document collects practical starting points. Most concrete examples will la
 ```
 
 (These are intentionally minimal. Real examples will replace the placeholder URIs with terms and identifiers taken from actual Persian heritage material.)
+
+### Pattern C – Source IIIF Collection, Page, and Seal Impression
+
+Keep the source IIIF Collection, its Manifest, the physical page, and the
+seal impression as separate things. In plain language: the page bears the
+impression, while IIIF provides digital views of each.
+
+```turtle
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.cidoc-crm.org/cidoc-crm/CRMdig/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://muhur.yek.gov.tr/iiif/koleksiyon/muhurler.json>
+    a crmdig:D1_Digital_Object .
+
+<https://muhur.yek.gov.tr/iiif/muhur/yekmu0001/manifest.json>
+    a crmdig:D1_Digital_Object ;
+    dcterms:isPartOf
+        <https://muhur.yek.gov.tr/iiif/koleksiyon/muhurler.json> .
+
+<https://example.org/entity/manuscript_00057>
+    a crm:E22_Human-Made_Object ;
+    crm:P46_is_composed_of <https://example.org/entity/folio_00057_1a> .
+
+<https://example.org/entity/folio_00057_1a>
+    a crm:E22_Human-Made_Object ;
+    crm:P56_bears_feature <https://example.org/entity/seal_impression_0001> .
+
+<https://example.org/entity/seal_impression_0001>
+    a crm:E26_Physical_Feature .
+```
+
+The example uses a candidate impression because the database record and
+Manifest identify a seal and a manuscript page, but do not establish that a
+separate seal matrix survives. See the [complete case-study Turtle](../examples/tuyek-seals/tuyek-seals.ttl)
+for the selected records and the page/seal Canvases.
 
 ## 2. Rendering human-readable output from the graph
 
@@ -84,6 +120,8 @@ When you add a new example (especially one based on material from your other rep
 - [ ] At least one event (usually production or modification)
 - [ ] One or more controlled vocabulary links (AAT, TGN, Iconclass, Wikidata…)
 - [ ] Link to digital surrogate if available (Internet Archive IIIF Manifest or Canvas)
+- [ ] Keep the source IIIF Collection distinct from any smaller project selection
+- [ ] Distinguish the physical page and seal impression from their IIIF Canvases
 - [ ] Short human-readable explanation
 - [ ] Valid Turtle (or other RDF serialisation)
 
@@ -100,6 +138,7 @@ When you add a new example (especially one based on material from your other rep
 ## 6. How This Section Will Grow
 
 - The [Sven Hedin case study](../examples/sven-hedin/README.md) is the first worked example, with a corresponding [Turtle model](../examples/sven-hedin/sven-hedin.ttl) and an [illustrated report](../examples/sven-hedin/report.md) generated from that graph.
+- The [TÜYEK Seal Database case study](../examples/tuyek-seals/README.md) is the second worked example, with a [Turtle model](../examples/tuyek-seals/tuyek-seals.ttl) that records its source IIIF Collection and a curated 40-record sample.
 - Bilingual (Persian/English) versions of key explanations can be introduced.
 - Additional patterns (ownership histories, architectural modification sequences, etc.) will be included as they are developed.
 - Validation shapes (SHACL) may be added later if lightweight quality control becomes useful.
