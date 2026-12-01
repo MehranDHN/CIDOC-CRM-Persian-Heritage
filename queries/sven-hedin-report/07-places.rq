@@ -1,0 +1,15 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+
+SELECT ?place ?label ?lat ?long ?note ?match
+WHERE {
+  ?place a crm:E53_Place ;
+         rdfs:label ?label .
+  OPTIONAL { ?place geo:lat ?lat ; geo:long ?long . }
+  OPTIONAL { ?place crm:P3_has_note ?note . }
+  OPTIONAL { ?place skos:exactMatch ?match . }
+  FILTER(LANG(?label) = "en" || LANG(?label) = "")
+}
+ORDER BY ?label

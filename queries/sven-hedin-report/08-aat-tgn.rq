@@ -1,0 +1,23 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?resource ?resourceLabel ?property ?authority
+WHERE {
+  {
+    ?resource crm:P2_has_type ?authority .
+    BIND(crm:P2_has_type AS ?property)
+    FILTER(CONTAINS(STR(?authority), "vocab.getty.edu/aat"))
+  }
+  UNION
+  {
+    ?resource skos:exactMatch ?authority .
+    BIND(skos:exactMatch AS ?property)
+    FILTER(
+      CONTAINS(STR(?authority), "vocab.getty.edu/tgn")
+      || CONTAINS(STR(?authority), "vocab.getty.edu/page/tgn")
+    )
+  }
+  OPTIONAL { ?resource rdfs:label ?resourceLabel . }
+}
+ORDER BY ?authority ?resource

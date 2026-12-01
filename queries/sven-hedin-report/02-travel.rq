@@ -1,0 +1,22 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?activity ?label ?typeLabel ?begin ?end ?parent ?parentLabel
+WHERE {
+  ?activity a crm:E7_Activity ;
+            rdfs:label ?label ;
+            crm:P2_has_type ?type .
+  ?type rdfs:label ?typeLabel .
+  OPTIONAL {
+    ?activity crm:P4_has_time-span ?ts .
+    OPTIONAL { ?ts crm:P82a_begin_of_the_begin ?begin . }
+    OPTIONAL { ?ts crm:P82b_end_of_the_end ?end . }
+  }
+  OPTIONAL {
+    ?parent crm:P5_consists_of ?activity ;
+            rdfs:label ?parentLabel .
+  }
+  FILTER(LANG(?label) = "en" || LANG(?label) = "")
+  FILTER(LANG(?typeLabel) = "en" || LANG(?typeLabel) = "")
+}
+ORDER BY ?begin ?label

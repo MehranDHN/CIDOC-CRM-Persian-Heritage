@@ -1,0 +1,22 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?person ?label ?wikidata ?birthBegin ?deathEnd
+WHERE {
+  ?person a crm:E21_Person ;
+          rdfs:label ?label .
+  OPTIONAL { ?person skos:exactMatch ?wikidata . }
+  OPTIONAL {
+    ?birth a crm:E67_Birth ;
+           crm:P98_brought_into_life ?person ;
+           crm:P4_has_time-span ?bts .
+    ?bts crm:P82a_begin_of_the_begin ?birthBegin .
+  }
+  OPTIONAL {
+    ?death a crm:E69_Death ;
+           crm:P100_was_death_of ?person ;
+           crm:P4_has_time-span ?dts .
+    ?dts crm:P82b_end_of_the_end ?deathEnd .
+  }
+}

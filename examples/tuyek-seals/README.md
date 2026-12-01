@@ -107,7 +107,15 @@ changing them. Triples with the same subject are grouped together; each
 predicate-object pair appears as a separate clause, joined with semicolons.
 Canonical source IRIs retain their original punctuation; the colon in a
 Turtle prefixed name is syntax, not part of the expanded IRI.
-There is also a custom report generation script intended to demonstrates the richness of the model in a way that a custom machine generated report can be rendered a human undrestandable formats reports like Markdown, PDF, Html directly from RDF data.
+The [generated report](report.md) is a human-readable view of the same RDF graph.
+It documents the SPARQL queries used to project the records and embeds linked
+page and seal image previews from the IIIF Manifests. The previews are subject
+to the source's InC-NC/1.0 image rights statement. Regenerate it from the
+repository root (with network access for the previews) using:
+
+```bash
+python scripts/rdf_to_markdown_report.py --graph examples/tuyek-seals/tuyek-seals.ttl --view seals --online --output examples/tuyek-seals/report.md
+```
 
 ## Reconciliation notes
 

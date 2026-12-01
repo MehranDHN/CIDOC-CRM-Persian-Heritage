@@ -1,0 +1,9 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+
+SELECT DISTINCT ?carrier ?wikidata
+WHERE {
+  ?carrier crm:P65_shows_visual_item ?visual .
+  ?visual crm:P138_represents ?wikidata .
+  FILTER(CONTAINS(STR(?wikidata), "wikidata.org/entity/"))
+}
+ORDER BY ?carrier ?wikidata

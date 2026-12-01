@@ -1,0 +1,12 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?collection ?label ?note ?member
+WHERE {
+  ?collection a crm:E78_Collection ;
+              rdfs:label ?label ;
+              crm:P46_is_composed_of ?member .
+  OPTIONAL { ?collection crm:P3_has_note ?note . }
+  FILTER(LANG(?label) = "en" || LANG(?label) = "")
+}
+ORDER BY ?label

@@ -1,0 +1,16 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT DISTINCT
+  ?record ?identifier ?inscription ?text ?transliteration ?translation
+WHERE {
+  ?record a crm:E31_Document ;
+          dcterms:identifier ?identifier ;
+          crm:P70_documents ?inscription .
+  ?inscription a crm:E34_Inscription .
+  OPTIONAL { ?inscription crm:P190_has_symbolic_content ?text . }
+  OPTIONAL { ?inscription dcterms:alternative ?transliteration . }
+  OPTIONAL { ?inscription dcterms:description ?translation . }
+  FILTER(STRSTARTS(STR(?record), "https://example.org/cidoc_crm_persian_heritage/entity/tuyek_seals/record_yekmu"))
+}
+ORDER BY ?identifier

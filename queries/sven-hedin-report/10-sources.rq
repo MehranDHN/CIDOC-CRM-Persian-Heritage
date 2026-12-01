@@ -1,0 +1,28 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX crmdig: <http://www.cidoc-crm.org/cidoc-crm/CRMdig/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX vocab: <https://example.org/cidoc_crm_persian_heritage/vocab/>
+
+SELECT DISTINCT ?doc ?label ?url
+WHERE {
+  ?doc a crm:E31_Document ;
+       rdfs:label ?label .
+  OPTIONAL { ?doc rdfs:seeAlso ?url . }
+  {
+    ?doc crm:P70_documents ?person .
+    ?person a crm:E21_Person .
+  } UNION {
+    ?doc crm:P70_documents ?activity .
+    ?activity crm:P2_has_type ?type .
+    VALUES ?type { vocab:expedition vocab:journey }
+  } UNION {
+    ?doc crm:P70_documents ?life .
+    { ?life a crm:E67_Birth } UNION { ?life a crm:E69_Death }
+  } UNION {
+    ?doc crm:P70_documents ?item .
+    ?item a crmdig:D1_Digital_Object .
+    FILTER(CONTAINS(LCASE(STR(?label)), "internet archive"))
+  }
+  FILTER(LANG(?label) = "en" || LANG(?label) = "")
+}
+ORDER BY ?label

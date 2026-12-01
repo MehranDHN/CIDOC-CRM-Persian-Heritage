@@ -1,0 +1,25 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX crmdig: <http://www.cidoc-crm.org/cidoc-crm/CRMdig/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT
+  ?record ?identifier ?manifestURL ?canvasURL ?targetType
+WHERE {
+  ?record a crm:E31_Document ;
+          dcterms:identifier ?identifier ;
+          rdfs:seeAlso ?manifest .
+  ?manifest a crmdig:D1_Digital_Object ;
+            dcterms:source ?manifestURL ;
+            dcterms:hasPart ?canvas .
+  ?canvas dcterms:source ?canvasURL ;
+          crm:P67_refers_to ?target .
+  ?target a ?targetType .
+  VALUES ?targetType {
+    crm:E22_Human-Made_Object
+    crm:E26_Physical_Feature
+  }
+  FILTER(STRSTARTS(STR(?record), "https://example.org/cidoc_crm_persian_heritage/entity/tuyek_seals/record_yekmu"))
+  FILTER(STRSTARTS(STR(?manifestURL), "https://muhur.yek.gov.tr/iiif/muhur/"))
+}
+ORDER BY ?identifier ?targetType

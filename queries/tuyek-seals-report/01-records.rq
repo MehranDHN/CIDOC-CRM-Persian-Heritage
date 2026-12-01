@@ -1,0 +1,25 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT
+  ?record ?identifier ?recordLabel ?categoryLabel ?date ?source
+  ?citation ?publisher ?publisherLabel
+WHERE {
+  ?record a crm:E31_Document ;
+          dcterms:identifier ?identifier ;
+          rdfs:label ?recordLabel ;
+          crm:P2_has_type ?category ;
+          dcterms:source ?source .
+  ?category rdfs:label ?categoryLabel .
+  OPTIONAL { ?record dcterms:date ?date . }
+  OPTIONAL { ?record dcterms:bibliographicCitation ?citation . }
+  OPTIONAL {
+    ?record dcterms:publisher ?publisher .
+    OPTIONAL { ?publisher rdfs:label ?publisherLabel . }
+  }
+  FILTER(LANG(?recordLabel) = "en" || LANG(?recordLabel) = "")
+  FILTER(LANG(?categoryLabel) = "en" || LANG(?categoryLabel) = "")
+  FILTER(STRSTARTS(STR(?record), "https://example.org/cidoc_crm_persian_heritage/entity/tuyek_seals/record_yekmu"))
+}
+ORDER BY ?identifier

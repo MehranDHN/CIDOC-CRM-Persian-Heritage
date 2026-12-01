@@ -1,0 +1,13 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?work ?workLabel ?creation ?creationLabel ?note
+WHERE {
+  ?creation a crm:E65_Creation ;
+            crm:P94_has_created ?work ;
+            rdfs:label ?creationLabel .
+  ?work a crm:E73_Information_Object ;
+        rdfs:label ?workLabel .
+  OPTIONAL { ?work crm:P3_has_note ?note . }
+  FILTER(LANG(?workLabel) = "en" || LANG(?workLabel) = "")
+}

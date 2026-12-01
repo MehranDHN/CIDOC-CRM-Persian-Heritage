@@ -1,0 +1,17 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX crmdig: <http://www.cidoc-crm.org/cidoc-crm/CRMdig/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?digital ?url ?carrier
+WHERE {
+  ?digital a crmdig:D1_Digital_Object ;
+           rdfs:seeAlso ?url .
+  OPTIONAL { ?digital crm:P67_refers_to ?carrier . }
+  FILTER(
+    CONTAINS(LCASE(STR(?url)), "/image/")
+    || CONTAINS(LCASE(STR(?url)), ".jpg")
+    || CONTAINS(LCASE(STR(?url)), ".jpeg")
+    || CONTAINS(LCASE(STR(?url)), "/iiif/")
+  )
+}
+ORDER BY ?carrier ?url

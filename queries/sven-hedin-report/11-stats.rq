@@ -1,0 +1,4 @@
+SELECT ?class (COUNT(DISTINCT ?s) AS ?n)
+WHERE { ?s a ?class }
+GROUP BY ?class
+ORDER BY DESC(?n)

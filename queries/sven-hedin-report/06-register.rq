@@ -1,0 +1,30 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX crmdig: <http://www.cidoc-crm.org/cidoc-crm/CRMdig/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?page ?pageLabel ?pageId ?entry ?entryLabel ?entryText
+       ?photo ?photoLabel ?photoId ?canvas ?manifestUrl
+WHERE {
+  ?page a crm:E84_Information_Carrier ;
+        rdfs:label ?pageLabel ;
+        crm:P128_carries ?pageText .
+  ?pageText crm:P106_is_composed_of ?entry .
+  ?entry a crm:E33_Linguistic_Object ;
+         rdfs:label ?entryLabel ;
+         crm:P190_has_symbolic_content ?entryText .
+  OPTIONAL { ?entry crm:P67_refers_to ?photo .
+             ?photo rdfs:label ?photoLabel .
+             OPTIONAL { ?photo crm:P1_is_identified_by ?pid .
+                        ?pid crm:P190_has_symbolic_content ?photoId . } }
+  OPTIONAL { ?page crm:P1_is_identified_by ?pgid .
+             ?pgid crm:P190_has_symbolic_content ?pageId . }
+  OPTIONAL {
+    ?canvas a crmdig:D1_Digital_Object ;
+            crm:P67_refers_to ?page .
+    OPTIONAL {
+      ?manifest crm:P106_is_composed_of ?canvas ;
+                rdfs:seeAlso ?manifestUrl .
+    }
+  }
+  FILTER(LANG(?pageLabel) = "en" || LANG(?pageLabel) = "")
+}
