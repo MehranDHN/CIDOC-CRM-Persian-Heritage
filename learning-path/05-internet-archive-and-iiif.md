@@ -20,12 +20,38 @@ Once a resource is on the Internet Archive, it can be described with CRM-aligned
 
 ## Basic Concepts You Need
 
+The IIIF Presentation API 3.0 describes digital objects in JSON-LD so that
+compatible viewers can present them in a consistent way. It is mainly a
+presentation and navigation format; it is not, by itself, a full catalogue or
+general search engine. The [official Presentation API 3.0 documentation](https://iiif.io/api/presentation/3.0/)
+defines these resources:
+
 | Term | Meaning in this context |
 |------|-------------------------|
-| **IIIF Manifest** | A JSON document that describes a digitised object and lists its pages/canvases |
-| **IIIF Canvas** | A single page or view inside a Manifest |
+| **[IIIF Collection](https://iiif.io/api/presentation/3.0/#overview-collection)** | An ordered group of Manifests and/or child Collections. Think of it as a navigable folder or curated list. |
+| **[IIIF Manifest](https://iiif.io/api/presentation/3.0/#overview-manifest)** | A description of one compound digital object, such as a book or album. It carries context and an ordered sequence of Canvases. |
+| **[IIIF Canvas](https://iiif.io/api/presentation/3.0/#overview-canvas)** | A virtual surface or view, such as one manuscript page, one side of a photograph, or one view of an object. It provides the frame on which content is placed. |
+| **[Annotation Page](https://iiif.io/api/presentation/3.0/#overview-annotationpage)** | An ordered container for Annotations associated with a Canvas. |
+| **[IIIF Annotation](https://iiif.io/api/presentation/3.0/#overview-annotation)** | A link between content (the *body*, such as an image, transcription, or commentary) and what it relates to (the *target*, often a Canvas or a region of it). |
 | **Digital surrogate** | The digital representation (scan, photograph, IIIF resource) of a physical or conceptual object |
 | **CRMdig** | The CIDOC CRM extension that helps distinguish digital objects and digitisation events from the cultural objects themselves |
+
+In a typical Presentation API structure, the relationship is:
+
+```text
+Collection
+  └─ Manifest
+       └─ Canvas
+            └─ Annotation Page
+                 └─ Annotation (body → target)
+```
+
+For example, an image is the Annotation's body and the Canvas is its target.
+The same Annotation structure can connect a transcription or translation to
+the whole Canvas or to a selected region. An Annotation is therefore more than
+a note: it is the standard way to connect content to the view it describes.
+See the specification's [resource overview](https://iiif.io/api/presentation/3.0/#2-resource-type-overview)
+and [Annotation definition](https://iiif.io/api/presentation/3.0/#overview-annotation).
 
 In the CRM we normally keep three levels separate:
 
@@ -46,7 +72,8 @@ You do not need a full CRMdig implementation at the beginning. Even a clear, doc
 
 ## Using an Existing IIIF Collection
 
-A IIIF Collection groups Manifests; each Manifest can contain Canvases. A
+A IIIF Collection is an ordered list of Manifests and/or child Collections;
+each Manifest describes one compound object and sequences its Canvases. A
 research project may select a small number of those records without replacing
 or copying the source Collection.
 
@@ -74,6 +101,56 @@ candidate impression. The physical relationship—“the leaf bears this
 impression”—is modelled separately. Do not treat the two Canvases as proof of
 an exact position on the page unless the Manifest provides an annotation or
 coordinates for it.
+
+## IIIF Viewers
+
+A IIIF viewer is a web application that reads a Collection or Manifest and
+lets people browse its Canvases, zoom images, and inspect available metadata.
+The viewer presents the IIIF data; it does not replace the catalogue or
+knowledge graph that describes and searches the resources. Viewer features vary,
+so a Manifest may look different in different viewers.
+
+The [IIIFDexir project](https://github.com/MehranDHN/IIIFCollection) gives
+practical examples:
+
+- Open the project's root Collection in [Mirador](https://iiif.biblissima.fr/mirador3/?iiif-content=https://raw.githubusercontent.com/MehranDHN/IIIFCollection/refs/heads/master/IIIFCollection/IIIF2Collection.json)
+  or [Theseus](https://theseusviewer.org/?iiif-content=https://raw.githubusercontent.com/MehranDHN/IIIFCollection/refs/heads/master/IIIFCollection/IIIF2Collection.json).
+- Open the [Edward Browne sub-collection in Theseus](https://theseusviewer.org/?iiif-content=https://raw.githubusercontent.com/MehranDHN/IIIFCollection/refs/heads/master/IIIFCollection/EdwardBrowneCollection.json).
+
+These examples show a viewer navigating Collections and opening their
+Manifests. A viewer can also be given a Manifest URL directly when a researcher
+wants to open one object or a curated sequence of views.
+
+## On-the-Fly Manifests: Virtual Bindings
+
+The source Manifests for pages or images do not have to come from the same
+institution or describe the same physical book for a researcher to compare
+their Canvases. An **on-the-fly Manifest** is generated when needed: an
+application selects Canvases from existing Manifests and assembles them into a
+new, viewer-readable sequence. The images remain at their original services;
+the generated Manifest is a virtual binding, not a claim that the pages were
+originally bound together.
+
+IIIFDexir describes this as “virtual binding” in its
+[on-the-fly Manifest discussion](https://github.com/MehranDHN/IIIFCollection#on-the-fly-manifests-virtual-binding).
+Its examples include dispersed works such as the [Shahnameh of Shah
+Tahmasp](https://github.com/MehranDHN/IIIFCollection#departed-collections-reuniting-scattered-heritage)
+and Haft Orang, whose pages are held in different collections.
+
+A researcher could also use a catalogue or knowledge-graph query—for example,
+“show manuscript pages with seals and Arabic inscriptions”—then pass the
+matching Canvas references to a Manifest generator and open the result in
+Mirador or Theseus.
+
+The search happens in the catalogue, database, or knowledge graph; the viewer
+then presents the result. The Presentation API does not provide general
+catalogue discovery on its own. For searching text within a digitised object,
+see the separate [IIIF Content Search API](https://iiif.io/api/search/2.0/).
+For a list of matching objects, a IIIF Collection may be the better result
+format; for a page-by-page comparison or virtual reading sequence, an
+on-the-fly Manifest is useful. In either case, keep the source Manifest links,
+provenance, ordering, and rights information so people can trace each Canvas
+back to its original context.
 
 ## Contribution Workflow (Lightweight)
 
@@ -104,7 +181,7 @@ The result is a contribution that is both human-readable and machine-actionable.
 - Prefer high-quality images when possible; IIIF works with the derivatives IA generates.
 - Keep the distinction between the physical/conceptual object and its digital surrogate clear in your documentation.
 - Preserve the source IIIF Collection as well as each selected Manifest; keep any project sample separate from the source Collection.
-- Later revisions of this section will include concrete examples drawn from related repositories and ready-to-adapt Turtle snippets.
+- Treat a generated Manifest as a curated digital view, not as evidence of a physical relationship between its Canvases.
 
 ## Next Steps in the Learning Path
 
@@ -114,4 +191,4 @@ The result is a contribution that is both human-readable and machine-actionable.
 
 ---
 
-IIIF does not replace careful cataloguing. Whether the images come from Internet Archive or an institutional Collection, they provide digital views that the object-oriented, event-based, and vocabulary-rich descriptions created with the CIDOC CRM can point to.
+IIIF does not replace careful cataloguing. Whether the images come from Internet Archive or an institutional Collection, they provide digital views that the object-oriented, event-based, and vocabulary-rich descriptions created with the CIDOC CRM can point to. It's possible to use `seeAlso` field to associate an IIIF Manifest to the standalone RDF/CRM Model.
