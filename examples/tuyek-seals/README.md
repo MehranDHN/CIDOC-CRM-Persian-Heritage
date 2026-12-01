@@ -6,7 +6,7 @@ to show how a seal record, its manuscript page, and their digital images can be
 described without treating them as the same thing.
 
 The collection listed 3,600 Manifests when checked on 30 November 2026. This
-case study selects 40 records to demonstrate different catalogue categories.
+case study selects 40 records to demonstrate different catalogue categories only for `educational purpose`.
 It is a teaching sample, not a statistically representative sample of the
 database: less common categories are deliberately included.
 
@@ -17,16 +17,35 @@ IIIF Manifest as separate digital resources. The project sample contains the
 40 records; the original IIIF Collection remains the source collection and
 contains many more Manifests.
 
-```text
-TÜYEK IIIF Collection
-  └─ has the selected Manifest as one of its members
-       ├─ Canvas: seal close-up
-       └─ Canvas: manuscript page
+The graph gives the selected records and Manifests readable local identifiers,
+such as `ex:record_yekmu2020` and `ex:manifest_yekmu1281`. Each local node
+retains the original TÜYEK URL through `dcterms:source`, so the dot-free
+identifiers do not replace or alter the source URLs.
 
-Manuscript
-  └─ is made up of → Folio / leaf 1a
-                         └─ bears → Seal impression
-                                      └─ has text → Inscription
+```mermaid
+flowchart TD
+    Collection["TÜYEK IIIF Collection"]
+    Manifest["IIIF Manifest"]
+    SealCanvas["Canvas: seal close-up"]
+    PageCanvas["Canvas: manuscript page"]
+    Sample["Curated project sample (40 records)"]
+    Record["TÜYEK JSON catalogue record"]
+    Manuscript["Physical manuscript"]
+    Folio["Physical folio / leaf"]
+    Impression["Candidate seal impression"]
+    Inscription["Inscription"]
+
+    Collection -->|"includes"| Manifest
+    Manifest -->|"has part"| SealCanvas
+    Manifest -->|"has part"| PageCanvas
+    Sample -->|"contains"| Record
+    Record -.->|"points to"| Manifest
+    Record -->|"documents"| Manuscript
+    Manuscript -->|"P46 is composed of"| Folio
+    Folio -->|"P56 bears feature"| Impression
+    Folio -->|"P128 carries"| Inscription
+    SealCanvas -.->|"P67 refers to"| Impression
+    PageCanvas -.->|"P67 refers to"| Folio
 ```
 
 In CIDOC CRM, the manuscript can be linked to its physical leaf with
@@ -82,7 +101,13 @@ provided them. The 40 selected records are:
 The RDF sample is a model of the selected records, not a replacement
 catalogue. It represents the verified fields described above and links back to
 each source JSON record and Manifest. The original JSON remains the place to
-consult the complete catalogue metadata.
+consult the complete catalogue metadata. Repeated external identifiers use
+underscore-named Turtle prefixes, which abbreviate their full URIs without
+changing them. Triples with the same subject are grouped together; each
+predicate-object pair appears as a separate clause, joined with semicolons.
+Canonical source IRIs retain their original punctuation; the colon in a
+Turtle prefixed name is syntax, not part of the expanded IRI.
+There is also a custom report generation script intended to demonstrates the richness of the model in a way that a custom machine generated report can be rendered a human undrestandable formats reports like Markdown, PDF, Html directly from RDF data.
 
 ## Reconciliation notes
 
@@ -96,14 +121,11 @@ local term rather than equated with the supplied AAT term for Nastaliq.
 
 Two supplied identifiers are retained as candidate references:
 
-- Wikidata `Q162919` replaces the previously supplied invalid identifier and
-  is linked to the seal concept. Confirm the semantic alignment before
-  publication.
+- Wikidata `Q162919` is linked to the seal concept.
 - `Iconclass 44B195` is kept as a candidate reference, not treated as an
   equivalent of the AAT seal type. Iconclass is used for subject
   classification, which is a different role.
-
-`Biblissima Q295346` is retained as a supplied identifier, but its canonical
+- `Biblissima Q295346` is retained as a supplied identifier, but its canonical
 URI and exact semantic match still need verification.
 
 ## Publisher and citations
@@ -137,12 +159,3 @@ All 40 JSON records provide separate seal and page image data and a Manifest
 URI. The Canvas URL pattern was checked against sample Manifests, but every
 Manifest has not been independently dereferenced. The project namespace in
 the Turtle uses `example.org` and must be replaced before publication.
-
-## Files
-
-- [`tuyek-seals.ttl`](tuyek-seals.ttl) — source collection, expanded models
-  for all 40 records, page/impression relationships, and vocabulary
-  reconciliation terms.
-- [IIIF Collection](https://muhur.yek.gov.tr/iiif/koleksiyon/muhurler.json)
-- [Record yekmu0001](https://muhur.yek.gov.tr/muhur/yekmu0001.json) and its
-  [IIIF Manifest](https://muhur.yek.gov.tr/iiif/muhur/yekmu0001/manifest.json)
