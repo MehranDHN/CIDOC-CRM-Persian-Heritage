@@ -32,12 +32,12 @@ The materials are organised as a progressive path. Start here:
 |---|----------|-------|
 | **1** | [Object-Oriented and Event-Based Foundations](learning-path/01-object-oriented-and-event-based.md) | Visual introduction to entities, events, RDF triples, first-order logic, cardinality (quantification), domain/range, OWL, and SKOS |
 | **2** | [Events, Time, Place, and Actors](learning-path/02-events-time-place-actors.md) | Four CRM pillars; events as change of state; endurants and perdurants |
-| **3** | [Core Persian Heritage Patterns](learning-path/03-core-persian-examples.md) | Reusable patterns for manuscripts, architecture, persons, and iconography |
+| **3** | [Core Persian Heritage Patterns](learning-path/03-core-persian-examples.md) | Reusable patterns for manuscripts, architecture, persons, iconography, and seals |
 | **4** | [Controlled Vocabularies and Linked Data](learning-path/04-controlled-vocabularies.md) | How CRM/OWL models and SKOS vocabularies work together with AAT, TGN, Iconclass, Wikidata, and CONA |
 | **5** | [Internet Archive and IIIF](learning-path/05-internet-archive-and-iiif.md) | Using IA + IIIF as a participation layer for digital surrogates |
 | **6** | [From Examples to Practice](learning-path/06-from-examples-to-practice.md) | Minimal Turtle patterns, SPARQL starters, and contribution checklist |
 
-Each section can be read independently, but they are designed to be followed in order. The first worked example, the [Sven Hedin case study](examples/sven-hedin/README.md), applies Event, Time, Place, and Actor: Hedin is one endurant; birth, expeditions, and productions are perdurants that change his state. Documented journeys stay distinct from claims that still need route evidence.
+Each section can be read independently, but they are designed to be followed in order. The [Sven Hedin case study](examples/sven-hedin/README.md) applies Event, Time, Place, and Actor: Hedin is one endurant; birth, expeditions, and productions are perdurants that change his state. The second worked example, the [TÜYEK Seal Database case study](examples/tuyek-seals/README.md), uses a curated set of 40 records to distinguish a seal impression on a manuscript leaf from the page and from their IIIF images.
 
 ## Repository Structure
 
@@ -52,10 +52,13 @@ CIDOC-CRM-Persian-Heritage/
 │   ├── 05-internet-archive-and-iiif.md
 │   └── 06-from-examples-to-practice.md
 ├── examples/
-│   └── sven-hedin/
+│   ├── sven-hedin/
+│   │   ├── README.md
+│   │   ├── report.md
+│   │   └── sven-hedin.ttl
+│   └── tuyek-seals/
 │       ├── README.md
-│       ├── report.md
-│       └── sven-hedin.ttl
+│       └── tuyek-seals.ttl
 ├── controlled-vocabularies/
 │   └── case_study_types.ttl
 ├── scripts/
@@ -72,7 +75,7 @@ CIDOC-CRM-Persian-Heritage/
 - **Object-oriented**: Every physical or conceptual thing has a persistent identity ([`E22 Human-Made Object`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E22), [`E24 Physical Human-Made Thing`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E24), [`E73 Information Object`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E73), [`E77 Persistent Item`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E77)).
 - **Event-centric**: An event is a change of state in cultural, social, or physical phenomena in a specific space and time. Production, modification, use, and documentation are perdurants ([`E2 Temporal Entity`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E2): [`E12 Production`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E12), [`E11 Modification`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E11), [`E7 Activity`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E7), [`E65 Creation`](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E65)) attached to those endurants.
 - **Controlled vocabularies first**: Prefer AAT, TGN, Iconclass, and Wikidata over free-text strings whenever possible.
-- **Digital surrogates as first-class citizens**: IIIF Manifests and Canvases (especially from Internet Archive) are linked to the conceptual objects they represent.
+- **Digital surrogates as first-class citizens**: IIIF Collections, Manifests, and Canvases (from Internet Archive and institutional repositories) are kept distinct from the cultural objects they describe or show.
 - **Minimal but expandable**: Start with a small, correct core and extend only when necessary.
 
 ## Shared Model and URI Conventions
@@ -90,9 +93,9 @@ All case studies use the CIDOC CRM as their common ontology. Reusable project te
 
 ## Internet Archive & IIIF
 
-The Internet Archive is positioned as a practical participation layer:
+IIIF is positioned as a practical participation layer, through Internet Archive and institutional collections:
 
-- Existing digitised materials can be referenced via IIIF Manifests and Canvases.
+- Existing digitised materials can be referenced via IIIF Collections, Manifests, and Canvases.
 - Contributors can upload currently inaccessible resources to the Internet Archive and then describe them with CRM-aligned metadata.
 - A lightweight workflow connects IA identifiers to CRM entities without requiring a full institutional repository.
 
@@ -102,9 +105,10 @@ See the `internet-archive-iiif/` directory for details.
 
 1. Begin with [01 – Object-Oriented and Event-Based Foundations](learning-path/01-object-oriented-and-event-based.md).
 2. Continue through the learning path in order (documents 02–06).
-3. Examine the [Sven Hedin case study](examples/sven-hedin/README.md), its [Turtle model](examples/sven-hedin/sven-hedin.ttl), and the [illustrated report](examples/sven-hedin/report.md) generated from that graph.
-4. Optionally render other views with [`scripts/rdf_to_markdown_report.py`](scripts/rdf_to_markdown_report.py).
-5. Use the contribution checklist in document 06 if you wish to add material.
+3. Examine the [Sven Hedin case study](examples/sven-hedin/README.md) and its [Turtle model](examples/sven-hedin/sven-hedin.ttl).
+4. Compare it with the [TÜYEK Seal Database case study](examples/tuyek-seals/README.md) and its [Turtle model](examples/tuyek-seals/tuyek-seals.ttl), which includes the source IIIF Collection and its selected Manifests.
+5. Optionally render other views with [`scripts/rdf_to_markdown_report.py`](scripts/rdf_to_markdown_report.py).
+6. Use the contribution checklist in document 06 if you wish to add material.
 
 ## Contributing
 
