@@ -14,9 +14,124 @@ Many important Persian manuscripts, documents, photographs, and publications rem
 
 - A stable identifier
 - A IIIF Manifest and Canvases
-- Long-term public access
+- Public access without a per-viewer fee, subject to the item's rights, Internet Archive's terms, and service availability
 
 Once a resource is on the Internet Archive, it can be described with CRM-aligned metadata and linked to controlled vocabularies. This turns a simple upload into a contribution to Linked Data.
+
+## Internet Archive as a Shared, Harvestable Repository
+
+Internet Archive provides both IIIF resources for presentation and machine-readable
+item metadata through its metadata service. Because these services are publicly
+accessible without a per-request fee, they can be useful inputs to repeatable
+research and preservation pipelines: a pipeline can discover or receive item
+identifiers, retrieve metadata and IIIF Manifests, and map the results into a
+National Archive's catalogue or repository.
+
+This makes IA a potential shared access and harvesting layer, not a substitute
+for a National Archive's own preservation responsibilities, authoritative
+catalogue, or access policy. Public availability is not a guarantee of
+permanence, completeness, or unrestricted reuse. A harvesting workflow should
+respect IA's current terms and service guidance, retain source identifiers and
+provenance, record retrieval dates, and handle unavailable or changed records.
+The National Archive should preserve its own copy when it has the rights and
+mandate to do so.
+
+## Agree a Resource Policy and a Small Metadata Profile
+
+Before scaling uploads or harvesting, agree a negotiable cataloguing policy
+with contributors, collection holders, communities, and the receiving archive.
+The policy should explain how each resource type is identified, described,
+digitised, rights-reviewed, and exposed through IIIF. A shared core makes
+records comparable, while type-specific guidance captures what matters for
+each format:
+
+| Resource type | Useful type-specific guidance |
+|---|---|
+| Calligraphy | Script, language, calligrapher when known, writing surface, and whether the record describes a work or a particular page |
+| Vintage images | Photographer when known, approximate date, depicted subjects or place, and the distinction between the print and its digital image |
+| Manuscripts | Work and copy distinctions, language and script, extent, foliation or pagination, and known provenance |
+| Oral history | Speaker and interviewer (with consent), language, recording date, duration, transcript or time-aligned captions, and access restrictions |
+| Maps | Cartographer when known, geographic coverage, scale, orientation, date, and map sheet or series relationships |
+| Albums | Album and component-image relationships, sequence, captions or inscriptions, and whether the order is original or curated |
+
+Use a lightweight, documented, CRM-aligned metadata profile rather than
+expecting every contributor to implement the full CIDOC CRM. CRM can help
+negotiate a shared data structure: agree on the meaning of each field and map
+it to a CRM class or property, while allowing local labels and resource-specific
+fields. For each field, document its definition, CRM mapping, data type,
+repeatability, requiredness by resource type, controlled value source, and how
+unknown or inapplicable values are represented. This makes the agreement
+machine-actionable and easier to revise as contributors and use cases grow.
+
+For example, the shared core might require a persistent record identifier,
+title or supplied label, resource type, source/provenance, rights and access
+statement, and a link to the IIIF Manifest when one exists. Creator, date,
+language/script, place, subjects, physical description, transcription, and
+related-object links can be optional in the general profile but required for
+particular resource types where appropriate. Define how repeatable values,
+languages, and unknown values are encoded so that "not known" is not confused
+with "not applicable."
+
+Map this shared profile to the relevant IIIF Presentation API fields and
+resources, and link richer CRM/RDF descriptions with a stable `seeAlso` or
+equivalent reference. The profile supports consistent harvesting and validation;
+IIIF remains the interoperable presentation layer, not a complete catalogue
+ontology. A small set of explicit required and optional fields can therefore
+make a repository more uniform and machine-accessible without flattening the
+differences between calligraphy, photographs, manuscripts, oral histories,
+maps, and albums.
+
+### A Common E1-Level Metadata Kernel
+
+A useful starting point for that shared profile is the CIDOC CRM `E1 Entity`
+pattern: every described entity can have an identifier, an appellation, a
+type, and a note. These are not four interchangeable text fields; their CRM
+relationships give each value a distinct meaning:
+
+| Shared field | CRM mapping | Policy consideration |
+|---|---|---|
+| Persistent identifier | `E1` — `P1 is identified by` — `E42 Identifier` (a kind of `E41 Appellation`) | Assign identifiers in a namespace controlled by the repository and define their persistence and uniqueness rules. Keep source-system identifiers as identifiers too; do not silently replace them. |
+| Appellation or title | `E1` — `P1 is identified by` — `E41 Appellation` | Allow preferred, alternate, original-script, and transliterated forms as appropriate; record language/script where available. An appellation need not be globally unique. |
+| Type | `E1` — `P2 has type` — `E55 Type` | Reconcile to suitable authority concepts, such as AAT, Wikidata, LCSH, Thesaurus for Graphic Materials (TGM), or Iconclass. Choose the authority that fits the concept and preserve its URI; assert exact or close mappings only when their meanings warrant it. |
+| Note or description | `E1` — `P3 has note` — `E62 String` | Use for concise clarification or contextual notes, not as a substitute for structured, searchable fields such as date, creator, language, or rights. |
+
+This kernel can give every resource a minimum shared description while
+type-specific profiles add fields for manuscripts, maps, oral histories, and
+other formats. The CRM mapping supplies stable semantics for exchange; the
+negotiated profile still specifies which values are required, repeatable, and
+validated for each type.
+
+## How CIDOC CRM Can Help Unify the Descriptions
+
+In my view, CIDOC CRM can help shape the negotiable field policy as well as
+provide a shared semantic layer beneath resource-specific cataloguing rules.
+It is not one form that every collection must fill in identically: its classes
+and properties offer common concepts against which contributors can define
+their fields, discuss their meaning, and agree on mappings. A manuscript,
+photograph, map, or oral-history recording can retain specialist description
+while expressing comparable facts about objects or works, people and
+organisations, events, places, times, subjects, and relationships.
+
+The model also helps prevent important distinctions from being collapsed. For
+example, a physical manuscript, the intellectual work it carries, its digital
+scan, and a transcript are related but are not the same resource. CRM and
+extensions such as CRMdig provide ways to represent these entities and their
+relationships; IIIF can then present the digital object as a Manifest with
+Canvases and annotations. Local metadata fields can be mapped to this shared
+model, so that one repository's "interviewer" or "cartographer" field is
+understood as a role played by an actor in the relevant activity, without
+requiring every resource type to expose those fields.
+
+CRM does not prescribe a complete catalogue schema or decide which fields are
+mandatory, so contributors still negotiate requiredness and local practice in
+the application profile. A pipeline can then harvest source records, map them
+to the agreed CRM-aligned structure, enrich entities with identifiers or
+controlled-vocabulary links, validate required fields (for example with
+SHACL), and integrate the resulting descriptions while retaining source
+identifiers and provenance. This combination—a shared field policy,
+resource-specific extensions, mappings to CIDOC CRM, and IIIF for
+presentation—supports consistent machine processing without erasing
+specialist knowledge.
 
 ## Basic Concepts You Need
 
