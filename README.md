@@ -37,7 +37,7 @@ The materials are organised as a progressive path. Start here:
 | **5** | [Internet Archive and IIIF](learning-path/05-internet-archive-and-iiif.md) | Using IA + IIIF as a participation layer for digital surrogates |
 | **6** | [From Examples to Practice](learning-path/06-from-examples-to-practice.md) | Minimal Turtle patterns, SPARQL starters, and contribution checklist |
 
-Each section can be read independently, but they are designed to be followed in order. The [Sven Hedin case study](examples/sven-hedin/README.md) applies Event, Time, Place, and Actor: Hedin is one endurant; birth, expeditions, and productions are perdurants that change his state. The second worked example, the [TÜYEK Seal Database case study](examples/tuyek-seals/README.md), uses a curated set of 40 records to distinguish a seal impression on a manuscript leaf from the page and from their IIIF images. Its [generated report](examples/tuyek-seals/report.md) demonstrates another human-readable projection of the RDF graph.
+Each section can be read independently, but they are designed to be followed in order. The [Sven Hedin case study](examples/sven-hedin/README.md) applies Event, Time, Place, and Actor: Hedin is one endurant; birth, expeditions, and productions are perdurants that change his state. The second worked example, the [TÜYEK Seal Database case study](examples/tuyek-seals/README.md), uses a curated set of 40 records to distinguish a seal impression on a manuscript leaf from the page and from their IIIF images. Its [generated report](examples/tuyek-seals/report.md) demonstrates another human-readable projection of the RDF graph. The third, the [QDL Aitchison Album case study](examples/aitchison-album/README.md), models 17 photographic Canvases, their album and leaf context, image subjects, and cautious compiler attribution.
 
 ## Repository Structure
 
@@ -56,10 +56,14 @@ CIDOC-CRM-Persian-Heritage/
 │   │   ├── README.md
 │   │   ├── report.md
 │   │   └── sven-hedin.ttl
-│   └── tuyek-seals/
+│   ├── tuyek-seals/
+│   │   ├── README.md
+│   │   ├── report.md
+│   │   └── tuyek-seals.ttl
+│   └── aitchison-album/
 │       ├── README.md
 │       ├── report.md
-│       └── tuyek-seals.ttl
+│       └── aitchison-album.ttl
 ├── controlled-vocabularies/
 │   └── case_study_types.ttl
 ├── scripts/
@@ -67,7 +71,8 @@ CIDOC-CRM-Persian-Heritage/
 │   └── rdf_to_markdown_report.py
 ├── queries/
 │   ├── sven-hedin-report/
-│   └── tuyek-seals-report/
+│   ├── tuyek-seals-report/
+│   └── aitchison-album-report/
 ├── internet-archive-iiif/
 ├── turtle/
 ```
@@ -109,8 +114,9 @@ See the `internet-archive-iiif/` directory for details.
 2. Continue through the learning path in order (documents 02–06).
 3. Examine the [Sven Hedin case study](examples/sven-hedin/README.md) and its [Turtle model](examples/sven-hedin/sven-hedin.ttl).
 4. Compare it with the [TÜYEK Seal Database case study](examples/tuyek-seals/README.md) and its [Turtle model](examples/tuyek-seals/tuyek-seals.ttl), which includes the source IIIF Collection and its selected Manifests.
-5. Optionally render other views with [`scripts/rdf_to_markdown_report.py`](scripts/rdf_to_markdown_report.py).
-6. Use the contribution checklist in document 06 if you wish to add material.
+5. Explore the [QDL Aitchison Album case study](examples/aitchison-album/README.md), its [17-Canvas report](examples/aitchison-album/report.md), and its [Turtle model](examples/aitchison-album/aitchison-album.ttl).
+6. Optionally render other views with [`scripts/rdf_to_markdown_report.py`](scripts/rdf_to_markdown_report.py).
+7. Use the contribution checklist in document 06 if you wish to add material.
 
 ## Contributing
 

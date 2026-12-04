@@ -1,0 +1,34 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX crmdig: <http://www.cidoc-crm.org/cidoc-crm/CRMdig/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+
+SELECT DISTINCT
+  ?canvas ?canvasLabel ?photoID ?captionText ?subjectLabel ?placeLabel
+  ?width ?height ?service ?preview ?record
+WHERE {
+  ?canvas a crmdig:D1_Digital_Object ;
+          rdfs:label ?canvasLabel ;
+          crm:P67_refers_to ?photo ;
+          schema:image ?preview ;
+          schema:width ?width ;
+          schema:height ?height ;
+          rdfs:seeAlso ?service .
+  ?photo a crm:E84_Information_Carrier ;
+         crm:P1_is_identified_by ?identifier ;
+         crm:P65_shows ?visual ;
+         dcterms:source ?record .
+  ?identifier rdfs:label ?photoID .
+  ?visual crm:P1_is_identified_by ?caption ;
+          crm:P2_has_type ?subject ;
+          crm:P138_represents ?place .
+  ?caption crm:P190_has_symbolic_content ?captionText .
+  ?subject rdfs:label ?subjectLabel .
+  ?place rdfs:label ?placeLabel .
+  FILTER(STRSTARTS(
+    STR(?canvas),
+    "https://example.org/cidoc_crm_persian_heritage/entity/aitchison_album/canvas_"
+  ))
+}
+ORDER BY ?canvas

@@ -1,0 +1,48 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT
+  ?event ?eventType ?eventLabel ?actor ?actorLabel ?sourceRecord
+  ?timeSpanLabel ?placeLabel ?producedID
+  ?assignedTargetLabel ?assignedAttributeLabel ?assignedRoleLabel
+  ?assertingActorLabel
+WHERE {
+  {
+    VALUES ?eventType { crm:E7_Activity crm:E12_Production }
+    ?event a ?eventType ;
+           rdfs:label ?eventLabel ;
+           crm:P14_carried_out_by ?actor ;
+           crm:P70i_is_documented_in ?sourceRecord .
+    ?actor rdfs:label ?actorLabel .
+    OPTIONAL {
+      ?event crm:P4_has_time-span ?timeSpan .
+      ?timeSpan rdfs:label ?timeSpanLabel .
+    }
+    OPTIONAL {
+      ?event crm:P7_took_place_at ?place .
+      ?place rdfs:label ?placeLabel .
+    }
+    OPTIONAL {
+      ?event crm:P108_has_produced ?produced .
+      ?produced crm:P1_is_identified_by ?identifier .
+      ?identifier rdfs:label ?producedID .
+    }
+  }
+  UNION
+  {
+    ?event a crm:E13_Attribute_Assignment ;
+           rdfs:label ?eventLabel ;
+           crm:P140_assigned_attribute_to ?target ;
+           crm:P141_assigned ?actor ;
+           crm:P177_assigned_property ?role ;
+           crm:P14_carried_out_by ?assertingActor ;
+           crm:P70i_is_documented_in ?sourceRecord .
+    BIND(crm:E13_Attribute_Assignment AS ?eventType)
+    ?actor rdfs:label ?actorLabel .
+    ?target rdfs:label ?assignedTargetLabel .
+    ?role rdfs:label ?assignedRoleLabel .
+    ?assertingActor rdfs:label ?assertingActorLabel .
+    BIND("compiler attribution" AS ?assignedAttributeLabel)
+  }
+}
+ORDER BY ?eventType ?event

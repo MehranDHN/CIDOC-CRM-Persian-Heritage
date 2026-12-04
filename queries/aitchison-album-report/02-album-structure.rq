@@ -1,0 +1,51 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT
+  ?album ?albumLabel ?archiveID ?collectionLabel
+  (GROUP_CONCAT(DISTINCT ?leafLabel; SEPARATOR="; ") AS ?selectedLeaves)
+  (GROUP_CONCAT(DISTINCT ?printID; SEPARATOR="; ") AS ?selectedPrints)
+  (GROUP_CONCAT(DISTINCT ?dimensionText; SEPARATOR="; ") AS ?dimensions)
+  (GROUP_CONCAT(DISTINCT ?materialLabel; SEPARATOR="; ") AS ?materials)
+  (GROUP_CONCAT(DISTINCT ?conditionNote; SEPARATOR="; ") AS ?condition)
+WHERE {
+  ?album a crm:E84_Information_Carrier ;
+         rdfs:label ?albumLabel ;
+         crm:P1_is_identified_by ?albumIdentifier .
+  ?albumIdentifier rdfs:label ?archiveID .
+  OPTIONAL {
+    ?collection crm:P46_is_composed_of ?album ;
+                rdfs:label ?collectionLabel .
+  }
+  OPTIONAL {
+    ?album crm:P46_is_composed_of ?leaf .
+    ?leaf rdfs:label ?leafLabel ;
+          crm:P46_is_composed_of ?print .
+    ?print crm:P1_is_identified_by ?printIdentifier .
+    ?printIdentifier rdfs:label ?printID .
+  }
+  OPTIONAL {
+    ?album crm:P43_has_dimension ?dimension .
+    ?dimension crm:P2_has_type ?dimensionType ;
+               crm:P90_has_value ?value ;
+               crm:P91_has_unit ?unit .
+    ?dimensionType rdfs:label ?dimensionLabel .
+    ?unit rdfs:label ?unitLabel .
+    BIND(CONCAT(
+      STR(?dimensionLabel), ": ", STR(?value), " ", STR(?unitLabel)
+    ) AS ?dimensionText)
+  }
+  OPTIONAL {
+    ?album crm:P45_consists_of ?material .
+    ?material rdfs:label ?materialLabel .
+  }
+  OPTIONAL {
+    ?album crm:P44_has_condition ?condition .
+    ?condition crm:P3_has_note ?conditionNote .
+  }
+  FILTER(STRSTARTS(
+    STR(?album),
+    "https://example.org/cidoc_crm_persian_heritage/entity/aitchison_album/album"
+  ))
+}
+GROUP BY ?album ?albumLabel ?archiveID ?collectionLabel
