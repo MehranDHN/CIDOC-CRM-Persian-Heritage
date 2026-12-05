@@ -10,478 +10,1002 @@
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:manifest
-    a crm:E73_Information_Object, crmdig:D1_Digital_Object ;
+ex:manifest a crmdig:D1_Digital_Object,
+        crm:E73_Information_Object ;
     rdfs:label "Dunlop Smith Collection: Sir Charles Aitchison Album of Views in India and Burma"@en ;
-    crm:P67_refers_to ex:album ;
-    crm:P148_has_component ex:canvas_0001, ex:canvas_0002, ex:canvas_0003,
-        ex:canvas_0004, ex:canvas_0005, ex:canvas_0006, ex:canvas_0007,
-        ex:canvas_0008, ex:canvas_0009, ex:canvas_0010, ex:canvas_0011,
-        ex:canvas_0012, ex:canvas_0013, ex:canvas_0014, ex:canvas_0015,
-        ex:canvas_0016, ex:canvas_0017 ;
-    dcterms:source <https://www.qdl.qa/en/iiif/81055/vdc_100023281998.0x000001/manifest> ;
     dcterms:license <https://www.qdl.qa/en/archive/81055/vdc_100023281998.0x000001#share> ;
-    crm:P3_has_note "IIIF Presentation API 2.0 Manifest. This selected Manifest contains 17 Canvases, not the whole album."@en .
+    dcterms:source <https://www.qdl.qa/en/iiif/81055/vdc_100023281998.0x000001/manifest> ;
+    crm:P148_has_component ex:canvas_0001,
+        ex:canvas_0002,
+        ex:canvas_0003,
+        ex:canvas_0004,
+        ex:canvas_0005,
+        ex:canvas_0006,
+        ex:canvas_0007,
+        ex:canvas_0008,
+        ex:canvas_0009,
+        ex:canvas_0010,
+        ex:canvas_0011,
+        ex:canvas_0012,
+        ex:canvas_0013,
+        ex:canvas_0014,
+        ex:canvas_0015,
+        ex:canvas_0016,
+        ex:canvas_0017 ;
+    crm:P3_has_note "IIIF Presentation API 2.0 Manifest. This selected Manifest contains 17 Canvases, not the whole album."@en ;
+    crm:P67_refers_to ex:album .
 
-ex:qdl_catalogue_record
-    a crm:E31_Document ;
+ex:qdl_catalogue_record a crm:E31_Document ;
     rdfs:label "Qatar Digital Library catalogue record vdc_100023281998.0x000001"@en ;
     dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023281998.0x000001> ;
-    crm:P70_documents ex:album, ex:dunlop_smith_collection, wd:Q147611,
-        ex:date_field_span, ex:description_print_span ;
-    crm:P3_has_note "Original held at British Library: India Office Records and Private Papers. Type: Photograph. Archive reference: Photo 355/1. Original language: English in Latin script."@en ;
-    crm:P3_has_note "The Manifest description says the album forms part of Sir James Robert Dunlop Smith's collection and that there are strong indications it was compiled by Sir Charles Umpherston Aitchison. These are source-qualified claims, not confirmed authorship or ownership assertions."@en ;
-    crm:P3_has_note "QDL describes Dunlop Smith as a British official in the Indian Army."@en ;
-    crm:P3_has_note "The description says Beatrice Clementina Aitchison married Dunlop Smith. It gives no marriage date or place."@en ;
-    crm:P3_has_note "The physical-characteristics field describes a 498 x 325 x 53 mm green and brown half-leather album, containing 236 photographic and other prints and four watercolour drawings; the final four images are loose."@en ;
-    crm:P3_has_note "Materials listed: paper, black ink, watercolour, albumen prints, mechanically printed material, newspaper cuttings, and marbled endpapers. The album-level process is stated as albumen prints."@en ;
-    crm:P3_has_note "The binding has linen joints and hand-stitching; a detached twisted blue string may have served as a page marker. The paper pages are described as foxed, discoloured, torn, and crumbling."@en ;
-    crm:P70_documents ex:blue_string, ex:album_condition ;
-    crm:P3_has_note "The record describes pencil image numbers 1-236 and pencil pagination 1-120, later crossed out. Captions are hand-lettered in black ink; later pencil annotations are attributed to cataloguers and album owner alike."@en .
+    crm:P3_has_note "Materials listed: paper, black ink, watercolour, albumen prints, mechanically printed material, newspaper cuttings, and marbled endpapers. The album-level process is stated as albumen prints."@en,
+        "Original held at British Library: India Office Records and Private Papers. Type: Photograph. Archive reference: Photo 355/1. Original language: English in Latin script."@en,
+        "QDL describes Dunlop Smith as a British official in the Indian Army."@en,
+        "The Manifest description says the album forms part of Sir James Robert Dunlop Smith's collection and that there are strong indications it was compiled by Sir Charles Umpherston Aitchison. These are source-qualified claims, not confirmed authorship or ownership assertions."@en,
+        "The binding has linen joints and hand-stitching; a detached twisted blue string may have served as a page marker. The paper pages are described as foxed, discoloured, torn, and crumbling."@en,
+        "The description says Beatrice Clementina Aitchison married Dunlop Smith. It gives no marriage date or place."@en,
+        "The physical-characteristics field describes a 498 x 325 x 53 mm green and brown half-leather album, containing 236 photographic and other prints and four watercolour drawings; the final four images are loose."@en,
+        "The record describes pencil image numbers 1-236 and pencil pagination 1-120, later crossed out. Captions are hand-lettered in black ink; later pencil annotations are attributed to cataloguers and album owner alike."@en ;
+    crm:P70_documents wd:Q147611,
+        ex:album,
+        ex:album_condition,
+        ex:blue_string,
+        ex:date_field_span,
+        ex:description_print_span,
+        ex:dunlop_smith_collection .
 
-ex:qatar_digital_library
-    a crm:E40_Legal_Body ;
+ex:qatar_digital_library a crm:E40_Legal_Body ;
     rdfs:label "Qatar Digital Library"@en .
 
-ex:album
-    a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ;
+ex:album a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
     rdfs:label "Photograph album Photo 355/1"@en ;
     crm:P1_is_identified_by ex:archive_reference ;
     crm:P2_has_type ex:photograph_album_type ;
-    crm:P43_has_dimension ex:album_length, ex:album_width, ex:album_depth ;
+    crm:P3_has_note "QDL describes green and brown half-leather binding, linen joints, hand-stitching, marbled endpapers, and a detached twisted blue string that may have served as a page marker."@en,
+        "The QDL Date field says 1860s-1880s. The free-text description says the prints date from the 1860s-1890s. Neither range is assigned to an individual selected photograph."@en,
+        "This graph models only the eight source leaves identified by the seventeen selected Canvas labels; the component list is not exhaustive for the album."@en ;
+    crm:P43_has_dimension ex:album_depth,
+        ex:album_length,
+        ex:album_width ;
     crm:P44_has_condition ex:album_condition ;
-    crm:P45_consists_of ex:paper, ex:black_ink, ex:watercolour, ex:leather,
-        ex:linen, ex:marbled_endpaper_material ;
-    crm:P46_is_composed_of ex:folio_19r, ex:folio_20r, ex:folio_21r,
-        ex:folio_22r, ex:folio_23r, ex:folio_24r, ex:folio_25r, ex:folio_55r ;
-    crm:P50_has_current_keeper ex:british_library ;
-    crm:P3_has_note "QDL describes green and brown half-leather binding, linen joints, hand-stitching, marbled endpapers, and a detached twisted blue string that may have served as a page marker."@en ;
-    crm:P3_has_note "The QDL Date field says 1860s-1880s. The free-text description says the prints date from the 1860s-1890s. Neither range is assigned to an individual selected photograph."@en ;
-    crm:P3_has_note "This graph models only the eight source leaves identified by the seventeen selected Canvas labels; the component list is not exhaustive for the album."@en .
+    crm:P45_consists_of ex:black_ink,
+        ex:leather,
+        ex:linen,
+        ex:marbled_endpaper_material,
+        ex:paper,
+        ex:watercolour ;
+    crm:P46_is_composed_of ex:folio_19r,
+        ex:folio_20r,
+        ex:folio_21r,
+        ex:folio_22r,
+        ex:folio_23r,
+        ex:folio_24r,
+        ex:folio_25r,
+        ex:folio_55r ;
+    crm:P50_has_current_keeper ex:british_library .
 
-ex:archive_reference
-    a crm:E42_Identifier ;
+ex:archive_reference a crm:E42_Identifier ;
     rdfs:label "Photo 355/1"@en ;
     crm:P2_has_type ex:archive_identifier_type .
 
-ex:british_library
-    a crm:E40_Legal_Body ;
+ex:british_library a crm:E40_Legal_Body ;
     rdfs:label "British Library: India Office Records and Private Papers"@en .
 
-ex:paper a crm:E57_Material ; rdfs:label "paper"@en .
-ex:black_ink a crm:E57_Material ; rdfs:label "black ink"@en .
-ex:watercolour a crm:E57_Material ; rdfs:label "watercolour"@en .
-ex:leather a crm:E57_Material ; rdfs:label "leather"@en ; crm:P3_has_note "QDL describes a green and brown half-leather binding."@en .
-ex:linen a crm:E57_Material ; rdfs:label "linen"@en ; crm:P3_has_note "QDL describes linen joints."@en .
-ex:marbled_endpaper_material a crm:E57_Material ; rdfs:label "marbled paper"@en ; crm:P3_has_note "QDL describes marbled endpapers."@en .
-ex:blue_string a crm:E22_Human-Made_Object ; rdfs:label "Detached twisted blue string"@en ; crm:P3_has_note "QDL says this may have served as a page marker. No physical relationship to the album is asserted."@en .
+ex:paper a crm:E57_Material ;
+    rdfs:label "paper"@en .
 
-ex:album_condition
-    a crm:E3_Condition_State ;
+ex:black_ink a crm:E57_Material ;
+    rdfs:label "black ink"@en .
+
+ex:watercolour a crm:E57_Material ;
+    rdfs:label "watercolour"@en .
+
+ex:leather a crm:E57_Material ;
+    rdfs:label "leather"@en ;
+    crm:P3_has_note "QDL describes a green and brown half-leather binding."@en .
+
+ex:linen a crm:E57_Material ;
+    rdfs:label "linen"@en ;
+    crm:P3_has_note "QDL describes linen joints."@en .
+
+ex:marbled_endpaper_material a crm:E57_Material ;
+    rdfs:label "marbled paper"@en ;
+    crm:P3_has_note "QDL describes marbled endpapers."@en .
+
+ex:blue_string a crm:E22_Human-Made_Object ;
+    rdfs:label "Detached twisted blue string"@en ;
+    crm:P3_has_note "QDL says this may have served as a page marker. No physical relationship to the album is asserted."@en .
+
+ex:album_condition a crm:E3_Condition_State ;
     rdfs:label "Condition described by QDL"@en ;
-    crm:P3_has_note "The binding is mostly sturdy but heavily scuffed with losses at all edges, especially the upper spine. Paper pages are foxed, discoloured, torn, and crumbling."@en ;
-    crm:P3_has_note "This is an album-level condition statement, not an individual condition assessment for each selected photograph."@en .
+    crm:P3_has_note "The binding is mostly sturdy but heavily scuffed with losses at all edges, especially the upper spine. Paper pages are foxed, discoloured, torn, and crumbling."@en,
+        "This is an album-level condition statement, not an individual condition assessment for each selected photograph."@en .
 
-ex:dunlop_smith_collection
-    a crm:E78_Collection ;
+ex:dunlop_smith_collection a crm:E78_Collection ;
     rdfs:label "Sir James Robert Dunlop Smith Collection (as named by QDL)"@en ;
-    crm:P46_is_composed_of ex:album ;
-    crm:P3_has_note "QDL says the album forms part of the collection of Sir James Robert Dunlop Smith (1858-1921); this is not modelled as proof that he personally owned each print."@en .
+    crm:P3_has_note "QDL says the album forms part of the collection of Sir James Robert Dunlop Smith (1858-1921); this is not modelled as proof that he personally owned each print."@en ;
+    crm:P46_is_composed_of ex:album .
 
-ex:album_length
-    a crm:E54_Dimension ;
+ex:album_length a crm:E54_Dimension ;
     crm:P2_has_type ex:length_type ;
     crm:P90_has_value "498"^^xsd:decimal ;
     crm:P91_has_unit ex:millimetre .
 
-ex:album_width
-    a crm:E54_Dimension ;
+ex:album_width a crm:E54_Dimension ;
     crm:P2_has_type ex:width_type ;
     crm:P90_has_value "325"^^xsd:decimal ;
     crm:P91_has_unit ex:millimetre .
 
-ex:album_depth
-    a crm:E54_Dimension ;
+ex:album_depth a crm:E54_Dimension ;
     crm:P2_has_type ex:depth_type ;
     crm:P90_has_value "53"^^xsd:decimal ;
     crm:P91_has_unit ex:millimetre .
 
-ex:millimetre
-    a crm:E58_Measurement_Unit ;
+ex:millimetre a crm:E58_Measurement_Unit ;
     rdfs:label "millimetre"@en ;
     rdfs:seeAlso <http://qudt.org/vocab/unit/MilliM> .
 
-ex:length_type a crm:E55_Type ; rdfs:label "length"@en .
-ex:width_type a crm:E55_Type ; rdfs:label "width"@en .
-ex:depth_type a crm:E55_Type ; rdfs:label "depth"@en .
-ex:archive_identifier_type a crm:E55_Type ; rdfs:label "archive reference"@en .
-ex:photograph_album_type a crm:E55_Type ; rdfs:label "photograph album"@en .
-ex:albumen_print_type a crm:E55_Type ; rdfs:label "albumen print"@en ; crm:P3_has_note "QDL lists albumen prints as the photographic process for the album; the source does not assign individual process variations to each selected print."@en .
-ex:candidate_compiler_type a crm:E55_Type ; rdfs:label "candidate compiler attribution"@en .
-ex:photograph_production_type a crm:E55_Type ; rdfs:label "photograph production"@en .
-ex:colonial_administration_type a crm:E55_Type ; rdfs:label "colonial administration service"@en .
-ex:compiler_role a crm:E55_Type ; rdfs:label "compiler"@en .
+ex:length_type a crm:E55_Type ;
+    rdfs:label "length"@en .
 
-ex:photograph_type
-    a crm:E55_Type, skos:Concept ;
-    skos:prefLabel "photograph"@en ;
+ex:width_type a crm:E55_Type ;
+    rdfs:label "width"@en .
+
+ex:depth_type a crm:E55_Type ;
+    rdfs:label "depth"@en .
+
+ex:archive_identifier_type a crm:E55_Type ;
+    rdfs:label "archive reference"@en .
+
+ex:photograph_album_type a crm:E55_Type ;
+    rdfs:label "photograph album"@en .
+
+ex:albumen_print_type a crm:E55_Type ;
+    rdfs:label "albumen print"@en ;
+    crm:P3_has_note "QDL lists albumen prints as the photographic process for the album; the source does not assign individual process variations to each selected print."@en .
+
+ex:candidate_compiler_type a crm:E55_Type ;
+    rdfs:label "candidate compiler attribution"@en .
+
+ex:photograph_production_type a crm:E55_Type ;
+    rdfs:label "photograph production"@en .
+
+ex:colonial_administration_type a crm:E55_Type ;
+    rdfs:label "colonial administration service"@en .
+
+ex:compiler_role a crm:E55_Type ;
+    rdfs:label "compiler"@en .
+
+ex:photograph_type a crm:E55_Type,
+        skos:Concept ;
     skos:closeMatch aat:300046300 ;
-    skos:note "Close match to the Getty AAT concept for photographs; QDL's source type is retained independently."@en .
+    skos:note "Close match to the Getty AAT concept for photographs; QDL's source type is retained independently."@en ;
+    skos:prefLabel "photograph"@en .
 
-ex:subject_residency a crm:E55_Type ; rdfs:label "residency"@en .
-ex:subject_country_house a crm:E55_Type ; rdfs:label "country house"@en .
-ex:subject_coastal_view a crm:E55_Type ; rdfs:label "coastal view"@en .
-ex:subject_government_residence a crm:E55_Type ; rdfs:label "government residence"@en .
-ex:subject_place_view a crm:E55_Type ; rdfs:label "place view"@en .
-ex:subject_fortification a crm:E55_Type ; rdfs:label "fortification"@en .
-ex:subject_telegraph_station a crm:E55_Type ; rdfs:label "telegraph station"@en .
-ex:subject_palace a crm:E55_Type ; rdfs:label "palace"@en .
-ex:subject_consulate a crm:E55_Type ; rdfs:label "consulate or agency"@en .
-ex:subject_townscape a crm:E55_Type ; rdfs:label "townscape"@en .
-ex:subject_cove a crm:E55_Type ; rdfs:label "cove"@en .
-ex:subject_minaret a crm:E55_Type ; rdfs:label "minaret"@en .
-ex:subject_station a crm:E55_Type ; rdfs:label "station"@en .
-ex:subject_landscape_view a crm:E55_Type ; rdfs:label "landscape view"@en .
-ex:subject_architecture a crm:E55_Type ; rdfs:label "architecture"@en .
-ex:subject_portrait a crm:E55_Type ; rdfs:label "portrait"@en .
-ex:subject_community_group a crm:E55_Type ; rdfs:label "group portrait or community group"@en .
-ex:subject_watercolour a crm:E55_Type ; rdfs:label "watercolour drawing"@en .
-ex:subject_printed_image a crm:E55_Type ; rdfs:label "printed image"@en .
+ex:subject_residency a crm:E55_Type ;
+    rdfs:label "residency"@en .
 
-ex:bushehr
-    a crm:E53_Place ;
+ex:subject_country_house a crm:E55_Type ;
+    rdfs:label "country house"@en .
+
+ex:subject_coastal_view a crm:E55_Type ;
+    rdfs:label "coastal view"@en .
+
+ex:subject_government_residence a crm:E55_Type ;
+    rdfs:label "government residence"@en .
+
+ex:subject_place_view a crm:E55_Type ;
+    rdfs:label "place view"@en .
+
+ex:subject_fortification a crm:E55_Type ;
+    rdfs:label "fortification"@en .
+
+ex:subject_telegraph_station a crm:E55_Type ;
+    rdfs:label "telegraph station"@en .
+
+ex:subject_palace a crm:E55_Type ;
+    rdfs:label "palace"@en .
+
+ex:subject_consulate a crm:E55_Type ;
+    rdfs:label "consulate or agency"@en .
+
+ex:subject_townscape a crm:E55_Type ;
+    rdfs:label "townscape"@en .
+
+ex:subject_cove a crm:E55_Type ;
+    rdfs:label "cove"@en .
+
+ex:subject_minaret a crm:E55_Type ;
+    rdfs:label "minaret"@en .
+
+ex:subject_station a crm:E55_Type ;
+    rdfs:label "station"@en .
+
+ex:subject_landscape_view a crm:E55_Type ;
+    rdfs:label "landscape view"@en .
+
+ex:subject_architecture a crm:E55_Type ;
+    rdfs:label "architecture"@en .
+
+ex:subject_portrait a crm:E55_Type ;
+    rdfs:label "portrait"@en .
+
+ex:subject_community_group a crm:E55_Type ;
+    rdfs:label "group portrait or community group"@en .
+
+ex:subject_watercolour a crm:E55_Type ;
+    rdfs:label "watercolour drawing"@en .
+
+ex:subject_printed_image a crm:E55_Type ;
+    rdfs:label "printed image"@en .
+
+ex:bushehr a crm:E53_Place ;
     rdfs:label "Bushire (modern Bushehr), as named in the QDL captions"@en ;
-    skos:closeMatch wd:Q158928 ;
-    crm:P3_has_note "The caption spelling is preserved. The Wikidata match identifies the city, not a specific residence or camera position."@en .
+    crm:P3_has_note "The caption spelling is preserved. The Wikidata match identifies the city, not a specific residence or camera position."@en ;
+    skos:closeMatch wd:Q158928 .
 
-ex:bahrain
-    a crm:E53_Place ;
+ex:bahrain a crm:E53_Place ;
     rdfs:label "Bahrein (Bahrain), as named in the QDL captions"@en ;
-    skos:closeMatch wd:Q398 ;
-    crm:P3_has_note "QDL captions 5-7 say only Bahrein; this broad country-level match does not identify the pictured fort sites."@en .
+    crm:P3_has_note "QDL captions 5-7 say only Bahrein; this broad country-level match does not identify the pictured fort sites."@en ;
+    skos:closeMatch wd:Q398 .
 
-ex:jask
-    a crm:E53_Place ;
+ex:jask a crm:E53_Place ;
     rdfs:label "Jask, Iran"@en ;
     skos:exactMatch wd:Q719781 .
 
-ex:muscat
-    a crm:E53_Place ;
+ex:muscat a crm:E53_Place ;
     rdfs:label "Muscat, Oman"@en ;
     skos:exactMatch wd:Q3826 .
 
-ex:ormuz
-    a crm:E53_Place ;
+ex:ormuz a crm:E53_Place ;
     rdfs:label "Ormuz, as captioned by QDL"@en ;
-    skos:closeMatch wd:Q695265 ;
-    crm:P3_has_note "Hormuz Island is a candidate for the caption's historical spelling Ormuz; the minaret's exact location is not established by the label."@en .
+    crm:P3_has_note "Hormuz Island is a candidate for the caption's historical spelling Ormuz; the minaret's exact location is not established by the label."@en ;
+    skos:closeMatch wd:Q695265 .
 
-ex:bassidore
-    a crm:E53_Place ;
+ex:bassidore a crm:E53_Place ;
     rdfs:label "Bassidore Station (unresolved place name)"@en ;
     crm:P3_has_note "No external place match is asserted from this caption alone."@en .
 
-ex:zanzibar
-    a crm:E53_Place ;
+ex:zanzibar a crm:E53_Place ;
     rdfs:label "Zanzibar (referent unresolved)"@en ;
     crm:P3_has_note "The caption does not distinguish Zanzibar City, Unguja, the archipelago, or another referent."@en .
 
-ex:india a crm:E53_Place ; rdfs:label "India (album-level coverage)"@en .
-ex:persian_gulf a crm:E53_Place ; rdfs:label "Persian Gulf (album-level coverage)"@en .
-ex:florence a crm:E53_Place ; rdfs:label "Florence (album-level coverage)"@en .
-ex:china a crm:E53_Place ; rdfs:label "China (album-level coverage)"@en .
-ex:yarkand a crm:E53_Place ; rdfs:label "Yarkand (album-level coverage)"@en .
-ex:xinjiang a crm:E53_Place ; rdfs:label "Xinjiang Uyghur Autonomous Region (album-level coverage)"@en .
-ex:andaman_islands a crm:E53_Place ; rdfs:label "Andaman Islands (album-level coverage)"@en .
-ex:balochistan a crm:E53_Place ; rdfs:label "Balochistan (album-level coverage)"@en .
-ex:scotland a crm:E53_Place ; rdfs:label "Scotland (album-level coverage)"@en .
+ex:india a crm:E53_Place ;
+    rdfs:label "India (album-level coverage)"@en .
 
-ex:burma
-    a crm:E53_Place ;
+ex:persian_gulf a crm:E53_Place ;
+    rdfs:label "Persian Gulf (album-level coverage)"@en .
+
+ex:florence a crm:E53_Place ;
+    rdfs:label "Florence (album-level coverage)"@en .
+
+ex:china a crm:E53_Place ;
+    rdfs:label "China (album-level coverage)"@en .
+
+ex:yarkand a crm:E53_Place ;
+    rdfs:label "Yarkand (album-level coverage)"@en .
+
+ex:xinjiang a crm:E53_Place ;
+    rdfs:label "Xinjiang Uyghur Autonomous Region (album-level coverage)"@en .
+
+ex:andaman_islands a crm:E53_Place ;
+    rdfs:label "Andaman Islands (album-level coverage)"@en .
+
+ex:balochistan a crm:E53_Place ;
+    rdfs:label "Balochistan (album-level coverage)"@en .
+
+ex:scotland a crm:E53_Place ;
+    rdfs:label "Scotland (album-level coverage)"@en .
+
+ex:burma a crm:E53_Place ;
     rdfs:label "Burma (historical place-name in the source)"@en .
 
-ex:punjab
-    a crm:E53_Place ;
+ex:punjab a crm:E53_Place ;
     rdfs:label "Punjab (historical administrative region in the source)"@en .
 
-ex:album_scope_visual_item
-    a crm:E36_Visual_Item ;
+ex:album_scope_visual_item a crm:E36_Visual_Item ;
     rdfs:label "Visual content summarized by the QDL album description"@en ;
-    crm:P2_has_type ex:subject_landscape_view, ex:subject_architecture,
-        ex:subject_portrait, ex:subject_community_group, ex:subject_watercolour,
-        ex:subject_printed_image ;
-    crm:P138_represents ex:india, ex:persian_gulf, ex:burma, ex:florence,
-        ex:china, ex:yarkand, ex:xinjiang, ex:zanzibar, ex:andaman_islands,
-        ex:balochistan, ex:scotland ;
+    crm:P138_represents ex:andaman_islands,
+        ex:balochistan,
+        ex:burma,
+        ex:china,
+        ex:florence,
+        ex:india,
+        ex:persian_gulf,
+        ex:scotland,
+        ex:xinjiang,
+        ex:yarkand,
+        ex:zanzibar ;
+    crm:P2_has_type ex:subject_architecture,
+        ex:subject_community_group,
+        ex:subject_landscape_view,
+        ex:subject_portrait,
+        ex:subject_printed_image,
+        ex:subject_watercolour ;
     crm:P3_has_note "These subjects and broad regions summarize the whole-album Genre/Subject Matter description, not the contents of every selected Canvas."@en ;
     crm:P70i_is_documented_in ex:qdl_catalogue_record .
 
-ex:date_field_span
-    a crm:E52_Time-Span ;
+ex:date_field_span a crm:E52_Time-Span ;
     rdfs:label "QDL Date field: 1860s-1880s"@en ;
+    crm:P3_has_note "Source field is an album-level catalogue date range; it is not an exact album-assembly date or a date for every print."@en ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
     crm:P82a_begin_of_the_begin "1860-01-01"^^xsd:date ;
-    crm:P82b_end_of_the_end "1889-12-31"^^xsd:date ;
-    crm:P3_has_note "Source field is an album-level catalogue date range; it is not an exact album-assembly date or a date for every print."@en .
+    crm:P82b_end_of_the_end "1889-12-31"^^xsd:date .
 
-ex:description_print_span
-    a crm:E52_Time-Span ;
+ex:description_print_span a crm:E52_Time-Span ;
     rdfs:label "QDL description: prints from the 1860s-1890s"@en ;
+    crm:P3_has_note "The source's free-text range is retained separately from the Date metadata field and not assigned to individual Canvases."@en ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
     crm:P82a_begin_of_the_begin "1860-01-01"^^xsd:date ;
-    crm:P82b_end_of_the_end "1899-12-31"^^xsd:date ;
-    crm:P3_has_note "The source's free-text range is retained separately from the Date metadata field and not assigned to individual Canvases."@en .
+    crm:P82b_end_of_the_end "1899-12-31"^^xsd:date .
 
-ex:aitchison_birth_span
-    a crm:E52_Time-Span ;
+ex:aitchison_birth_span a crm:E52_Time-Span ;
     rdfs:label "1832 (year only, as reported by QDL)"@en ;
     crm:P82a_begin_of_the_begin "1832-01-01"^^xsd:date ;
     crm:P82b_end_of_the_end "1832-12-31"^^xsd:date .
 
-ex:aitchison_death_span
-    a crm:E52_Time-Span ;
+ex:aitchison_death_span a crm:E52_Time-Span ;
     rdfs:label "1896 (year only, as reported by QDL)"@en ;
     crm:P82a_begin_of_the_begin "1896-01-01"^^xsd:date ;
     crm:P82b_end_of_the_end "1896-12-31"^^xsd:date .
 
-ex:dunlop_birth_span
-    a crm:E52_Time-Span ;
+ex:dunlop_birth_span a crm:E52_Time-Span ;
     rdfs:label "1858 (year only, as reported by QDL)"@en ;
     crm:P82a_begin_of_the_begin "1858-01-01"^^xsd:date ;
     crm:P82b_end_of_the_end "1858-12-31"^^xsd:date .
 
-ex:dunlop_death_span
-    a crm:E52_Time-Span ;
+ex:dunlop_death_span a crm:E52_Time-Span ;
     rdfs:label "1921 (year only, as reported by QDL)"@en ;
     crm:P82a_begin_of_the_begin "1921-01-01"^^xsd:date ;
     crm:P82b_end_of_the_end "1921-12-31"^^xsd:date .
 
-ex:aitchison_birth
-    a crm:E67_Birth ;
-    crm:P98_brought_into_life wd:Q147611 ;
-    crm:P4_has_time-span ex:aitchison_birth_span .
+ex:aitchison_birth a crm:E67_Birth ;
+    crm:P4_has_time-span ex:aitchison_birth_span ;
+    crm:P98_brought_into_life wd:Q147611 .
 
-wd:Q147611 a crm:E21_Person ; rdfs:label "Sir Charles Umpherston Aitchison"@en .
+wd:Q147611 a crm:E21_Person ;
+    rdfs:label "Sir Charles Umpherston Aitchison"@en .
 
-ex:aitchison_death
-    a crm:E69_Death ;
+ex:aitchison_death a crm:E69_Death ;
     crm:P100_was_death_of wd:Q147611 ;
     crm:P4_has_time-span ex:aitchison_death_span .
 
-ex:dunlop_smith
-    a crm:E21_Person ;
+ex:dunlop_smith a crm:E21_Person ;
     rdfs:label "Sir James Robert Dunlop Smith"@en ;
     crm:P3_has_note "Named by QDL as the person whose collection includes the album; life years in the description: 1858-1921."@en .
 
-ex:dunlop_smith_birth
-    a crm:E67_Birth ;
-    crm:P98_brought_into_life ex:dunlop_smith ;
-    crm:P4_has_time-span ex:dunlop_birth_span .
+ex:dunlop_smith_birth a crm:E67_Birth ;
+    crm:P4_has_time-span ex:dunlop_birth_span ;
+    crm:P98_brought_into_life ex:dunlop_smith .
 
-ex:dunlop_smith_death
-    a crm:E69_Death ;
+ex:dunlop_smith_death a crm:E69_Death ;
     crm:P100_was_death_of ex:dunlop_smith ;
     crm:P4_has_time-span ex:dunlop_death_span .
 
-ex:beatrice_clementina
-    a crm:E21_Person ;
+ex:beatrice_clementina a crm:E21_Person ;
     rdfs:label "Beatrice Clementina Aitchison"@en ;
     crm:P3_has_note "Named in the QDL description as Aitchison's daughter and Dunlop Smith's wife; no dates or authority identifier are supplied here."@en .
 
-ex:marriage_context
-    a crm:E7_Activity ;
+ex:marriage_context a crm:E7_Activity ;
     rdfs:label "Marriage of Beatrice Clementina Aitchison and James Robert Dunlop Smith (date and place unknown)"@en ;
-    crm:P11_had_participant ex:beatrice_clementina, ex:dunlop_smith ;
-    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
-    crm:P3_has_note "The relationship is included only as the QDL description's contextual statement; no date or place is inferred."@en .
+    crm:P11_had_participant ex:beatrice_clementina,
+        ex:dunlop_smith ;
+    crm:P3_has_note "The relationship is included only as the QDL description's contextual statement; no date or place is inferred."@en ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record .
 
-ex:burma_service_span
-    a crm:E52_Time-Span ;
+ex:burma_service_span a crm:E52_Time-Span ;
     rdfs:label "1878-1880 (year-level range, as reported by QDL)"@en ;
     crm:P82a_begin_of_the_begin "1878-01-01"^^xsd:date ;
     crm:P82b_end_of_the_end "1880-12-31"^^xsd:date .
 
-ex:punjab_service_span
-    a crm:E52_Time-Span ;
+ex:punjab_service_span a crm:E52_Time-Span ;
     rdfs:label "1882-1887 (year-level range, as reported by QDL)"@en ;
     crm:P82a_begin_of_the_begin "1882-01-01"^^xsd:date ;
     crm:P82b_end_of_the_end "1887-12-31"^^xsd:date .
 
-ex:aitchison_burma_service
-    a crm:E7_Activity ;
+ex:aitchison_burma_service a crm:E7_Activity ;
     rdfs:label "Aitchison's service as Chief Commissioner of Burma"@en ;
-    crm:P2_has_type ex:colonial_administration_type ;
     crm:P14_carried_out_by wd:Q147611 ;
+    crm:P2_has_type ex:colonial_administration_type ;
     crm:P4_has_time-span ex:burma_service_span ;
-    crm:P7_took_place_at ex:burma ;
-    crm:P70i_is_documented_in ex:qdl_catalogue_record .
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    crm:P7_took_place_at ex:burma .
 
-ex:aitchison_punjab_service
-    a crm:E7_Activity ;
+ex:aitchison_punjab_service a crm:E7_Activity ;
     rdfs:label "Aitchison's service as Lieutenant Governor of Punjab"@en ;
-    crm:P2_has_type ex:colonial_administration_type ;
     crm:P14_carried_out_by wd:Q147611 ;
+    crm:P2_has_type ex:colonial_administration_type ;
     crm:P4_has_time-span ex:punjab_service_span ;
-    crm:P7_took_place_at ex:punjab ;
-    crm:P70i_is_documented_in ex:qdl_catalogue_record .
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    crm:P7_took_place_at ex:punjab .
 
-ex:compiler_attribution
-    a crm:E13_Attribute_Assignment ;
+ex:compiler_attribution a crm:E13_Attribute_Assignment ;
     rdfs:label "Candidate compiler attribution to Charles Aitchison"@en ;
-    crm:P2_has_type ex:candidate_compiler_type ;
     crm:P140_assigned_attribute_to ex:album ;
     crm:P141_assigned wd:Q147611 ;
-    crm:P177_assigned_property ex:compiler_role ;
     crm:P14_carried_out_by ex:qatar_digital_library ;
-    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
-    crm:P3_has_note "QDL says there are strong indications that Aitchison compiled the album. This is a documented candidate attribution, not a direct assertion that he photographed the prints."@en .
+    crm:P177_assigned_property ex:compiler_role ;
+    crm:P2_has_type ex:candidate_compiler_type ;
+    crm:P3_has_note "QDL says there are strong indications that Aitchison compiled the album. This is a documented candidate attribution, not a direct assertion that he photographed the prints."@en ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record .
 
-ex:john_kirk
-    a crm:E21_Person ;
+ex:john_kirk a crm:E21_Person ;
     rdfs:label "Sir John Kirk"@en ;
     crm:P3_has_note "Named as photographer only in the label of Canvas 17. No external authority identifier is asserted in this model."@en .
 
-ex:production_0017
-    a crm:E12_Production ;
+ex:production_0017 a crm:E12_Production ;
     rdfs:label "Production of Photo 355/1/17"@en ;
-    crm:P2_has_type ex:photograph_production_type ;
-    crm:P14_carried_out_by ex:john_kirk ;
     crm:P108_has_produced ex:photograph_0017 ;
+    crm:P14_carried_out_by ex:john_kirk ;
+    crm:P2_has_type ex:photograph_production_type ;
+    crm:P3_has_note "The photographer is named by the QDL Canvas label; date and production place are not stated."@en ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record .
+
+ex:folio_19r a crm:E22_Human-Made_Object ;
+    rdfs:label "Folio 19 recto"@en ;
+    crm:P46_is_composed_of ex:photograph_0001,
+        ex:photograph_0002,
+        ex:photograph_0003 .
+
+ex:folio_20r a crm:E22_Human-Made_Object ;
+    rdfs:label "Folio 20 recto"@en ;
+    crm:P46_is_composed_of ex:photograph_0004,
+        ex:photograph_0005,
+        ex:photograph_0006 .
+
+ex:folio_21r a crm:E22_Human-Made_Object ;
+    rdfs:label "Folio 21 recto"@en ;
+    crm:P46_is_composed_of ex:photograph_0007,
+        ex:photograph_0008 .
+
+ex:folio_22r a crm:E22_Human-Made_Object ;
+    rdfs:label "Folio 22 recto"@en ;
+    crm:P46_is_composed_of ex:photograph_0009,
+        ex:photograph_0010 .
+
+ex:folio_23r a crm:E22_Human-Made_Object ;
+    rdfs:label "Folio 23 recto"@en ;
+    crm:P46_is_composed_of ex:photograph_0011,
+        ex:photograph_0012 .
+
+ex:folio_24r a crm:E22_Human-Made_Object ;
+    rdfs:label "Folio 24 recto"@en ;
+    crm:P46_is_composed_of ex:photograph_0013,
+        ex:photograph_0014 .
+
+ex:folio_25r a crm:E22_Human-Made_Object ;
+    rdfs:label "Folio 25 recto"@en ;
+    crm:P46_is_composed_of ex:photograph_0015,
+        ex:photograph_0016 .
+
+ex:folio_55r a crm:E22_Human-Made_Object ;
+    rdfs:label "Folio 55 recto"@en ;
+    crm:P46_is_composed_of ex:photograph_0017 .
+
+ex:photo_identifier_0001 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/1"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0002 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/2"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0003 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/3"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0004 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/4"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0005 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/5"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0006 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/6"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0007 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/7"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0008 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/8"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0009 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/9"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0010 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/10"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0011 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/11"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0012 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/12"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0013 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/13"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0014 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/14"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0015 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/15"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0016 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/16"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photo_identifier_0017 a crm:E42_Identifier ;
+    rdfs:label "Photo 355/1/17"@en ;
+    crm:P2_has_type ex:archive_identifier_type .
+
+ex:photograph_0001 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/1"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000002> ;
+    crm:P1_is_identified_by ex:photo_identifier_0001 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0001 .
+
+ex:photograph_0002 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/2"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000003> ;
+    crm:P1_is_identified_by ex:photo_identifier_0002 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0002 .
+
+ex:photograph_0003 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/3"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000004> ;
+    crm:P1_is_identified_by ex:photo_identifier_0003 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0003 .
+
+ex:photograph_0004 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/4"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000005> ;
+    crm:P1_is_identified_by ex:photo_identifier_0004 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0004 .
+
+ex:photograph_0005 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/5"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000006> ;
+    crm:P1_is_identified_by ex:photo_identifier_0005 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0005 .
+
+ex:photograph_0006 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/6"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000007> ;
+    crm:P1_is_identified_by ex:photo_identifier_0006 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0006 .
+
+ex:photograph_0007 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/7"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000008> ;
+    crm:P1_is_identified_by ex:photo_identifier_0007 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0007 .
+
+ex:photograph_0008 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/8"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000009> ;
+    crm:P1_is_identified_by ex:photo_identifier_0008 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0008 .
+
+ex:photograph_0009 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/9"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x00000a> ;
+    crm:P1_is_identified_by ex:photo_identifier_0009 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0009 .
+
+ex:photograph_0010 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/10"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x00000b> ;
+    crm:P1_is_identified_by ex:photo_identifier_0010 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0010 .
+
+ex:photograph_0011 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/11"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x00000c> ;
+    crm:P1_is_identified_by ex:photo_identifier_0011 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0011 .
+
+ex:photograph_0012 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/12"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x00000d> ;
+    crm:P1_is_identified_by ex:photo_identifier_0012 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0012 .
+
+ex:photograph_0013 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/13"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x00000e> ;
+    crm:P1_is_identified_by ex:photo_identifier_0013 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0013 .
+
+ex:photograph_0014 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/14"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x00000f> ;
+    crm:P1_is_identified_by ex:photo_identifier_0014 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0014 .
+
+ex:photograph_0015 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/15"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000010> ;
+    crm:P1_is_identified_by ex:photo_identifier_0015 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0015 .
+
+ex:photograph_0016 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/16"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000011> ;
+    crm:P1_is_identified_by ex:photo_identifier_0016 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0016 .
+
+ex:photograph_0017 a crm:E22_Human-Made_Object,
+        crm:E84_Information_Carrier ;
+    rdfs:label "Photo 355/1/17"@en ;
+    dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000012> ;
+    crm:P1_is_identified_by ex:photo_identifier_0017 ;
+    crm:P2_has_type ex:photograph_type ;
+    crm:P65_shows ex:visual_item_0017 .
+
+ex:caption_0001 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Entrance to Bushire Residency' [19r-a] (1/1)"@en .
+
+ex:caption_0002 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Bushire Resident's Country House' [19r-b] (1/1)"@en .
+
+ex:caption_0003 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Bushire sea-side view.' [19r-c] (1/1)"@en .
+
+ex:caption_0004 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Governor's House Bushire' [20r-a] (1/1)"@en .
+
+ex:caption_0005 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Bahrein' [20r-b] (1/1)"@en .
+
+ex:caption_0006 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Old Portuguese Fort, Bahrein' [20r-c] (1/1)"@en .
+
+ex:caption_0007 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Ruffar Fort, Bahrein' [21r-a] (1/1)"@en .
+
+ex:caption_0008 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Telegraph Station, Jask' [21r-b] (1/1)"@en .
+
+ex:caption_0009 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Sultan's Palace, Muscat' [22r-a] (1/1)"@en .
+
+ex:caption_0010 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Muscat Consulate & Agency' [22r-b] (1/1)"@en .
+
+ex:caption_0011 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Town of Muscat from inland plain.' [23r-a] (1/1)"@en .
+
+ex:caption_0012 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Fort Capitano, Muscat' [23r-b] (1/1)"@en .
+
+ex:caption_0013 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Fort Jellalee, Muscat' [24r-a] (1/1)"@en .
+
+ex:caption_0014 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Muscat Cove' [24r-b] (1/1)"@en .
+
+ex:caption_0015 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Minaret in Ormuz' [25r-a] (1/1)"@en .
+
+ex:caption_0016 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Bassidore Station' [25r-b] (1/1)"@en .
+
+ex:caption_0017 a crm:E41_Appellation ;
+    crm:P190_has_symbolic_content "'Zanzibar'. Photographer: Sir John Kirk [55r] (1/1)"@en .
+
+ex:visual_item_0001 a crm:E36_Visual_Item ;
+    rdfs:label "Entrance to Bushire Residency"@en ;
+    crm:P138_represents ex:bushehr ;
+    crm:P1_is_identified_by ex:caption_0001 ;
+    crm:P2_has_type ex:subject_residency ;
+    crm:P3_has_note "Source caption: 'Entrance to Bushire Residency' [19r-a]."@en .
+
+ex:visual_item_0002 a crm:E36_Visual_Item ;
+    rdfs:label "Bushire Resident's Country House"@en ;
+    crm:P138_represents ex:bushehr ;
+    crm:P1_is_identified_by ex:caption_0002 ;
+    crm:P2_has_type ex:subject_country_house ;
+    crm:P3_has_note "Source caption: 'Bushire Resident's Country House' [19r-b]."@en .
+
+ex:visual_item_0003 a crm:E36_Visual_Item ;
+    rdfs:label "Bushire sea-side view"@en ;
+    crm:P138_represents ex:bushehr ;
+    crm:P1_is_identified_by ex:caption_0003 ;
+    crm:P2_has_type ex:subject_coastal_view ;
+    crm:P3_has_note "Source caption: 'Bushire sea-side view.' [19r-c]."@en .
+
+ex:visual_item_0004 a crm:E36_Visual_Item ;
+    rdfs:label "Governor's House Bushire"@en ;
+    crm:P138_represents ex:bushehr ;
+    crm:P1_is_identified_by ex:caption_0004 ;
+    crm:P2_has_type ex:subject_government_residence ;
+    crm:P3_has_note "Source caption: 'Governor's House Bushire' [20r-a]."@en .
+
+ex:visual_item_0005 a crm:E36_Visual_Item ;
+    rdfs:label "Bahrein"@en ;
+    crm:P138_represents ex:bahrain ;
+    crm:P1_is_identified_by ex:caption_0005 ;
+    crm:P2_has_type ex:subject_place_view ;
+    crm:P3_has_note "Source caption: 'Bahrein' [20r-b]; precise depicted locality is not stated."@en .
+
+ex:visual_item_0006 a crm:E36_Visual_Item ;
+    rdfs:label "Old Portuguese Fort, Bahrein"@en ;
+    crm:P138_represents ex:bahrain ;
+    crm:P1_is_identified_by ex:caption_0006 ;
+    crm:P2_has_type ex:subject_fortification ;
+    crm:P3_has_note "Source caption: 'Old Portuguese Fort, Bahrein' [20r-c]; no specific fort identity is asserted."@en .
+
+ex:visual_item_0007 a crm:E36_Visual_Item ;
+    rdfs:label "Ruffar Fort, Bahrein"@en ;
+    crm:P138_represents ex:bahrain ;
+    crm:P1_is_identified_by ex:caption_0007 ;
+    crm:P2_has_type ex:subject_fortification ;
+    crm:P3_has_note "Source caption: 'Ruffar Fort, Bahrein' [21r-a]. The source spelling Ruffar is retained."@en .
+
+ex:visual_item_0008 a crm:E36_Visual_Item ;
+    rdfs:label "Telegraph Station, Jask"@en ;
+    crm:P138_represents ex:jask ;
+    crm:P1_is_identified_by ex:caption_0008 ;
+    crm:P2_has_type ex:subject_telegraph_station ;
+    crm:P3_has_note "Source caption: 'Telegraph Station, Jask' [21r-b]. Visual review shows a long low building with repeated arched openings in sparse, sandy ground; a handwritten caption appears on the mount."@en .
+
+ex:visual_item_0009 a crm:E36_Visual_Item ;
+    rdfs:label "Sultan's Palace, Muscat"@en ;
+    crm:P138_represents ex:muscat ;
+    crm:P1_is_identified_by ex:caption_0009 ;
+    crm:P2_has_type ex:subject_palace ;
+    crm:P3_has_note "Source caption: 'Sultan's Palace, Muscat' [22r-a]; no ruler or particular palace is identified."@en .
+
+ex:visual_item_0010 a crm:E36_Visual_Item ;
+    rdfs:label "Muscat Consulate and Agency"@en ;
+    crm:P138_represents ex:muscat ;
+    crm:P1_is_identified_by ex:caption_0010 ;
+    crm:P2_has_type ex:subject_consulate ;
+    crm:P3_has_note "Source caption: 'Muscat Consulate & Agency' [22r-b]."@en .
+
+ex:visual_item_0011 a crm:E36_Visual_Item ;
+    rdfs:label "Town of Muscat from inland plain"@en ;
+    crm:P138_represents ex:muscat ;
+    crm:P1_is_identified_by ex:caption_0011 ;
+    crm:P2_has_type ex:subject_townscape ;
+    crm:P3_has_note "Source caption: 'Town of Muscat from inland plain.' [23r-a]. The viewpoint is captioned, not geolocated."@en .
+
+ex:visual_item_0012 a crm:E36_Visual_Item ;
+    rdfs:label "Fort Capitano, Muscat"@en ;
+    crm:P138_represents ex:muscat ;
+    crm:P1_is_identified_by ex:caption_0012 ;
+    crm:P2_has_type ex:subject_fortification ;
+    crm:P3_has_note "Source caption: 'Fort Capitano, Muscat' [23r-b]; modern site identity is not asserted."@en .
+
+ex:visual_item_0013 a crm:E36_Visual_Item ;
+    rdfs:label "Fort Jellalee, Muscat"@en ;
+    crm:P138_represents ex:muscat ;
+    crm:P1_is_identified_by ex:caption_0013 ;
+    crm:P2_has_type ex:subject_fortification ;
+    crm:P3_has_note "Source caption: 'Fort Jellalee, Muscat' [24r-a]; source spelling is retained."@en .
+
+ex:visual_item_0014 a crm:E36_Visual_Item ;
+    rdfs:label "Muscat Cove"@en ;
+    crm:P138_represents ex:muscat ;
+    crm:P1_is_identified_by ex:caption_0014 ;
+    crm:P2_has_type ex:subject_cove ;
+    crm:P3_has_note "Source caption: 'Muscat Cove' [24r-b]; exact cove and camera position are not specified."@en .
+
+ex:visual_item_0015 a crm:E36_Visual_Item ;
+    rdfs:label "Minaret in Ormuz"@en ;
+    crm:P138_represents ex:ormuz ;
+    crm:P1_is_identified_by ex:caption_0015 ;
+    crm:P2_has_type ex:subject_minaret ;
+    crm:P3_has_note "Source caption: 'Minaret in Ormuz' [25r-a]; Hormuz Island is a candidate place match only."@en .
+
+ex:visual_item_0016 a crm:E36_Visual_Item ;
+    rdfs:label "Bassidore Station"@en ;
+    crm:P138_represents ex:bassidore ;
+    crm:P1_is_identified_by ex:caption_0016 ;
+    crm:P2_has_type ex:subject_station ;
+    crm:P3_has_note "Source caption: 'Bassidore Station' [25r-b]; exact place and station identity are unresolved. Visual review shows a large building, a group of people outside, and a ship by the water; no identities or roles are inferred."@en .
+
+ex:visual_item_0017 a crm:E36_Visual_Item ;
+    rdfs:label "Zanzibar"@en ;
+    crm:P138_represents ex:zanzibar ;
+    crm:P1_is_identified_by ex:caption_0017 ;
+    crm:P2_has_type ex:subject_place_view ;
+    crm:P3_has_note "Source caption: 'Zanzibar'. Photographer: Sir John Kirk [55r]. Visual review shows a panoramic waterfront with many vessels and built structures along the shore; the place referent remains unresolved."@en .
+
+ex:canvas_0001 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 1: Entrance to Bushire Residency"@en ;
+    crm:P67_refers_to ex:photograph_0001 ;
     crm:P70i_is_documented_in ex:qdl_catalogue_record ;
-    crm:P3_has_note "The photographer is named by the QDL Canvas label; date and production place are not stated."@en .
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0001.jp2> ;
+    schema:height 5997 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0001.jp2/full/1200,/0/default.jpg> ;
+    schema:width 7802 .
 
-ex:folio_19r a crm:E22_Human-Made_Object ; rdfs:label "Folio 19 recto"@en ; crm:P46_is_composed_of ex:photograph_0001, ex:photograph_0002, ex:photograph_0003 .
-ex:folio_20r a crm:E22_Human-Made_Object ; rdfs:label "Folio 20 recto"@en ; crm:P46_is_composed_of ex:photograph_0004, ex:photograph_0005, ex:photograph_0006 .
-ex:folio_21r a crm:E22_Human-Made_Object ; rdfs:label "Folio 21 recto"@en ; crm:P46_is_composed_of ex:photograph_0007, ex:photograph_0008 .
-ex:folio_22r a crm:E22_Human-Made_Object ; rdfs:label "Folio 22 recto"@en ; crm:P46_is_composed_of ex:photograph_0009, ex:photograph_0010 .
-ex:folio_23r a crm:E22_Human-Made_Object ; rdfs:label "Folio 23 recto"@en ; crm:P46_is_composed_of ex:photograph_0011, ex:photograph_0012 .
-ex:folio_24r a crm:E22_Human-Made_Object ; rdfs:label "Folio 24 recto"@en ; crm:P46_is_composed_of ex:photograph_0013, ex:photograph_0014 .
-ex:folio_25r a crm:E22_Human-Made_Object ; rdfs:label "Folio 25 recto"@en ; crm:P46_is_composed_of ex:photograph_0015, ex:photograph_0016 .
-ex:folio_55r a crm:E22_Human-Made_Object ; rdfs:label "Folio 55 recto"@en ; crm:P46_is_composed_of ex:photograph_0017 .
+ex:canvas_0002 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 2: Bushire Resident's Country House"@en ;
+    crm:P67_refers_to ex:photograph_0002 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0002.jp2> ;
+    schema:height 5278 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0002.jp2/full/1200,/0/default.jpg> ;
+    schema:width 7918 .
 
-ex:photo_identifier_0001 a crm:E42_Identifier ; rdfs:label "Photo 355/1/1"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0002 a crm:E42_Identifier ; rdfs:label "Photo 355/1/2"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0003 a crm:E42_Identifier ; rdfs:label "Photo 355/1/3"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0004 a crm:E42_Identifier ; rdfs:label "Photo 355/1/4"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0005 a crm:E42_Identifier ; rdfs:label "Photo 355/1/5"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0006 a crm:E42_Identifier ; rdfs:label "Photo 355/1/6"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0007 a crm:E42_Identifier ; rdfs:label "Photo 355/1/7"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0008 a crm:E42_Identifier ; rdfs:label "Photo 355/1/8"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0009 a crm:E42_Identifier ; rdfs:label "Photo 355/1/9"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0010 a crm:E42_Identifier ; rdfs:label "Photo 355/1/10"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0011 a crm:E42_Identifier ; rdfs:label "Photo 355/1/11"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0012 a crm:E42_Identifier ; rdfs:label "Photo 355/1/12"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0013 a crm:E42_Identifier ; rdfs:label "Photo 355/1/13"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0014 a crm:E42_Identifier ; rdfs:label "Photo 355/1/14"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0015 a crm:E42_Identifier ; rdfs:label "Photo 355/1/15"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0016 a crm:E42_Identifier ; rdfs:label "Photo 355/1/16"@en ; crm:P2_has_type ex:archive_identifier_type .
-ex:photo_identifier_0017 a crm:E42_Identifier ; rdfs:label "Photo 355/1/17"@en ; crm:P2_has_type ex:archive_identifier_type .
+ex:canvas_0003 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 3: Bushire sea-side view"@en ;
+    crm:P67_refers_to ex:photograph_0003 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0003.jp2> ;
+    schema:height 5631 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0003.jp2/full/1200,/0/default.jpg> ;
+    schema:width 8317 .
 
-ex:photograph_0001 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/1"@en ; crm:P1_is_identified_by ex:photo_identifier_0001 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0001 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000002> .
-ex:photograph_0002 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/2"@en ; crm:P1_is_identified_by ex:photo_identifier_0002 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0002 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000003> .
-ex:photograph_0003 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/3"@en ; crm:P1_is_identified_by ex:photo_identifier_0003 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0003 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000004> .
-ex:photograph_0004 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/4"@en ; crm:P1_is_identified_by ex:photo_identifier_0004 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0004 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000005> .
-ex:photograph_0005 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/5"@en ; crm:P1_is_identified_by ex:photo_identifier_0005 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0005 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000006> .
-ex:photograph_0006 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/6"@en ; crm:P1_is_identified_by ex:photo_identifier_0006 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0006 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000007> .
-ex:photograph_0007 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/7"@en ; crm:P1_is_identified_by ex:photo_identifier_0007 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0007 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000008> .
-ex:photograph_0008 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/8"@en ; crm:P1_is_identified_by ex:photo_identifier_0008 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0008 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000009> .
-ex:photograph_0009 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/9"@en ; crm:P1_is_identified_by ex:photo_identifier_0009 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0009 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x00000a> .
-ex:photograph_0010 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/10"@en ; crm:P1_is_identified_by ex:photo_identifier_0010 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0010 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x00000b> .
-ex:photograph_0011 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/11"@en ; crm:P1_is_identified_by ex:photo_identifier_0011 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0011 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x00000c> .
-ex:photograph_0012 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/12"@en ; crm:P1_is_identified_by ex:photo_identifier_0012 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0012 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x00000d> .
-ex:photograph_0013 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/13"@en ; crm:P1_is_identified_by ex:photo_identifier_0013 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0013 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x00000e> .
-ex:photograph_0014 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/14"@en ; crm:P1_is_identified_by ex:photo_identifier_0014 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0014 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x00000f> .
-ex:photograph_0015 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/15"@en ; crm:P1_is_identified_by ex:photo_identifier_0015 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0015 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000010> .
-ex:photograph_0016 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/16"@en ; crm:P1_is_identified_by ex:photo_identifier_0016 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0016 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000011> .
-ex:photograph_0017 a crm:E22_Human-Made_Object, crm:E84_Information_Carrier ; rdfs:label "Photo 355/1/17"@en ; crm:P1_is_identified_by ex:photo_identifier_0017 ; crm:P2_has_type ex:photograph_type ; crm:P65_shows ex:visual_item_0017 ; dcterms:source <https://www.qdl.qa/en/archive/81055/vdc_100023617660.0x000012> .
+ex:canvas_0004 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 4: Governor's House Bushire"@en ;
+    crm:P67_refers_to ex:photograph_0004 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0004.jp2> ;
+    schema:height 5942 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0004.jp2/full/1200,/0/default.jpg> ;
+    schema:width 7752 .
 
-ex:caption_0001 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Entrance to Bushire Residency' [19r-a] (1/1)"@en .
-ex:caption_0002 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Bushire Resident's Country House' [19r-b] (1/1)"@en .
-ex:caption_0003 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Bushire sea-side view.' [19r-c] (1/1)"@en .
-ex:caption_0004 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Governor's House Bushire' [20r-a] (1/1)"@en .
-ex:caption_0005 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Bahrein' [20r-b] (1/1)"@en .
-ex:caption_0006 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Old Portuguese Fort, Bahrein' [20r-c] (1/1)"@en .
-ex:caption_0007 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Ruffar Fort, Bahrein' [21r-a] (1/1)"@en .
-ex:caption_0008 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Telegraph Station, Jask' [21r-b] (1/1)"@en .
-ex:caption_0009 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Sultan's Palace, Muscat' [22r-a] (1/1)"@en .
-ex:caption_0010 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Muscat Consulate & Agency' [22r-b] (1/1)"@en .
-ex:caption_0011 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Town of Muscat from inland plain.' [23r-a] (1/1)"@en .
-ex:caption_0012 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Fort Capitano, Muscat' [23r-b] (1/1)"@en .
-ex:caption_0013 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Fort Jellalee, Muscat' [24r-a] (1/1)"@en .
-ex:caption_0014 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Muscat Cove' [24r-b] (1/1)"@en .
-ex:caption_0015 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Minaret in Ormuz' [25r-a] (1/1)"@en .
-ex:caption_0016 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Bassidore Station' [25r-b] (1/1)"@en .
-ex:caption_0017 a crm:E41_Appellation ; crm:P190_has_symbolic_content "'Zanzibar'. Photographer: Sir John Kirk [55r] (1/1)"@en .
+ex:canvas_0005 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 5: Bahrein"@en ;
+    crm:P67_refers_to ex:photograph_0005 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0005.jp2> ;
+    schema:height 4849 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0005.jp2/full/1200,/0/default.jpg> ;
+    schema:width 8249 .
 
-ex:visual_item_0001 a crm:E36_Visual_Item ; rdfs:label "Entrance to Bushire Residency"@en ; crm:P1_is_identified_by ex:caption_0001 ; crm:P2_has_type ex:subject_residency ; crm:P138_represents ex:bushehr ; crm:P3_has_note "Source caption: 'Entrance to Bushire Residency' [19r-a]."@en .
-ex:visual_item_0002 a crm:E36_Visual_Item ; rdfs:label "Bushire Resident's Country House"@en ; crm:P1_is_identified_by ex:caption_0002 ; crm:P2_has_type ex:subject_country_house ; crm:P138_represents ex:bushehr ; crm:P3_has_note "Source caption: 'Bushire Resident's Country House' [19r-b]."@en .
-ex:visual_item_0003 a crm:E36_Visual_Item ; rdfs:label "Bushire sea-side view"@en ; crm:P1_is_identified_by ex:caption_0003 ; crm:P2_has_type ex:subject_coastal_view ; crm:P138_represents ex:bushehr ; crm:P3_has_note "Source caption: 'Bushire sea-side view.' [19r-c]."@en .
-ex:visual_item_0004 a crm:E36_Visual_Item ; rdfs:label "Governor's House Bushire"@en ; crm:P1_is_identified_by ex:caption_0004 ; crm:P2_has_type ex:subject_government_residence ; crm:P138_represents ex:bushehr ; crm:P3_has_note "Source caption: 'Governor's House Bushire' [20r-a]."@en .
-ex:visual_item_0005 a crm:E36_Visual_Item ; rdfs:label "Bahrein"@en ; crm:P1_is_identified_by ex:caption_0005 ; crm:P2_has_type ex:subject_place_view ; crm:P138_represents ex:bahrain ; crm:P3_has_note "Source caption: 'Bahrein' [20r-b]; precise depicted locality is not stated."@en .
-ex:visual_item_0006 a crm:E36_Visual_Item ; rdfs:label "Old Portuguese Fort, Bahrein"@en ; crm:P1_is_identified_by ex:caption_0006 ; crm:P2_has_type ex:subject_fortification ; crm:P138_represents ex:bahrain ; crm:P3_has_note "Source caption: 'Old Portuguese Fort, Bahrein' [20r-c]; no specific fort identity is asserted."@en .
-ex:visual_item_0007 a crm:E36_Visual_Item ; rdfs:label "Ruffar Fort, Bahrein"@en ; crm:P1_is_identified_by ex:caption_0007 ; crm:P2_has_type ex:subject_fortification ; crm:P138_represents ex:bahrain ; crm:P3_has_note "Source caption: 'Ruffar Fort, Bahrein' [21r-a]. The source spelling Ruffar is retained."@en .
-ex:visual_item_0008 a crm:E36_Visual_Item ; rdfs:label "Telegraph Station, Jask"@en ; crm:P1_is_identified_by ex:caption_0008 ; crm:P2_has_type ex:subject_telegraph_station ; crm:P138_represents ex:jask ; crm:P3_has_note "Source caption: 'Telegraph Station, Jask' [21r-b]. Visual review shows a long low building with repeated arched openings in sparse, sandy ground; a handwritten caption appears on the mount."@en .
-ex:visual_item_0009 a crm:E36_Visual_Item ; rdfs:label "Sultan's Palace, Muscat"@en ; crm:P1_is_identified_by ex:caption_0009 ; crm:P2_has_type ex:subject_palace ; crm:P138_represents ex:muscat ; crm:P3_has_note "Source caption: 'Sultan's Palace, Muscat' [22r-a]; no ruler or particular palace is identified."@en .
-ex:visual_item_0010 a crm:E36_Visual_Item ; rdfs:label "Muscat Consulate and Agency"@en ; crm:P1_is_identified_by ex:caption_0010 ; crm:P2_has_type ex:subject_consulate ; crm:P138_represents ex:muscat ; crm:P3_has_note "Source caption: 'Muscat Consulate & Agency' [22r-b]."@en .
-ex:visual_item_0011 a crm:E36_Visual_Item ; rdfs:label "Town of Muscat from inland plain"@en ; crm:P1_is_identified_by ex:caption_0011 ; crm:P2_has_type ex:subject_townscape ; crm:P138_represents ex:muscat ; crm:P3_has_note "Source caption: 'Town of Muscat from inland plain.' [23r-a]. The viewpoint is captioned, not geolocated."@en .
-ex:visual_item_0012 a crm:E36_Visual_Item ; rdfs:label "Fort Capitano, Muscat"@en ; crm:P1_is_identified_by ex:caption_0012 ; crm:P2_has_type ex:subject_fortification ; crm:P138_represents ex:muscat ; crm:P3_has_note "Source caption: 'Fort Capitano, Muscat' [23r-b]; modern site identity is not asserted."@en .
-ex:visual_item_0013 a crm:E36_Visual_Item ; rdfs:label "Fort Jellalee, Muscat"@en ; crm:P1_is_identified_by ex:caption_0013 ; crm:P2_has_type ex:subject_fortification ; crm:P138_represents ex:muscat ; crm:P3_has_note "Source caption: 'Fort Jellalee, Muscat' [24r-a]; source spelling is retained."@en .
-ex:visual_item_0014 a crm:E36_Visual_Item ; rdfs:label "Muscat Cove"@en ; crm:P1_is_identified_by ex:caption_0014 ; crm:P2_has_type ex:subject_cove ; crm:P138_represents ex:muscat ; crm:P3_has_note "Source caption: 'Muscat Cove' [24r-b]; exact cove and camera position are not specified."@en .
-ex:visual_item_0015 a crm:E36_Visual_Item ; rdfs:label "Minaret in Ormuz"@en ; crm:P1_is_identified_by ex:caption_0015 ; crm:P2_has_type ex:subject_minaret ; crm:P138_represents ex:ormuz ; crm:P3_has_note "Source caption: 'Minaret in Ormuz' [25r-a]; Hormuz Island is a candidate place match only."@en .
-ex:visual_item_0016 a crm:E36_Visual_Item ; rdfs:label "Bassidore Station"@en ; crm:P1_is_identified_by ex:caption_0016 ; crm:P2_has_type ex:subject_station ; crm:P138_represents ex:bassidore ; crm:P3_has_note "Source caption: 'Bassidore Station' [25r-b]; exact place and station identity are unresolved. Visual review shows a large building, a group of people outside, and a ship by the water; no identities or roles are inferred."@en .
-ex:visual_item_0017 a crm:E36_Visual_Item ; rdfs:label "Zanzibar"@en ; crm:P1_is_identified_by ex:caption_0017 ; crm:P2_has_type ex:subject_place_view ; crm:P138_represents ex:zanzibar ; crm:P3_has_note "Source caption: 'Zanzibar'. Photographer: Sir John Kirk [55r]. Visual review shows a panoramic waterfront with many vessels and built structures along the shore; the place referent remains unresolved."@en .
+ex:canvas_0006 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 6: Old Portuguese Fort, Bahrein"@en ;
+    crm:P67_refers_to ex:photograph_0006 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0006.jp2> ;
+    schema:height 5660 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0006.jp2/full/1200,/0/default.jpg> ;
+    schema:width 8481 .
 
-ex:canvas_0001 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 1: Entrance to Bushire Residency"@en ; crm:P67_refers_to ex:photograph_0001 ; schema:width 7802 ; schema:height 5997 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0001.jp2> .
-ex:canvas_0002 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 2: Bushire Resident's Country House"@en ; crm:P67_refers_to ex:photograph_0002 ; schema:width 7918 ; schema:height 5278 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0002.jp2> .
-ex:canvas_0003 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 3: Bushire sea-side view"@en ; crm:P67_refers_to ex:photograph_0003 ; schema:width 8317 ; schema:height 5631 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0003.jp2> .
-ex:canvas_0004 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 4: Governor's House Bushire"@en ; crm:P67_refers_to ex:photograph_0004 ; schema:width 7752 ; schema:height 5942 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0004.jp2> .
-ex:canvas_0005 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 5: Bahrein"@en ; crm:P67_refers_to ex:photograph_0005 ; schema:width 8249 ; schema:height 4849 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0005.jp2> .
-ex:canvas_0006 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 6: Old Portuguese Fort, Bahrein"@en ; crm:P67_refers_to ex:photograph_0006 ; schema:width 8481 ; schema:height 5660 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0006.jp2> .
-ex:canvas_0007 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 7: Ruffar Fort, Bahrein"@en ; crm:P67_refers_to ex:photograph_0007 ; schema:width 8717 ; schema:height 5617 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0007.jp2> .
-ex:canvas_0008 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 8: Telegraph Station, Jask"@en ; crm:P67_refers_to ex:photograph_0008 ; schema:width 8766 ; schema:height 6053 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0008.jp2> .
-ex:canvas_0009 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 9: Sultan's Palace, Muscat"@en ; crm:P67_refers_to ex:photograph_0009 ; schema:width 7636 ; schema:height 5956 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0009.jp2> .
-ex:canvas_0010 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 10: Muscat Consulate and Agency"@en ; crm:P67_refers_to ex:photograph_0010 ; schema:width 7316 ; schema:height 6156 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0010.jp2> .
-ex:canvas_0011 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 11: Town of Muscat from inland plain"@en ; crm:P67_refers_to ex:photograph_0011 ; schema:width 7983 ; schema:height 6330 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0011.jp2> .
-ex:canvas_0012 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 12: Fort Capitano, Muscat"@en ; crm:P67_refers_to ex:photograph_0012 ; schema:width 7819 ; schema:height 6098 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0012.jp2> .
-ex:canvas_0013 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 13: Fort Jellalee, Muscat"@en ; crm:P67_refers_to ex:photograph_0013 ; schema:width 7577 ; schema:height 6050 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0013.jp2> .
-ex:canvas_0014 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 14: Muscat Cove"@en ; crm:P67_refers_to ex:photograph_0014 ; schema:width 7625 ; schema:height 6098 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0014.jp2> .
-ex:canvas_0015 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 15: Minaret in Ormuz"@en ; crm:P67_refers_to ex:photograph_0015 ; schema:width 5358 ; schema:height 8382 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0015.jp2> .
-ex:canvas_0016 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 16: Bassidore Station"@en ; crm:P67_refers_to ex:photograph_0016 ; schema:width 7615 ; schema:height 6436 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0016.jp2> .
-ex:canvas_0017 a crmdig:D1_Digital_Object ; rdfs:label "QDL Canvas 17: Zanzibar"@en ; crm:P67_refers_to ex:photograph_0017 ; schema:width 8707 ; schema:height 1401 ; rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0017.jp2> .
+ex:canvas_0007 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 7: Ruffar Fort, Bahrein"@en ;
+    crm:P67_refers_to ex:photograph_0007 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0007.jp2> ;
+    schema:height 5617 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0007.jp2/full/1200,/0/default.jpg> ;
+    schema:width 8717 .
 
-ex:canvas_0001 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0001.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0002 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0002.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0003 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0003.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0004 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0004.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0005 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0005.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0006 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0006.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0007 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0007.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0008 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0008.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0009 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0009.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0010 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0010.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0011 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0011.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0012 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0012.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0013 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0013.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0014 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0014.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0015 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0015.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0016 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0016.jp2/full/1200,/0/default.jpg> .
-ex:canvas_0017 schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0017.jp2/full/1200,/0/default.jpg> .
+ex:canvas_0008 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 8: Telegraph Station, Jask"@en ;
+    crm:P67_refers_to ex:photograph_0008 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0008.jp2> ;
+    schema:height 6053 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0008.jp2/full/1200,/0/default.jpg> ;
+    schema:width 8766 .
 
-ex:date_field_span crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:description_print_span crm:P70i_is_documented_in ex:qdl_catalogue_record .
+ex:canvas_0009 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 9: Sultan's Palace, Muscat"@en ;
+    crm:P67_refers_to ex:photograph_0009 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0009.jp2> ;
+    schema:height 5956 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0009.jp2/full/1200,/0/default.jpg> ;
+    schema:width 7636 .
 
-ex:canvas_0001 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0002 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0003 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0004 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0005 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0006 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0007 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0008 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0009 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0010 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0011 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0012 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0013 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0014 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0015 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0016 crm:P70i_is_documented_in ex:qdl_catalogue_record .
-ex:canvas_0017 crm:P70i_is_documented_in ex:qdl_catalogue_record .
+ex:canvas_0010 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 10: Muscat Consulate and Agency"@en ;
+    crm:P67_refers_to ex:photograph_0010 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0010.jp2> ;
+    schema:height 6156 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0010.jp2/full/1200,/0/default.jpg> ;
+    schema:width 7316 .
+
+ex:canvas_0011 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 11: Town of Muscat from inland plain"@en ;
+    crm:P67_refers_to ex:photograph_0011 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0011.jp2> ;
+    schema:height 6330 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0011.jp2/full/1200,/0/default.jpg> ;
+    schema:width 7983 .
+
+ex:canvas_0012 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 12: Fort Capitano, Muscat"@en ;
+    crm:P67_refers_to ex:photograph_0012 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0012.jp2> ;
+    schema:height 6098 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0012.jp2/full/1200,/0/default.jpg> ;
+    schema:width 7819 .
+
+ex:canvas_0013 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 13: Fort Jellalee, Muscat"@en ;
+    crm:P67_refers_to ex:photograph_0013 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0013.jp2> ;
+    schema:height 6050 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0013.jp2/full/1200,/0/default.jpg> ;
+    schema:width 7577 .
+
+ex:canvas_0014 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 14: Muscat Cove"@en ;
+    crm:P67_refers_to ex:photograph_0014 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0014.jp2> ;
+    schema:height 6098 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0014.jp2/full/1200,/0/default.jpg> ;
+    schema:width 7625 .
+
+ex:canvas_0015 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 15: Minaret in Ormuz"@en ;
+    crm:P67_refers_to ex:photograph_0015 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0015.jp2> ;
+    schema:height 8382 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0015.jp2/full/1200,/0/default.jpg> ;
+    schema:width 5358 .
+
+ex:canvas_0016 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 16: Bassidore Station"@en ;
+    crm:P67_refers_to ex:photograph_0016 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0016.jp2> ;
+    schema:height 6436 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0016.jp2/full/1200,/0/default.jpg> ;
+    schema:width 7615 .
+
+ex:canvas_0017 a crmdig:D1_Digital_Object ;
+    rdfs:label "QDL Canvas 17: Zanzibar"@en ;
+    crm:P67_refers_to ex:photograph_0017 ;
+    crm:P70i_is_documented_in ex:qdl_catalogue_record ;
+    rdfs:seeAlso <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0017.jp2> ;
+    schema:height 1401 ;
+    schema:image <https://iiif.qdl.qa/iiif/images/81055/vdc_100023281998.0x000001/Photo%20355_1_0017.jp2/full/1200,/0/default.jpg> ;
+    schema:width 8707 .
