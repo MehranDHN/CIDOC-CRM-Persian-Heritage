@@ -17,7 +17,7 @@ The CIDOC CRM is built so that a historical claim can be asked four questions:
 
 The persistent object from chapter 01 (a manuscript, a mosque, a photograph, a person) stays in the graph. Events, time-spans, places, and actors are the nodes that *situate* it.
 
-The [Sven Hedin case study](../examples/sven-hedin/README.md) is the running example for people and events: three Central Asian expeditions, year bounds rather than exact days, Tabas as a place, Hedin as actor. The [TÜYEK seal case study](../examples/tuyek-seals/README.md) adds a different question: how a physical page can bear a seal impression while a catalogue record and IIIF images describe or show it.
+The [Sven Hedin case study](../examples/sven-hedin/README.md) is the running example for people and events: three Central Asian expeditions, year bounds rather than exact days, Tabas as a place, Hedin as actor. The [TÜYEK seal case study](../examples/tuyek-seals/README.md) adds a different question: how a physical page can bear a seal impression while a catalogue record and IIIF images describe or show it. The [Aitchison Album](../examples/aitchison-album/README.md) and [Iran 1947 correspondence](../examples/iran-1947-correspondence/README.md) case studies show how the same Time/Place/Actor claims can remain precise while most page-level statements remain unknown or await human review.
 
 ```mermaid
 flowchart TB
@@ -220,6 +220,7 @@ When you catalogue a Persian object, name the **endurant** first, then the **per
 
 - Continue to **03 – Core Persian Examples**, where these pillars are applied to a manuscript, a building, a person, and an iconographic subject.
 - Or open the [Sven Hedin case study](../examples/sven-hedin/README.md) and follow one expedition through actor, time-span, and (still cautious) place.
+- Compare the [Iran 1947 correspondence case study](../examples/iran-1947-correspondence/README.md) for separate dispatch, receipt, and source-reported events with their own time-spans and participants.
 
 ### Further reading
 

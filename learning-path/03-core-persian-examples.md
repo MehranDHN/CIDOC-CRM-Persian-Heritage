@@ -219,6 +219,32 @@ If the database instead describes a separate seal matrix, model it as another
 physical object. Link it to the impression only when a source supports that
 claim.
 
+## Pattern 7: Archival Correspondence and Many IIIF Pages
+
+**Example**: One archival file supplied as a 702-Canvas IIIF Manifest, with
+page types, a telegram document, OCR segments, and communication activities.
+
+Keep the following levels separate:
+
+| Thing | Simple meaning | CRM link |
+|---|---|---|
+| Archival file | The physical or conceptual collection unit described by the catalogue | `E84 Information Carrier` / `E31 Document` with file-level metadata |
+| IIIF Manifest and Range | Digital navigation and sequence resources | `crmdig:D1 Digital Object`; `P148 has component` to Canvas resources |
+| IIIF Canvas | One supplied image view or page surface | `crmdig:D1 Digital Object`; no type until supported by evidence |
+| Telegram or letter | A bounded content item | `E31 Document`, with `P67 refers to` to its text segments |
+| Linguistic text | Header, distribution instructions, OCR body, etc. | `E33 Linguistic Object` with `P190 has symbolic content` |
+| Communication activity | Dispatch or receipt | `E7 Activity`, with separate actors and time-spans |
+
+The [Iran 1947 correspondence case study](../examples/iran-1947-correspondence/README.md)
+applies this pattern to a Qatar Digital Library Manifest. It preserves all 702
+Canvases and explicitly leaves 697 pages unclassified rather than guessing.
+The sample telegram is a separate document linked to one identified Canvas;
+dispatch, receipt, and the source-reported permission for Seyed Zia to leave
+prison are separate activities. The [Turtle graph](../examples/iran-1947-correspondence/iran-1947-correspondence.ttl),
+[SHACL page-type shapes](../examples/iran-1947-correspondence/page-type-shapes.ttl),
+and [generated report](../examples/iran-1947-correspondence/report.md) show the
+full evidence boundary and review projections.
+
 
 ## How These Patterns Support Linked Data
 
@@ -245,7 +271,7 @@ Because the CRM insists on persistent identity and explicit events, these extern
 ## Next Steps
 
 - Examine the ready-to-use Turtle files in the `turtle/` directory (when available) that implement these patterns.
-- Compare the [TÜYEK seal case study](../examples/tuyek-seals/README.md) and its [Turtle graph](../examples/tuyek-seals/tuyek-seals.ttl) with the [Sven Hedin case study](../examples/sven-hedin/README.md).
+- Compare the [Sven Hedin](../examples/sven-hedin/README.md), [TÜYEK seal](../examples/tuyek-seals/README.md), [Aitchison Album](../examples/aitchison-album/README.md), and [Iran 1947 correspondence](../examples/iran-1947-correspondence/README.md) case studies.
 - Continue to **04 – Controlled Vocabularies**, where AAT, TGN, Iconclass, and Wikidata are treated in more detail and their role in Linked Data is expanded.
 - Or move to the Internet Archive + IIIF section if your immediate interest is digital participation.
 

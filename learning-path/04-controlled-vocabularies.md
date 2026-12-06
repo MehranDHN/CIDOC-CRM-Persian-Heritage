@@ -105,6 +105,22 @@ Each arrow that points to an external vocabulary creates a Linked Data connectio
 5. **Keep the CRM structure stable**  
    The object and its events remain the backbone. Vocabulary terms are attached to them; they do not replace the object-oriented and event-based model.
 
+## Case-Study Example: Page Types and Persons
+
+The [Iran 1947 correspondence case study](../examples/iran-1947-correspondence/README.md)
+uses a small project `E55 Type` scheme with six SKOS concepts for page
+classification: Cover, Blank, Handwriting Note, Newspaper Clipping, Letters,
+and Telegrams. These concepts constrain IIIF Canvas types while 697 pages
+remain unclassified pending review. Wikidata identifiers for John Le Rougetel,
+Ahmad Qavam, and Seyed Zia are kept as separate entity links; file-level
+subjects are not copied onto every page.
+
+This illustrates two controlled-vocabulary practices: keep pending values
+explicit rather than inventing an “unknown” authority term, and reconcile
+local concepts to an external vocabulary only after verifying the target
+meaning. The AAT reconciliation for the six local concepts remains open until
+the relevant authority records can be checked.
+
 ## Relationship to Getty CONA and GVP
 
 - The Getty Vocabulary Program (GVP) publishes AAT, TGN, ULAN and CONA.

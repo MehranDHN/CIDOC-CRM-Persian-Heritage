@@ -318,6 +318,7 @@ This sequence—object identity, logical statements, events, cardinality, then v
 
 - Continue to **02 – Events, Time, Place, and Actors**, where the four pillars of a CRM historical claim are set out.
 - Then **03 – Core Persian Examples**, where those ideas are applied to a manuscript, a building, a person, and an iconographic subject.
+- Compare the [Sven Hedin](../examples/sven-hedin/README.md), [TÜYEK seals](../examples/tuyek-seals/README.md), [Aitchison Album](../examples/aitchison-album/README.md), and [Iran 1947 correspondence](../examples/iran-1947-correspondence/README.md) case studies to see the same persistent-entity and event patterns at different scales.
 - Or jump to the `examples/` and `turtle/` directories if you prefer to see complete worked examples immediately.
 
 ### Further reading (optional)

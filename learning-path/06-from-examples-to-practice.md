@@ -2,7 +2,7 @@
 
 **Audience**: Scholars, students, and practitioners who have followed the learning path and now want reusable patterns, queries, and contribution templates they can adapt.
 
-This document collects practical starting points from the [Sven Hedin](../examples/sven-hedin/README.md) and [TÜYEK seal](../examples/tuyek-seals/README.md) case studies. The focus is on small, correct, and reusable pieces rather than large complete models.
+This document collects practical starting points from the [Sven Hedin](../examples/sven-hedin/README.md), [TÜYEK seal](../examples/tuyek-seals/README.md), [Aitchison Album](../examples/aitchison-album/README.md), and [Iran 1947 correspondence](../examples/iran-1947-correspondence/README.md) case studies. The focus is on small, correct, and reusable pieces rather than large complete models.
 
 ---
 
@@ -76,6 +76,31 @@ Manifest identify a seal and a manuscript page, but do not establish that a
 separate seal matrix survives. See the [complete case-study Turtle](../examples/tuyek-seals/tuyek-seals.ttl)
 for the selected records and the page/seal Canvases.
 
+### Pattern D – Institutional Manifest, Canvas Inventory, and Pending Classification
+
+Keep a Manifest, its ordered Range, and 702 supplied Canvases as separate
+digital resources. Assign page types only when evidence supports them; retain
+the absence of a type as a review state rather than a guessed “unknown” value.
+
+```turtle
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.cidoc-crm.org/cidoc-crm/CRMdig/> .
+
+<https://example.org/entity/qdl_manifest_1947>
+    a crmdig:D1_Digital_Object ;
+    crm:P148_has_component <https://example.org/entity/canvas_577> .
+
+<https://example.org/entity/canvas_577>
+    a crmdig:D1_Digital_Object ;
+    crm:P2_has_type <https://example.org/vocab/telegrams> .
+```
+
+The [complete correspondence graph](../examples/iran-1947-correspondence/iran-1947-correspondence.ttl)
+preserves source sequence and folio identifiers separately, and the
+[SHACL shapes](../examples/iran-1947-correspondence/page-type-shapes.ttl)
+require review of unclassified Canvases while restricting assigned types to
+the six-term scheme.
+
 ## 2. Rendering human-readable output from the graph
 
 CRM RDF is not bound to one display. The same typed nodes can be projected into a narrative, a timeline, an illustrated catalogue, or a register reading. The Sven Hedin case study includes a Python projection that writes Markdown, including images already linked as `crmdig:D1 Digital Object` resources:
@@ -139,6 +164,8 @@ When you add a new example (especially one based on material from your other rep
 
 - The [Sven Hedin case study](../examples/sven-hedin/README.md) is the first worked example, with a corresponding [Turtle model](../examples/sven-hedin/sven-hedin.ttl) and an [illustrated report](../examples/sven-hedin/report.md) generated from that graph.
 - The [TÜYEK Seal Database case study](../examples/tuyek-seals/README.md) is the second worked example, with a [Turtle model](../examples/tuyek-seals/tuyek-seals.ttl) that records its source IIIF Collection and a curated 40-record sample.
+- The [QDL Aitchison Album case study](../examples/aitchison-album/README.md) is the third worked example, with an album/leaf/photograph structure and a 17-Canvas report.
+- The [Iran 1947 correspondence case study](../examples/iran-1947-correspondence/README.md) is the fourth worked example, with 702 Canvases, pending page classification, source-reported events, and SPARQL projections.
 - Bilingual (Persian/English) versions of key explanations can be introduced.
 - Additional patterns (ownership histories, architectural modification sequences, etc.) will be included as they are developed.
 - Validation shapes (SHACL) may be added later if lightweight quality control becomes useful.

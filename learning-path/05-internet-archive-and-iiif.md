@@ -210,6 +210,14 @@ part of that source. Make a separate project Collection for the selected
 sample. This makes it clear that the project uses 40 records from a much
 larger source rather than claiming the source itself contains only 40.
 
+An institutional IIIF Manifest can use the same separation without an Internet
+Archive upload. The [Iran 1947 correspondence case study](../examples/iran-1947-correspondence/README.md)
+preserves a QDL Presentation API 2.0 Manifest as a digital object, retains its
+single table-of-contents Range, and models all 702 supplied Canvases separately.
+The Range, Manifest, and sequence do not merge the two labels that are absent
+from the source sequence: they preserve the observed gap and do not invent
+Canvases for folios 150r or 150v.
+
 A Canvas is a digital view, not the physical object. In the seal example, the
 page Canvas refers to the manuscript leaf and the seal Canvas refers to the
 candidate impression. The physical relationship—“the leaf bears this
