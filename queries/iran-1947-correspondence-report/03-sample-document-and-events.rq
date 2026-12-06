@@ -1,0 +1,23 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX ex: <https://example.org/cidoc_crm_persian_heritage/entity/iran_1947_correspondence/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT
+  ?document ?documentLabel ?identifier ?documentType
+  ?textSegment ?textLabel ?text ?person ?personLabel
+WHERE {
+  ?document a crm:E31_Document ;
+            rdfs:label ?documentLabel ;
+            crm:P1_is_identified_by ?identifierNode ;
+            crm:P2_has_type ?documentType ;
+            crm:P67_refers_to ?textSegment ;
+            crm:P129_is_about ?person .
+  ?identifierNode crm:P190_has_symbolic_content ?identifier .
+  ?textSegment a crm:E33_Linguistic_Object ;
+               rdfs:label ?textLabel ;
+               crm:P190_has_symbolic_content ?text .
+  ?person a crm:E21_Person ;
+          rdfs:label ?personLabel .
+  FILTER(?document = ex:telegram_0579)
+}
+ORDER BY ?textSegment

@@ -1,0 +1,23 @@
+PREFIX crmdig: <http://www.cidoc-crm.org/cidoc-crm/CRMdig/>
+PREFIX ex: <https://example.org/cidoc_crm_persian_heritage/entity/iran_1947_correspondence/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+
+SELECT DISTINCT ?canvas ?position ?canvasLabel
+WHERE {
+  ?canvas a crmdig:D1_Digital_Object ;
+          schema:position ?position ;
+          rdfs:label ?canvasLabel .
+  FILTER NOT EXISTS {
+    ?canvas <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> ?pageType .
+    VALUES ?pageType {
+      ex:cover_type
+      ex:blank_type
+      ex:handwriting_note_type
+      ex:newspaper_clipping_type
+      ex:letters_type
+      ex:telegrams_type
+    }
+  }
+}
+ORDER BY ?position

@@ -1,0 +1,39 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix ex: <https://example.org/cidoc_crm_persian_heritage/entity/iran_1947_correspondence/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:canvasTypeAllowedShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf schema:position ;
+    sh:property [
+        sh:path crm:P2_has_type ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+        sh:in (
+            ex:cover_type
+            ex:blank_type
+            ex:handwriting_note_type
+            ex:newspaper_clipping_type
+            ex:letters_type
+            ex:telegrams_type
+        )
+    ] .
+
+ex:canvasTypeCompletionShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf schema:position ;
+    sh:property [
+        sh:path crm:P2_has_type ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            ex:cover_type
+            ex:blank_type
+            ex:handwriting_note_type
+            ex:newspaper_clipping_type
+            ex:letters_type
+            ex:telegrams_type
+        )
+    ] .

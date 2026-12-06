@@ -1,0 +1,29 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX ex: <https://example.org/cidoc_crm_persian_heritage/entity/iran_1947_correspondence/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT
+  ?event ?eventLabel ?eventType ?actor ?actorLabel
+  ?participant ?participantLabel ?timeSpan ?timeLabel ?place ?placeLabel
+WHERE {
+  ex:telegram_0579 crm:P70_documents ?event .
+  ?event a ?eventType ;
+         rdfs:label ?eventLabel .
+  OPTIONAL {
+    ?event crm:P14_carried_out_by ?actor .
+    ?actor rdfs:label ?actorLabel .
+  }
+  OPTIONAL {
+    ?event crm:P11_had_participant ?participant .
+    ?participant rdfs:label ?participantLabel .
+  }
+  OPTIONAL {
+    ?event crm:P4_has_time-span ?timeSpan .
+    ?timeSpan rdfs:label ?timeLabel .
+  }
+  OPTIONAL {
+    ?event crm:P7_took_place_at ?place .
+    ?place rdfs:label ?placeLabel .
+  }
+}
+ORDER BY ?event

@@ -1,0 +1,27 @@
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX crmdig: <http://www.cidoc-crm.org/cidoc-crm/CRMdig/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX ex: <https://example.org/cidoc_crm_persian_heritage/entity/iran_1947_correspondence/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+
+SELECT DISTINCT
+  ?canvas ?canvasLabel ?position ?sequence ?folioLocator ?pageType
+  ?width ?height ?service ?preview ?pageRecord
+WHERE {
+  ?canvas a crmdig:D1_Digital_Object ;
+          rdfs:label ?canvasLabel ;
+          schema:position ?position ;
+          schema:width ?width ;
+          schema:height ?height ;
+          schema:image ?preview ;
+          rdfs:seeAlso ?service ;
+          dcterms:source ?pageRecord ;
+          crm:P1_is_identified_by ?sequenceId, ?folioId .
+  ?sequenceId crm:P2_has_type ex:canvas_sequence_identifier_type ;
+              crm:P190_has_symbolic_content ?sequence .
+  ?folioId crm:P2_has_type ex:folio_locator_type ;
+           crm:P190_has_symbolic_content ?folioLocator .
+  OPTIONAL { ?canvas crm:P2_has_type ?pageType . }
+}
+ORDER BY ?position
