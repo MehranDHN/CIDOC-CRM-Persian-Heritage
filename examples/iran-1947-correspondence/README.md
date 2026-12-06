@@ -208,6 +208,8 @@ edge against the graph and returns readable labels alongside the identifiers.
 To run it, load `iran-1947-correspondence.ttl` into a SPARQL-capable RDF tool
 and run the query.
 
+![Sample](https://iiif.qdl.qa/iiif/images/81055/vdc_100000000517.0x00020c/IOR_L_PS_12_1223_0579.jp2/800,1300,2600,2500/,1200/0/default.jpg)
+
 The short codes in the diagram identify broad kinds of things: `E31` is a
 document, `D1` a digital object, `E33` text, `E7` an activity or event, `E21`
 a person, and `E52` a time-span. The `P` codes are the labelled verbs between
