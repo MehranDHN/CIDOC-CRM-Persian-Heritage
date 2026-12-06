@@ -125,6 +125,15 @@ That reported occurrence is represented as an `E7 Activity` with Zia as
 participant and an 18 March time-span. No prison, house location, or
 permitting authority is supplied by the OCR, so none is asserted.
 
+This is a modelling decision, not a claim that the graph independently proves
+the event occurred. The graph retains the supplied OCR as the evidence, models
+the reported occurrence separately, and links the occurrence back to its
+telegram. A reader can inspect the evidence and challenge or refine the
+interpretation without confusing the document, its text, and the event it
+describes. See the [plain-language modelling rationale and entity-chain
+walkthrough](README.md#from-a-historical-account-to-a-machine-readable-model)
+for the decisions made at each step.
+
 The header gives dispatch (`D.`) at 5:37 p.m. and receipt (`R.`) at 9:30 p.m.
 on 20 March 1947. The graph models them as separate events and time-spans;
 neither is assigned a timezone. The source identifies the message as from
@@ -190,6 +199,9 @@ Run the following queries against `iran-1947-correspondence.ttl`:
    project the sample telegram's identifiers and OCR segments.
 4. [`04-sample-events.rq`](../../queries/iran-1947-correspondence-report/04-sample-events.rq):
    project its source-reported events, participants, time-spans, and place.
+5. [`05-reported-permission-chain.rq`](../../queries/iran-1947-correspondence-report/05-reported-permission-chain.rq):
+   retrieve and label the page-record, Canvas, telegram, OCR, reported-event,
+   person, and time-span relationships shown in the README's Mermaid diagram.
 
 Each query is a projection for review or publication; it does not replace the
 source graph or SHACL validation.

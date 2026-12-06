@@ -42,6 +42,55 @@ identifiers. The source also repeats the folio locators `[197r]` and
 `[198r]`; the graph retains each Canvas separately instead of merging those
 labels into a presumed unique physical leaf.
 
+## From a historical account to a machine-readable model
+
+The purpose of the model is not to turn history into computer code or to make
+the graph decide what happened. It is to preserve what the sources say in a
+form that people can inspect and software can search, compare, and reuse.
+Think of the source file as a box of papers: the catalogue describes the box,
+each scanned page is a view of one part of it, and the words on a page may
+describe events involving people. Those are related facts, but they are not
+the same thing.
+
+We therefore work from evidence outward, asking a sequence of ordinary
+questions:
+
+1. **What did we actually receive?** The QDL Manifest supplies 702 digital
+   page views and identifiers. We preserve those instead of making up the two
+   missing sequence entries.
+2. **What does each identifier identify?** Array position 577, source label
+   579/704, folio 288r, image filename suffix 0579, and telegram number 561
+   answer different questions. Giving each its own identifier prevents a
+   researcher or a computer from treating them as interchangeable.
+3. **What is the thing, and what is only a view or description of it?** The
+   IIIF Canvas is a digital view; the telegram is a document; the OCR is text
+   taken from that document. Keeping them separate means the image is not
+   mistaken for the paper or for the message's meaning.
+4. **What does the text claim happened?** The body says Seyed Zia was
+   permitted to leave prison and go to his house on 18 March 1947. We model
+   that reported occurrence as an activity with a participant and a time-span.
+   The telegram documents the activity; it is not the activity itself.
+5. **What do we not know?** The OCR does not identify who granted permission
+   or where the prison and house were. The graph leaves those details absent
+   instead of filling the gaps with plausible guesses.
+
+In everyday terms, the Turtle graph writes statements like “this page view
+refers to this telegram,” “this telegram refers to this text,” and “this
+reported activity involved this person at this time.” CIDOC CRM gives those
+statements shared names—such as `P67 refers to`, `P70 documents`, and `P4 has
+time-span`—so a query can find the same kind of relationship across many
+examples. A person does not need to know RDF or ontology theory to follow the
+reasoning: each link answers a question about how two identified things are
+connected.
+
+This is also why the graph distinguishes **what the source says** from
+**what the modeller asserts**. The OCR is preserved as supplied, including
+recognition errors. The activity and participant are our structured
+interpretation of that text, labelled as reported and linked back to the
+telegram. Other researchers can check that interpretation against the source
+and revise it without losing the underlying transcription or image reference.
+The model is useful precisely because its decisions and gaps are visible.
+
 ## Page typing and enrichment
 
 Every page type is intended to be a `crm:P2_has_type` value on its Canvas,
@@ -143,6 +192,65 @@ The dotted Canvas-to-document link is populated only where a page has been
 identified as part of a document. `P148` expresses the Manifest's digital
 composition; the page's archival document and OCR are separate from the
 Canvas image.
+
+## Following `reported_permission_0579` through the graph
+
+The word “hierarchy” is a helpful starting picture, but the model is really a
+**network of named relationships**, not a strict parent/child tree. The page
+record can document both a Canvas and a telegram; the telegram refers to its
+text and is also about the reported activity. The activity then connects to
+the person and time-span. These links let us start from the historical claim
+and follow its evidence in either direction.
+
+The [SPARQL chain query](../../queries/iran-1947-correspondence-report/05-reported-permission-chain.rq)
+returns the relationships used in the diagram below. It checks each proposed
+edge against the graph and returns readable labels alongside the identifiers.
+To run it, load `iran-1947-correspondence.ttl` into a SPARQL-capable RDF tool
+and run the query.
+
+The short codes in the diagram identify broad kinds of things: `E31` is a
+document, `D1` a digital object, `E33` text, `E7` an activity or event, `E21`
+a person, and `E52` a time-span. The `P` codes are the labelled verbs between
+them. The query returns one row per relationship; read together, those rows
+form the connected picture below.
+
+```mermaid
+flowchart TD
+    PageRecord["QDL page record<br/>E31 Document"]
+    Canvas["Canvas position 577<br/>579/704 · folio 288r<br/>D1 Digital Object"]
+    Telegram["Telegram No. 561<br/>E31 Document"]
+    Body["Telegram body OCR<br/>E33 Linguistic Object"]
+    ReportedEvent["reported_permission_0579<br/>E7 Activity"]
+    Person["Seyed Zia<br/>E21 Person"]
+    Time["18 March 1947<br/>E52 Time-Span"]
+    Begin["Beginning bound<br/>1947-03-18"]
+    End["Ending bound<br/>1947-03-18"]
+
+    PageRecord -->|"P70 documents"| Canvas
+    PageRecord -->|"P70 documents"| Telegram
+    Canvas -->|"P67 refers to"| Telegram
+    Telegram -->|"P67 refers to"| Body
+    Telegram -->|"P129 is about"| ReportedEvent
+    Body -->|"P67 refers to"| ReportedEvent
+    Body -->|"P67 refers to"| Person
+    ReportedEvent -->|"P11 had participant"| Person
+    ReportedEvent -->|"P4 has time-span"| Time
+    Time -->|"P82a begin"| Begin
+    Time -->|"P82b end"| End
+```
+
+Read from left/top toward the activity: the QDL record points to the page
+view and telegram; the page view refers to the telegram; the telegram's OCR
+body refers to the reported event and person. Read from the event outward:
+the model records Seyed Zia as its participant and 18 March 1947 as its
+time-span. The text itself is kept on the `E33` body; the event's time bounds
+are machine-readable values on the `E52` time-span.
+
+The two date bounds express the day reported in the telegram, not a more
+precise time. The event has no asserted location or granting authority because
+the source text does not supply them. The diagram does not claim that every
+link is a causal or containment relationship: each arrow is specifically
+labelled with the CRM property that supports that connection.
 
 ## Sources and rights
 
