@@ -2,7 +2,7 @@
 
 **Audience**: Scholars, students, and practitioners who have followed the learning path and now want reusable patterns, queries, and contribution templates they can adapt.
 
-This document collects practical starting points from the [Sven Hedin](../examples/sven-hedin/README.md), [TÜYEK seal](../examples/tuyek-seals/README.md), [Aitchison Album](../examples/aitchison-album/README.md), and [Iran 1947 correspondence](../examples/iran-1947-correspondence/README.md) case studies. The focus is on small, correct, and reusable pieces rather than large complete models.
+This document collects practical starting points from the [Sven Hedin](../examples/sven-hedin/README.md), [TÜYEK seal](../examples/tuyek-seals/README.md), [Aitchison Album](../examples/aitchison-album/README.md), and [Iran 1947 correspondence](../examples/iran-1947-correspondence/README.md) case studies. The focus is on small, correct, and reusable pieces rather than large complete models. For a comparison of RDF, CIDOC CRM, Linked Art, and JSON-LD, see [07 – Linked Art, RDF, CIDOC CRM, and JSON-LD](07-linked-art-rdf-crm-jsonld.md).
 
 ---
 
@@ -148,7 +148,8 @@ When you add a new example (especially one based on material from your other rep
 - [ ] Keep the source IIIF Collection distinct from any smaller project selection
 - [ ] Distinguish the physical page and seal impression from their IIIF Canvases
 - [ ] Short human-readable explanation
-- [ ] Valid Turtle (or other RDF serialisation)
+- [ ] Valid Turtle or another RDF serialization, such as JSON-LD, when useful to the audience or exchange workflow
+- [ ] If publishing Linked Art JSON-LD, check that the record follows the intended Linked Art model/API profile; changing serialization alone does not make a record conformant
 
 ## 5. Suggested Directory Usage
 
@@ -180,8 +181,9 @@ You have now seen:
 4. The role of controlled vocabularies in Linked Data
 5. How Internet Archive + IIIF can serve as a participation layer
 6. Practical patterns and contribution habits
+7. How Linked Art packages a CIDOC CRM-based profile and JSON-LD exchange pattern
 
-These six parts form a coherent starting point. Each section can now be revised and enriched independently while the overall structure remains stable.
+These seven parts form a coherent starting point. Each section can now be revised and enriched independently while the overall structure remains stable.
 
 ---
 

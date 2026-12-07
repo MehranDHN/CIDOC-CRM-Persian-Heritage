@@ -7,6 +7,7 @@ CRM class and property names in this document link to the [CIDOC CRM periodic ta
 This document presents a small set of recurring modelling patterns using examples from Persian art, architecture, and history. Each pattern starts from a persistent object, then shows the main events that shaped it, and indicates where controlled vocabularies and Linked Data links can later be attached.
 
 The goal is not to produce a complete catalogue record, but to give you a clear mental template you can reuse.
+For a Linked Art profile and JSON-LD exchange view of these CRM patterns, see [07 – Linked Art, RDF, CIDOC CRM, and JSON-LD](07-linked-art-rdf-crm-jsonld.md).
 
 ---
 

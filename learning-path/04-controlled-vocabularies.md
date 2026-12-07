@@ -105,6 +105,11 @@ Each arrow that points to an external vocabulary creates a Linked Data connectio
 5. **Keep the CRM structure stable**  
    The object and its events remain the backbone. Vocabulary terms are attached to them; they do not replace the object-oriented and event-based model.
 
+6. **Choose the vocabulary that fits the concept**
+   Linked Art uses the Getty AAT as an important shared source for types and concepts, but it does not require AAT for every concept. Use another suitable authority (for example TGN, ULAN, Iconclass, Wikidata, a language authority, or a documented local scheme) when it has better coverage or meaning. Preserve the authority URI, and do not claim an exact equivalence when the match is only approximate.
+
+Linked Art makes these choices within a practical application profile built on a streamlined CIDOC CRM. Its `Type`, `Material`, `Language`, and `MeasurementUnit` concepts provide common patterns; external identifiers can be referenced, and locally described concepts can carry links to external equivalents. This is compatible with the repository's use of CRM `E55 Type` and SKOS, but the representations are not automatically identical. See [07 – Linked Art, RDF, CIDOC CRM, and JSON-LD](07-linked-art-rdf-crm-jsonld.md) for the comparison.
+
 ## Case-Study Example: Page Types and Persons
 
 The [Iran 1947 correspondence case study](../examples/iran-1947-correspondence/README.md)

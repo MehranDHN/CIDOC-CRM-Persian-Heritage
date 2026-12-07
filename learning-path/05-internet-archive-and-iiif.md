@@ -6,6 +6,8 @@ The Internet Archive (IA) offers a practical, low-barrier way to publish digitis
 
 IIIF is also used by cultural institutions to publish their own collections. The same ideas apply whether a Manifest comes from Internet Archive or an institutional IIIF server.
 
+IIIF describes and presents digital resources; it is not, by itself, the catalogue model for the heritage objects or archival content shown. Linked Art can provide a complementary CRM-based data profile and JSON-LD exchange format. See [07 – Linked Art, RDF, CIDOC CRM, and JSON-LD](07-linked-art-rdf-crm-jsonld.md) for the distinction between IIIF Collections, CRM collections, and Linked Art Sets.
+
 ---
 
 ## Why Internet Archive Matters for This Learning Path

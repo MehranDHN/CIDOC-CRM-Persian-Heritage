@@ -1,7 +1,7 @@
 # Learn CIDOC CRM with Persian Cultural Heritage
 
 **Learning CIDOC CRM through Persian art, architecture, and history**  
-Beginner-friendly visual introductions to entities, events, RDF, CRM, OWL, SKOS, and linked cultural-heritage data.
+Beginner-friendly visual introductions to entities, events, RDF, CRM, Linked Art, JSON-LD, OWL, SKOS, and linked cultural-heritage data.
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![CIDOC CRM](https://img.shields.io/badge/CIDOC-CRM%207.x-blue)](https://cidoc-crm.org/)
@@ -18,6 +18,7 @@ This repository provides a progressive learning path that:
 
 - Introduces the **object-oriented** and **event-centric** nature of the CIDOC CRM using concrete Persian examples, including Event, Time, Place, and Actor, and how perdurants trace change of state on endurants.
 - Explains core Digital Humanities data concepts visually, without assuming prior RDF or ontology experience.
+- Introduces **Linked Art** as a cultural-heritage application profile built on a streamlined CIDOC CRM, and explains how its JSON-LD model can complement the repository's RDF/Turtle examples.
 - Treats **indexing and cataloguing** of Persian cultural heritage as the core practical goal.
 - Demonstrates systematic use of established controlled vocabularies (**AAT**, **TGN**, **Iconclass**) and **Wikidata** as a knowledge base.
 - Shows how the **Internet Archive** (especially its IIIF service) can serve as a low-barrier participation platform for making currently inaccessible or under-documented resources available and linked.
@@ -36,6 +37,7 @@ The materials are organised as a progressive path. Start here:
 | **4** | [Controlled Vocabularies and Linked Data](learning-path/04-controlled-vocabularies.md) | How CRM/OWL models and SKOS vocabularies work together with AAT, TGN, Iconclass, Wikidata, and CONA |
 | **5** | [Internet Archive and IIIF](learning-path/05-internet-archive-and-iiif.md) | Using IA + IIIF as a participation layer for digital surrogates |
 | **6** | [From Examples to Practice](learning-path/06-from-examples-to-practice.md) | Minimal Turtle patterns, SPARQL starters, and contribution checklist |
+| **7** | [Linked Art, RDF, CIDOC CRM, and JSON-LD](learning-path/07-linked-art-rdf-crm-jsonld.md) | Linked Art's model and API, source-to-graph workflows, collections, and JSON-LD |
 
 Each section can be read independently, but they are designed to be followed in order. The [Sven Hedin case study](examples/sven-hedin/README.md) applies Event, Time, Place, and Actor: Hedin is one endurant; birth, expeditions, and productions are perdurants that change his state. The second worked example, the [TÜYEK Seal Database case study](examples/tuyek-seals/README.md), uses a curated set of 40 records to distinguish a seal impression on a manuscript leaf from the page and from their IIIF images. Its [generated report](examples/tuyek-seals/report.md) demonstrates another human-readable projection of the RDF graph. The third, the [QDL Aitchison Album case study](examples/aitchison-album/README.md), models 17 photographic Canvases, their album and leaf context, image subjects, and cautious compiler attribution. The fourth, [Iran 1947 correspondence](examples/iran-1947-correspondence/README.md), models the QDL file's 702 supplied Canvases, controlled page typing, and a telegram transcription/event example prepared for further human enrichment.
 
@@ -50,7 +52,8 @@ CIDOC-CRM-Persian-Heritage/
 │   ├── 03-core-persian-examples.md
 │   ├── 04-controlled-vocabularies.md
 │   ├── 05-internet-archive-and-iiif.md
-│   └── 06-from-examples-to-practice.md
+│   ├── 06-from-examples-to-practice.md
+│   └── 07-linked-art-rdf-crm-jsonld.md
 ├── examples/
 │   ├── sven-hedin/
 │   │   ├── README.md
@@ -93,7 +96,7 @@ CIDOC-CRM-Persian-Heritage/
 
 ## Shared Model and URI Conventions
 
-All case studies use the CIDOC CRM as their common ontology. Reusable project terms are published as `E55 Type` concepts in the [shared case-study vocabulary](controlled-vocabularies/case_study_types.ttl), rather than being recreated inside each example. Project-controlled URI identifiers use underscores; official CRM and external authority URIs retain their canonical spelling. The `example.org` base used in the starter files is provisional and must be replaced with a project-controlled namespace before publication.
+All case studies use the CIDOC CRM as their common ontology. Reusable project terms are published as `E55 Type` concepts in the [shared case-study vocabulary](controlled-vocabularies/case_study_types.ttl), rather than being recreated inside each example. Project-controlled URI identifiers use underscores; official CRM and external authority URIs retain their canonical spelling. The `example.org` base used in the starter files is provisional and must be replaced with a project-controlled namespace before publication. [Linked Art](https://linked.art/model/) is introduced as a complementary application profile over a streamlined CIDOC CRM; it can guide a JSON-LD exchange view without replacing these Turtle graphs or the repository's source-specific modelling.
 
 ## Controlled Vocabularies
 
@@ -146,6 +149,11 @@ Please open an issue or pull request. When adding examples, prefer small, comple
 - [Wikidata](https://www.wikidata.org/)
 - [Internet Archive IIIF](https://archive.org/services/docs/api/iiif.html)
 - [IIIF Presentation API](https://iiif.io/api/presentation/3.0/)
+- [Linked Art Model 1.0](https://linked.art/model/)
+- [Linked Art API 1.0](https://linked.art/api/1.0/)
+- [Linked Art textual documents](https://linked.art/model/document/)
+- [Linked Art collections and sets](https://linked.art/model/collection/)
+- [Linked Art specification and examples repository](https://github.com/linked-art/linked.art)
 - [CIDOC CRM periodic table](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E1)
 - [OntoME CIDOC CRM version 7.1.3](https://ontome.net/namespace/188)
 - [Linked Art](https://linked.art/model/)

@@ -203,6 +203,38 @@ the person and time-span. These links let us start from the historical claim
 and follow its evidence in either direction.
 
 The [SPARQL chain query](../../queries/iran-1947-correspondence-report/05-reported-permission-chain.rq)
+
+```sparql
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX ex: <https://example.org/cidoc_crm_persian_heritage/entity/iran_1947_correspondence/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT
+  ?from ?fromLabel ?predicate ?to
+  (COALESCE(STR(?toLabel), STR(?to)) AS ?toLabelOrValue)
+WHERE {
+  VALUES (?from ?predicate ?to) {
+    (ex:qdl_page_record_0579 crm:P70_documents ex:canvas_000577)
+    (ex:qdl_page_record_0579 crm:P70_documents ex:telegram_0579)
+    (ex:canvas_000577 crm:P67_refers_to ex:telegram_0579)
+    (ex:telegram_0579 crm:P67_refers_to ex:telegram_body_0579)
+    (ex:telegram_0579 crm:P129_is_about ex:reported_permission_0579)
+    (ex:telegram_body_0579 crm:P67_refers_to ex:reported_permission_0579)
+    (ex:telegram_body_0579 crm:P67_refers_to wd:Q793889)
+    (ex:reported_permission_0579 crm:P11_had_participant wd:Q793889)
+    (ex:reported_permission_0579 crm:P4_has_time-span ex:reported_permission_time_0579)
+    (ex:reported_permission_time_0579 crm:P82a_begin_of_the_begin "1947-03-18"^^xsd:date)
+    (ex:reported_permission_time_0579 crm:P82b_end_of_the_end "1947-03-18"^^xsd:date)
+  }
+  ?from ?predicate ?to .
+  OPTIONAL { ?from rdfs:label ?fromLabel . }
+  OPTIONAL { ?to rdfs:label ?toLabel . }
+}
+ORDER BY ?from ?predicate ?to
+
+```
 returns the relationships used in the diagram below. It checks each proposed
 edge against the graph and returns readable labels alongside the identifiers.
 To run it, load `iran-1947-correspondence.ttl` into a SPARQL-capable RDF tool
