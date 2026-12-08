@@ -188,32 +188,42 @@ Here is a minimal Linked Art record for a Persian manuscript page:
 ```
 
 ```mermaid
-flowchart TD
+flowchart LR
     classDef object stroke:#1f77b4,fill:#e1f5fe,rx:6px,ry:6px
     classDef actor stroke:#ff7f0e,fill:#ffe0cc,rx:6px,ry:6px
     classDef place stroke:#2ca02c,fill:#e8f5e9,rx:6px,ry:6px
-    classDef type stroke:#d62728,fill:#ffebee,rx:6px,ry:6px
-    classDef infoobj stroke:#9467bd,fill:#f3e5f5,rx:6px,ry:6px
+    classDef linkedType stroke:#9a6700,stroke-width:3px,fill:#fff3bf,rx:6px,ry:6px
+    classDef activity stroke:#9467bd,fill:#f3e5f5,rx:6px,ry:6px
+    classDef information stroke:#5b6b8c,fill:#edf1f8,rx:6px,ry:6px
+    classDef identifier stroke:#00838f,fill:#e0f7fa,rx:6px,ry:6px
+    classDef timespan stroke:#1565c0,fill:#e3f2fd,rx:6px,ry:6px
     classDef literal stroke:#7f7f7f,fill:#f5f5f5,rx:6px,ry:6px
 
-    O1["Shahnameh folio<br/>HumanMadeObject"]:::object
-    O1 -->|classified_as| T1["Book<br/>Type"]:::type
-    O1 -->|identified_by| N1["Primary Name<br/>Literal"]:::literal
-    O1 -->|identified_by| I1["System-Assigned Number<br/>MS-PERS-001"]:::literal
-    O1 -->|produced_by| P1["Production<br/>Production"]:::infoobj
-    P1 -->|carried_out_by| A1["Anonymous Safavid scribe<br/>Person"]:::actor
-    P1 -->|timespan| TS1["1500–1599<br/>TimeSpan"]:::literal
-    P1 -->|took_place_at| PL1["Isfahan<br/>Place"]:::place
-    O1 -->|carries| TX1["Text of folio<br/>LinguisticObject"]:::infoobj
+    O1["type: HumanMadeObject<br/>id: https://example.org/object/persian-manuscript-page-001<br/>_label: Folio from the Shahnameh, 16th century"]:::object
+    O1 -->|classified_as| T1["type: Type<br/>id: http://vocab.getty.edu/aat/300028051<br/>_label: Book"]:::linkedType
+    O1 -->|identified_by| N1["type: Name (inline; no id)"]:::identifier
+    N1 -->|classified_as| T2["type: Type<br/>id: http://vocab.getty.edu/aat/300404670<br/>_label: Primary Name"]:::linkedType
+    N1 -->|content| NV1["Shahnameh folio, 16th century<br/>literal"]:::literal
+    O1 -->|identified_by| I1["type: Identifier (inline; no id)"]:::identifier
+    I1 -->|classified_as| T3["type: Type<br/>id: http://vocab.getty.edu/aat/300435704<br/>_label: System-Assigned Number"]:::linkedType
+    I1 -->|content| IV1["MS-PERS-001<br/>literal"]:::literal
+    O1 -->|produced_by| P1["type: Production (inline; no id)<br/>_label: Production of Shahnameh folio"]:::activity
+    P1 -->|carried_out_by| A1["type: Person<br/>id: https://example.org/person/anonymous-scribe<br/>_label: Anonymous Safavid scribe"]:::actor
+    P1 -->|timespan| TS1["type: TimeSpan (inline; no id)"]:::timespan
+    TS1 -->|begin_of_the_begin| B1["1500-01-01T00:00:00Z<br/>literal"]:::literal
+    TS1 -->|end_of_the_end| E1["1599-12-31T23:59:59Z<br/>literal"]:::literal
+    P1 -->|took_place_at| PL1["type: Place<br/>id: http://vocab.getty.edu/tgn/7007391<br/>_label: Isfahan"]:::place
+    O1 -->|carries| TX1["type: LinguisticObject<br/>id: https://example.org/text/shahnameh-folio-001-text<br/>_label: Text of Shahnameh folio 001"]:::information
+    TX1 -->|content| XV1["Transcribed Persian text goes here.<br/>literal"]:::literal
 ```
 
-Notice the pattern: every entity has an `id`, `type`, and `_label`; relationships point to other entities by their `id`; classifications point to concepts by their `id` and `_label`.
+Gold nodes are Linked Art `Type` concepts. Each shows the concept's `id` and `_label`. Top-level records have stable `id`, `type`, and `_label` values; nested structures such as `Name`, `Identifier`, `Production`, and `TimeSpan` may be inline and have no `id`. Literal values such as names, identifiers, and time bounds are shown separately from entity nodes.
 
 ---
 
 ## Side by side: CRM Turtle vs Linked Art JSON-LD
 
-The same information can be expressed in Turtle (CRM) and JSON-LD (Linked Art). They describe the same graph; the syntax differs.
+The same core claims can be expressed in Turtle (CRM) and JSON-LD (Linked Art), but the resulting graph structures need not be identical. In this example, the Turtle gives the production and time-span their own IRIs, while the Linked Art record nests them inline; the Linked Art profile also uses its own property patterns.
 
 **Turtle (CRM)** — used in this repository's case studies:
 
@@ -221,12 +231,13 @@ The same information can be expressed in Turtle (CRM) and JSON-LD (Linked Art). 
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix ex: <https://example.org/cidoc_crm_persian_heritage/entity/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 ex:manuscript_001
     a crm:E22_Human-Made_Object ;
     rdfs:label "Folio from the Shahnameh, 16th century"@en ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300028051> ;
-    crm:P108_has_produced ex:production_001 .
+    crm:P108i_was_produced_by ex:production_001 .
 
 ex:production_001
     a crm:E12_Production ;
@@ -249,7 +260,7 @@ ex:timespan_001
 ```json
 {
   "@context": "https://linked.art/ns/v1/linked-art.json",
-  "id": "https://example.org/object/manuscript_001",
+  "id": "https://example.org/cidoc_crm_persian_heritage/entity/manuscript_001",
   "type": "HumanMadeObject",
   "_label": "Folio from the Shahnameh, 16th century",
   "classified_as": [
@@ -263,15 +274,15 @@ ex:timespan_001
     "type": "Production",
     "carried_out_by": [
       {
-        "id": "https://example.org/person/scribe_001",
+        "id": "https://example.org/cidoc_crm_persian_heritage/entity/scribe_001",
         "type": "Person",
         "_label": "Anonymous Safavid scribe"
       }
     ],
     "timespan": {
       "type": "TimeSpan",
-      "begin_of_the_begin": "1500-01-01T00:00:00Z",
-      "end_of_the_end": "1599-12-31T23:59:59Z"
+      "begin_of_the_begin": "1500-01-01",
+      "end_of_the_end": "1599-12-31"
     },
     "took_place_at": [
       {
@@ -289,20 +300,23 @@ flowchart TD
     classDef object stroke:#1f77b4,fill:#e1f5fe,rx:6px,ry:6px
     classDef actor stroke:#ff7f0e,fill:#ffe0cc,rx:6px,ry:6px
     classDef place stroke:#2ca02c,fill:#e8f5e9,rx:6px,ry:6px
-    classDef type stroke:#d62728,fill:#ffebee,rx:6px,ry:6px
-    classDef infoobj stroke:#9467bd,fill:#f3e5f5,rx:6px,ry:6px
+    classDef linkedType stroke:#9a6700,stroke-width:3px,fill:#fff3bf,rx:6px,ry:6px
+    classDef activity stroke:#9467bd,fill:#f3e5f5,rx:6px,ry:6px
+    classDef timespan stroke:#1565c0,fill:#e3f2fd,rx:6px,ry:6px
     classDef literal stroke:#7f7f7f,fill:#f5f5f5,rx:6px,ry:6px
 
-    O2["Shahnameh folio<br/>HumanMadeObject"]:::object
-    O2 -->|classified_as| T2["Book<br/>Type"]:::type
-    O2 -->|produced_by| P2["Production<br/>Production"]:::infoobj
-    P2 -->|carried_out_by| A2["Anonymous Safavid scribe<br/>Person"]:::actor
-    P2 -->|timespan| TS2["1500–1599<br/>TimeSpan"]:::literal
-    P2 -->|took_place_at| PL2["Isfahan<br/>Place"]:::place
+    O2["type: HumanMadeObject<br/>id: https://example.org/cidoc_crm_persian_heritage/entity/manuscript_001<br/>_label: Folio from the Shahnameh, 16th century"]:::object
+    O2 -->|classified_as| T2["type: Type<br/>id: http://vocab.getty.edu/aat/300028051<br/>_label: Book"]:::linkedType
+    O2 -->|produced_by| P2["type: Production (inline; no id or _label)"]:::activity
+    P2 -->|carried_out_by| A2["type: Person<br/>id: https://example.org/cidoc_crm_persian_heritage/entity/scribe_001<br/>_label: Anonymous Safavid scribe"]:::actor
+    P2 -->|timespan| TS2["type: TimeSpan (inline; no id or _label)"]:::timespan
+    TS2 -->|begin_of_the_begin| B2["1500-01-01<br/>literal"]:::literal
+    TS2 -->|end_of_the_end| E2["1599-12-31<br/>literal"]:::literal
+    P2 -->|took_place_at| PL2["type: Place<br/>id: http://vocab.getty.edu/tgn/7007391<br/>_label: Isfahan"]:::place
 ```
 
 Key differences to notice:
-- Turtle uses CRM property names (`P108_has_produced`, `P14_carried_out_by`); Linked Art JSON-LD uses plain English names (`produced_by`, `carried_out_by`).
+- Turtle uses CRM property names (`P108i_was_produced_by`, `P14_carried_out_by`); Linked Art JSON-LD uses plain English names (`produced_by`, `carried_out_by`).
 - Turtle separates the time-span into its own node; Linked Art nests it inline under `timespan`.
 - Both use the same AAT concept URI for “Book” and the same TGN URI for “Isfahan.”
 
@@ -390,7 +404,7 @@ Here is a minimal Linked Art record for a telegram:
   "_label": "Telegram No. 561",
   "classified_as": [
     {
-      "id": "http://vocab.getty.edu/aat/300028051",
+      "id": "https://example.org/concept/telegram",
       "type": "Type",
       "_label": "Telegram"
     }
@@ -420,19 +434,20 @@ Here is a minimal Linked Art record for a telegram:
 flowchart TD
     classDef object stroke:#1f77b4,fill:#e1f5fe,rx:6px,ry:6px
     classDef actor stroke:#ff7f0e,fill:#ffe0cc,rx:6px,ry:6px
-    classDef infoobj stroke:#9467bd,fill:#f3e5f5,rx:6px,ry:6px
+    classDef linkedType stroke:#9a6700,stroke-width:3px,fill:#fff3bf,rx:6px,ry:6px
+    classDef activity stroke:#9467bd,fill:#f3e5f5,rx:6px,ry:6px
+    classDef information stroke:#5b6b8c,fill:#edf1f8,rx:6px,ry:6px
     classDef literal stroke:#7f7f7f,fill:#f5f5f5,rx:6px,ry:6px
-    classDef type stroke:#d62728,fill:#ffebee,rx:6px,ry:6px
 
-    O3["Telegram No. 561<br/>HumanMadeObject"]:::object
-    O3 -->|classified_as| T3["Telegram<br/>Type"]:::type
-    O3 -->|carries| TX2["Transcription<br/>LinguisticObject"]:::infoobj
-    TX2 -->|content| C1["OCR text<br/>Literal"]:::literal
-    O3 -->|produced_by| P3["Dispatch<br/>Production"]:::infoobj
-    P3 -->|carried_out_by| A3["John Le Rougetel<br/>Person"]:::actor
+    O3["type: HumanMadeObject<br/>id: https://example.org/object/telegram-561<br/>_label: Telegram No. 561"]:::object
+    O3 -->|classified_as| T4["type: Type<br/>id: https://example.org/concept/telegram<br/>_label: Telegram"]:::linkedType
+    O3 -->|carries| TX2["type: LinguisticObject<br/>id: https://example.org/text/telegram-561-transcription<br/>_label: Transcription of Telegram No. 561"]:::information
+    TX2 -->|content| C1["Transcribed telegram text goes here.<br/>literal"]:::literal
+    O3 -->|produced_by| P3["type: Production (inline; no id or _label)"]:::activity
+    P3 -->|carried_out_by| A3["type: Person<br/>id: https://example.org/person/rougetel<br/>_label: John Le Rougetel"]:::actor
 ```
 
-The carrier (the telegram paper) and the content (the transcription) are separate. This lets you cite the image of the page without claiming the image is the paper, and quote the text without claiming the transcription is error-free.
+Gold nodes are Linked Art `Type` concepts, with their local concept `id` and `_label` visible. This example uses a local Telegram type rather than mislabelling the AAT Book concept as Telegram. The carrier and transcription are separate in this illustrative record; for the Iran case study, use `HumanMadeObject` for a physical carrier only when it is in scope, and keep the QDL Canvas as a `DigitalObject`.
 
 ---
 
