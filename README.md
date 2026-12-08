@@ -37,9 +37,11 @@ The materials are organised as a progressive path. Start here:
 | **4** | [Controlled Vocabularies and Linked Data](learning-path/04-controlled-vocabularies.md) | How CRM/OWL models and SKOS vocabularies work together with AAT, TGN, Iconclass, Wikidata, and CONA |
 | **5** | [Internet Archive and IIIF](learning-path/05-internet-archive-and-iiif.md) | Using IA + IIIF as a participation layer for digital surrogates |
 | **6** | [From Examples to Practice](learning-path/06-from-examples-to-practice.md) | Minimal Turtle patterns, SPARQL starters, and contribution checklist |
-| **7** | [Linked Art, RDF, CIDOC CRM, and JSON-LD](learning-path/07-linked-art-rdf-crm-jsonld.md) | Linked Art's model and API, source-to-graph workflows, collections, and JSON-LD |
+| **7** | [Linked Art, RDF, CIDOC CRM, and JSON-LD](learning-path/07-linked-art-rdf-crm-jsonld.md) | Linked Art's model and API, source-to-graph workflows, collections, and JSON-LD; practical JSON-LD examples in `linked-art/examples/` |
 
-Each section can be read independently, but they are designed to be followed in order. The [Sven Hedin case study](examples/sven-hedin/README.md) applies Event, Time, Place, and Actor: Hedin is one endurant; birth, expeditions, and productions are perdurants that change his state. The second worked example, the [TÜYEK Seal Database case study](examples/tuyek-seals/README.md), uses a curated set of 40 records to distinguish a seal impression on a manuscript leaf from the page and from their IIIF images. Its [generated report](examples/tuyek-seals/report.md) demonstrates another human-readable projection of the RDF graph. The third, the [QDL Aitchison Album case study](examples/aitchison-album/README.md), models 17 photographic Canvases, their album and leaf context, image subjects, and cautious compiler attribution. The fourth, [Iran 1947 correspondence](examples/iran-1947-correspondence/README.md), models the QDL file's 702 supplied Canvases, controlled page typing, and a telegram transcription/event example prepared for further human enrichment.
+Each section can be read independently, but they are designed to be followed in order. The [Sven Hedin case study](examples/sven-hedin/README.md) applies Event, Time, Place, and Actor: Hedin is one endurant; birth, expeditions, and productions are perdurants that change his state. The second worked example, the [TÜYEK Seal Database case study](examples/tuyek-seals/README.md), uses a curated set of 40 records to distinguish a seal impression on a manuscript leaf from the page and from their IIIF images. Its [generated report](examples/tuyek-seals/report.md) demonstrates another human-readable projection of the RDF graph. The third, the [QDL Aitchison Album case study](examples/aitchison-album/README.md), models 17 photographic Canvases, their album and leaf context, image subjects, and cautious compiler attribution. The fourth, [Iran 1947 correspondence](examples/iran-1947-correspondence/README.md), models the QDL file's 702 supplied Canvases, controlled page typing, and a telegram transcription/event example prepared for further human enrichment. Its [Linked Art comparison](examples/iran-1947-correspondence/linked-art-report.md) contrasts the 702-Canvas QDL Manifest with the TÜYEK source Collection of 3,600 Manifests.
+
+The [Linked Art examples directory](linked-art/examples/README.md) provides six illustrative JSON-LD records for Persian heritage — a manuscript page, a seal impression, a person, a place, a telegram, and a set of photographs — each with notes on the CRM mapping decisions. These are teaching sketches using the provisional `example.org` namespace; replace it with a project-controlled namespace before publication.
 
 ## Repository Structure
 
@@ -70,6 +72,8 @@ CIDOC-CRM-Persian-Heritage/
 │   └── iran-1947-correspondence/
 │       ├── README.md
 │       ├── report.md
+│       ├── linked-art-report.md
+│       ├── linked-art-example.jsonld
 │       ├── page-type-shapes.ttl
 │       └── iran-1947-correspondence.ttl
 ├── controlled-vocabularies/
@@ -77,6 +81,15 @@ CIDOC-CRM-Persian-Heritage/
 ├── scripts/
 │   ├── README.md
 │   └── rdf_to_markdown_report.py
+├── linked-art/
+│   ├── examples/
+│   │   ├── README.md
+│   │   ├── 01-persian-manuscript-page.jsonld
+│   │   ├── 02-persian-seal-impression.jsonld
+│   │   ├── 03-person-sven-hedin.jsonld
+│   │   ├── 04-place-tabas.jsonld
+│   │   ├── 05-telegram-561.jsonld
+│   │   └── 06-qajar-photograph-set.jsonld
 ├── queries/
 │   ├── sven-hedin-report/
 │   ├── tuyek-seals-report/
@@ -154,6 +167,7 @@ Please open an issue or pull request. When adding examples, prefer small, comple
 - [Linked Art textual documents](https://linked.art/model/document/)
 - [Linked Art collections and sets](https://linked.art/model/collection/)
 - [Linked Art specification and examples repository](https://github.com/linked-art/linked.art)
+- [Linked Art examples for Persian heritage](linked-art/examples/README.md) — illustrative JSON-LD records for a manuscript, seal, person, place, telegram, and set
 - [CIDOC CRM periodic table](https://remogrillo.github.io/cidoc-crm_periodic_table/?code=E1)
 - [OntoME CIDOC CRM version 7.1.3](https://ontome.net/namespace/188)
 - [Linked Art](https://linked.art/model/)

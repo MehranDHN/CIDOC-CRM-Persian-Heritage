@@ -515,3 +515,6 @@ The SPARQL sequence is listed at the top of the generated report and stored in [
 ## Modelling status
 
 This is a teaching model, not a complete biography or a definitive reconstruction of Hedin's travels. The `example.org` namespace in the Turtle and shared vocabulary is a placeholder and must be replaced with a project-controlled persistent namespace before publication. The next enrichment pass should resolve `1026.54`, keep source-specific rights on the six Rabat-gur IA items (CC BY-NC-ND 4.0) distinct from Carlotta and from the register scan, replace the Tabas IIIF placeholders once Manifests exist, corroborate the KML routes, and add sourced bibliographic records for *Through Asia*.
+
+## WikiData Search, JSON Reult
+[Sample Search](https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Sven%20Hedin&language=en&format=json)

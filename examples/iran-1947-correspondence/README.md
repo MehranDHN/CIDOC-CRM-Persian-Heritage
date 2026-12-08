@@ -15,6 +15,12 @@ user-supplied OCR for one telegram. The
 [Canvas type shapes](page-type-shapes.ttl) constrain page classification to
 the six requested values.
 
+The [Linked Art comparison](linked-art-report.md) maps the case study's
+Manifest, Canvas Set, archival file, document, and event patterns to Linked
+Art, with a representative [JSON-LD example](linked-art-example.jsonld).
+It also contrasts this 702-Canvas Manifest with the TÜYEK source Collection
+of 3,600 Manifests.
+
 ## What the Manifest establishes
 
 - IIIF Presentation API 2.0; one sequence; 702 Canvas resources, each with

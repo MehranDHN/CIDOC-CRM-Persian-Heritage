@@ -1,0 +1,127 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "@graph": [
+    {
+      "id": "https://example.org/cidoc_crm_persian_heritage/entity/iran_1947_correspondence/qdl_canvas_view_set",
+      "type": "Set",
+      "_label": "QDL Canvas views for Ext 5000/47/1",
+      "identified_by": [
+        {
+          "type": "Name",
+          "content": "QDL Canvas views for Ext 5000/47/1"
+        }
+      ],
+      "referred_to_by": [
+        {
+          "type": "LinguisticObject",
+          "content": "Exchange grouping for the 702 Canvas resources supplied by the QDL IIIF Manifest. The Manifest and its table-of-contents Range remain separate IIIF resources; this Set does not reconstruct the two absent sequence positions or replace IIIF ordering."
+        }
+      ]
+    },
+    {
+      "id": "https://example.org/cidoc_crm_persian_heritage/entity/iran_1947_correspondence/manifest",
+      "type": "DigitalObject",
+      "_label": "Ext 5000/47/1: Persian situation, miscellaneous reports",
+      "access_point": [
+        {
+          "id": "https://www.qdl.qa/en/iiif/81055/vdc_100000000517.0x00020c/manifest",
+          "type": "DigitalObject"
+        }
+      ]
+    },
+    {
+      "id": "https://example.org/cidoc_crm_persian_heritage/entity/iran_1947_correspondence/manifest_range",
+      "type": "DigitalObject",
+      "_label": "IIIF table-of-contents Range for Ext 5000/47/1",
+      "access_point": [
+        {
+          "id": "https://www.qdl.qa/en/archive/81055/vdc_100000000517.0x00020c-table-of-content",
+          "type": "DigitalObject"
+        }
+      ]
+    },
+    {
+      "id": "https://example.org/cidoc_crm_persian_heritage/entity/iran_1947_correspondence/canvas_000577",
+      "type": "DigitalObject",
+      "_label": "Ext 5000/47/1 [288r] (579/704), Canvas array position 577",
+      "classified_as": [
+        {
+          "id": "https://example.org/cidoc_crm_persian_heritage/entity/iran_1947_correspondence/telegrams_type",
+          "type": "Type",
+          "_label": "Telegrams"
+        }
+      ],
+      "identified_by": [
+        {
+          "type": "Identifier",
+          "content": "577",
+          "classified_as": [
+            {
+              "id": "https://example.org/cidoc_crm_persian_heritage/type/manifest_array_position",
+              "type": "Type",
+              "_label": "Manifest array position"
+            }
+          ]
+        },
+        {
+          "type": "Identifier",
+          "content": "579/704",
+          "classified_as": [
+            {
+              "id": "https://example.org/cidoc-crm_persian_heritage/type/source_sequence_label",
+              "type": "Type",
+              "_label": "Source sequence label"
+            }
+          ]
+        },
+        {
+          "type": "Identifier",
+          "content": "288r",
+          "classified_as": [
+            {
+              "id": "https://example.org/cidoc-crm_persian_heritage/type/folio_locator",
+              "type": "Type",
+              "_label": "Folio locator"
+            }
+          ]
+        },
+        {
+          "type": "Identifier",
+          "content": "000577",
+          "classified_as": [
+            {
+              "id": "http://vocab.getty.edu/aat/300456575",
+              "type": "Type",
+              "_label": "Sort Value"
+            }
+          ],
+          "assigned_by": [
+            {
+              "type": "AttributeAssignment",
+              "influenced_by": [
+                {
+                  "id": "https://example.org/cidoc_crm_persian_heritage/entity/iran_1947_correspondence/qdl_canvas_view_set",
+                  "type": "Set",
+                  "_label": "QDL Canvas views for Ext 5000/47/1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "access_point": [
+        {
+          "id": "https://iiif.qdl.qa/iiif/images/81055/vdc_100000000517.0x00020c/IOR_L_PS_12_1223_0579.jp2/full/1200,/0/default.jpg",
+          "type": "DigitalObject"
+        }
+      ],
+      "member_of": [
+        {
+          "id": "https://example.org/cidoc_crm_persian_heritage/entity/iran_1947_correspondence/qdl_canvas_view_set",
+          "type": "Set",
+          "_label": "QDL Canvas views for Ext 5000/47/1"
+        }
+      ]
+    }
+  ]
+}
