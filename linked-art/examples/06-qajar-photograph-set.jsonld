@@ -1,0 +1,70 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://example.org/set/qajar-photographs-sevruguin",
+  "type": "Set",
+  "_label": "Qajar photographic portraits from the Antoin Sevruguin collection",
+  "classified_as": [
+    {
+      "id": "http://vocab.getty.edu/aat/300025976",
+      "type": "Type",
+      "_label": "Collection"
+    }
+  ],
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "Qajar photographic portraits, Sevruguin collection"
+    }
+  ],
+  "referred_to_by": [
+    {
+      "type": "LinguisticObject",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435416",
+          "type": "Type",
+          "_label": "Description"
+        }
+      ],
+      "content": "A conceptual set of Qajar-era photographic portraits attributed to or associated with the studio of Antoin Sevruguin. Membership in this set does not imply physical co-location or common ownership."
+    }
+  ],
+  "created_by": {
+    "type": "Creation",
+    "_label": "Creation of the Qajar portraits set",
+    "timespan": {
+      "type": "TimeSpan",
+      "begin_of_the_begin": "2026-01-01T00:00:00Z",
+      "end_of_the_end": "2026-12-31T23:59:59Z"
+    }
+  },
+  "members_exemplified_by": [
+    {
+      "type": "HumanMadeObject",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300033618",
+          "type": "Type",
+          "_label": "Painting"
+        }
+      ],
+      "produced_by": {
+        "type": "Production",
+        "carried_out_by": [
+          {
+            "id": "https://example.org/person/antoine-sevruguin",
+            "type": "Person",
+            "_label": "Antoin Sevruguin"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://example.org/object/persian-manuscript-page-001",
+  "type": "HumanMadeObject",
+  "_label": "Folio from the Shahnameh, 16th century",
+  "classified_as": [
+    {
+      "id": "http://vocab.getty.edu/aat/300028051",
+      "type": "Type",
+      "_label": "Book"
+    },
+    {
+      "id": "http://vocab.getty.edu/aat/300135313",
+      "type": "Type",
+      "_label": "Manuscript (visual works)"
+    }
+  ],
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "Shahnameh folio, 16th century"
+    },
+    {
+      "type": "Identifier",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435704",
+          "type": "Type",
+          "_label": "System-Assigned Number"
+        }
+      ],
+      "content": "MS-PERS-001"
+    },
+    {
+      "type": "Identifier",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404653",
+          "type": "Type",
+          "_label": "Shelfmark"
+        }
+      ],
+      "content": "Persian MS 42, folio 17r"
+    }
+  ],
+  "produced_by": {
+    "type": "Production",
+    "_label": "Production of Shahnameh folio",
+    "carried_out_by": [
+      {
+        "id": "https://example.org/person/anonymous-safavid-scribe",
+        "type": "Person",
+        "_label": "Anonymous Safavid scribe"
+      }
+    ],
+    "timespan": {
+      "type": "TimeSpan",
+      "begin_of_the_begin": "1500-01-01T00:00:00Z",
+      "end_of_the_end": "1599-12-31T23:59:59Z"
+    },
+    "took_place_at": [
+      {
+        "id": "http://vocab.getty.edu/tgn/7007391",
+        "type": "Place",
+        "_label": "Isfahan"
+      }
+    ]
+  },
+  "carries": [
+    {
+      "id": "https://example.org/text/shahnameh-folio-001-text",
+      "type": "LinguisticObject",
+      "_label": "Text of Shahnameh folio 001",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300060417",
+          "type": "Type",
+          "_label": "Monograph"
+        }
+      ],
+      "content": "Transcribed Persian text from the Shahnameh folio goes here.",
+      "language": [
+        {
+          "id": "http://vocab.getty.edu/aat/300388366",
+          "type": "Language",
+          "_label": "Persian",
+          "notation": "fa"
+        }
+      ]
+    }
+  ],
+  "current_location": {
+    "id": "https://example.org/place/example-library",
+    "type": "Place",
+    "_label": "Example Library, Tehran"
+  }
+}

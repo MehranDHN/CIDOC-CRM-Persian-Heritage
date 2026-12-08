@@ -1,0 +1,78 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://example.org/object/persian-seal-impression-001",
+  "type": "HumanMadeObject",
+  "_label": "Candidate seal impression on manuscript folio",
+  "classified_as": [
+    {
+      "id": "http://vocab.getty.edu/aat/300410584",
+      "type": "Type",
+      "_label": "Seal (object)"
+    },
+    {
+      "id": "http://vocab.getty.edu/aat/300185873",
+      "type": "Type",
+      "_label": "Circular"
+    }
+  ],
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "Candidate seal impression documented by yekmu1281"
+    },
+    {
+      "type": "Identifier",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435704",
+          "type": "Type",
+          "_label": "System-Assigned Number"
+        }
+      ],
+      "content": "yekmu1281"
+    }
+  ],
+  "produced_by": {
+    "type": "Production",
+    "_label": "Application of seal impression",
+    "carried_out_by": [
+      {
+        "id": "https://example.org/person/seal-owner-unknown",
+        "type": "Person",
+        "_label": "Seal owner, identity not established"
+      }
+    ],
+    "timespan": {
+      "type": "TimeSpan",
+      "begin_of_the_begin": "1900-01-01T00:00:00Z",
+      "end_of_the_end": "1930-12-31T23:59:59Z"
+    }
+  },
+  "referred_to_by": [
+    {
+      "type": "LinguisticObject",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435416",
+          "type": "Type",
+          "_label": "Description"
+        }
+      ],
+      "content": "Candidate physical seal impression, based on the source record and its separate seal and manuscript-page images; confirm with cataloguers. The seal may be an impression rather than a surviving matrix; this distinction requires curator review."
+    }
+  ],
+  "equivalent": [
+    {
+      "id": "https://muhur.yek.gov.tr/iiif/muhur/yekmu1281/manifest.json",
+      "type": "DigitalObject",
+      "_label": "TÜYEK Seal Database record yekmu1281 IIIF Manifest"
+    }
+  ]
+}

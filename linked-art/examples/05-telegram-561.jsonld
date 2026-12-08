@@ -1,0 +1,96 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://example.org/object/telegram-561",
+  "type": "HumanMadeObject",
+  "_label": "Telegram No. 561",
+  "classified_as": [
+    {
+      "id": "http://vocab.getty.edu/aat/300028051",
+      "type": "Type",
+      "_label": "Telegram"
+    }
+  ],
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "Telegram No. 561"
+    },
+    {
+      "type": "Identifier",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435704",
+          "type": "Type",
+          "_label": "System-Assigned Number"
+        }
+      ],
+      "content": "561"
+    }
+  ],
+  "carries": [
+    {
+      "id": "https://example.org/text/telegram-561-transcription",
+      "type": "LinguisticObject",
+      "_label": "Transcription of Telegram No. 561",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300028051",
+          "type": "Type",
+          "_label": "Telegram"
+        }
+      ],
+      "content": "OCR transcription of the telegram body goes here, preserving source wording including apparent recognition errors.",
+      "language": [
+        {
+          "id": "http://vocab.getty.edu/aat/300388277",
+          "type": "Language",
+          "_label": "English",
+          "notation": "en"
+        }
+      ]
+    }
+  ],
+  "produced_by": {
+    "type": "Production",
+    "_label": "Dispatch of Telegram No. 561",
+    "carried_out_by": [
+      {
+        "id": "https://example.org/person/john-le-rougetel",
+        "type": "Person",
+        "_label": "John Le Rougetel"
+      }
+    ]
+  },
+  "about": [
+    {
+      "id": "https://example.org/event/reported-permission-0579",
+      "type": "Event",
+      "_label": "Reported permission to leave prison",
+      "timespan": {
+        "type": "TimeSpan",
+        "begin_of_the_begin": "1947-03-18T00:00:00Z",
+        "end_of_the_end": "1947-03-18T23:59:59Z"
+      }
+    }
+  ],
+  "referred_to_by": [
+    {
+      "type": "LinguisticObject",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435416",
+          "type": "Type",
+          "_label": "Description"
+        }
+      ],
+      "content": "Telegram reporting that Seyed Zia was permitted to leave prison and go to his house on 18 March 1947. The permitting authority and place are not stated in the source and are not asserted here."
+    }
+  ]
+}
