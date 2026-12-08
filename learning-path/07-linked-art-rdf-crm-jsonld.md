@@ -187,6 +187,26 @@ Here is a minimal Linked Art record for a Persian manuscript page:
 }
 ```
 
+```mermaid
+flowchart TD
+    classDef object stroke:#1f77b4,fill:#e1f5fe,rx:6px,ry:6px
+    classDef actor stroke:#ff7f0e,fill:#ffe0cc,rx:6px,ry:6px
+    classDef place stroke:#2ca02c,fill:#e8f5e9,rx:6px,ry:6px
+    classDef type stroke:#d62728,fill:#ffebee,rx:6px,ry:6px
+    classDef infoobj stroke:#9467bd,fill:#f3e5f5,rx:6px,ry:6px
+    classDef literal stroke:#7f7f7f,fill:#f5f5f5,rx:6px,ry:6px
+
+    O1["Shahnameh folio<br/>HumanMadeObject"]:::object
+    O1 -->|classified_as| T1["Book<br/>Type"]:::type
+    O1 -->|identified_by| N1["Primary Name<br/>Literal"]:::literal
+    O1 -->|identified_by| I1["System-Assigned Number<br/>MS-PERS-001"]:::literal
+    O1 -->|produced_by| P1["Production<br/>Production"]:::infoobj
+    P1 -->|carried_out_by| A1["Anonymous Safavid scribe<br/>Person"]:::actor
+    P1 -->|timespan| TS1["1500–1599<br/>TimeSpan"]:::literal
+    P1 -->|took_place_at| PL1["Isfahan<br/>Place"]:::place
+    O1 -->|carries| TX1["Text of folio<br/>LinguisticObject"]:::infoobj
+```
+
 Notice the pattern: every entity has an `id`, `type`, and `_label`; relationships point to other entities by their `id`; classifications point to concepts by their `id` and `_label`.
 
 ---
@@ -262,6 +282,23 @@ ex:timespan_001
     ]
   }
 }
+```
+
+```mermaid
+flowchart TD
+    classDef object stroke:#1f77b4,fill:#e1f5fe,rx:6px,ry:6px
+    classDef actor stroke:#ff7f0e,fill:#ffe0cc,rx:6px,ry:6px
+    classDef place stroke:#2ca02c,fill:#e8f5e9,rx:6px,ry:6px
+    classDef type stroke:#d62728,fill:#ffebee,rx:6px,ry:6px
+    classDef infoobj stroke:#9467bd,fill:#f3e5f5,rx:6px,ry:6px
+    classDef literal stroke:#7f7f7f,fill:#f5f5f5,rx:6px,ry:6px
+
+    O2["Shahnameh folio<br/>HumanMadeObject"]:::object
+    O2 -->|classified_as| T2["Book<br/>Type"]:::type
+    O2 -->|produced_by| P2["Production<br/>Production"]:::infoobj
+    P2 -->|carried_out_by| A2["Anonymous Safavid scribe<br/>Person"]:::actor
+    P2 -->|timespan| TS2["1500–1599<br/>TimeSpan"]:::literal
+    P2 -->|took_place_at| PL2["Isfahan<br/>Place"]:::place
 ```
 
 Key differences to notice:
@@ -377,6 +414,22 @@ Here is a minimal Linked Art record for a telegram:
     ]
   }
 }
+```
+
+```mermaid
+flowchart TD
+    classDef object stroke:#1f77b4,fill:#e1f5fe,rx:6px,ry:6px
+    classDef actor stroke:#ff7f0e,fill:#ffe0cc,rx:6px,ry:6px
+    classDef infoobj stroke:#9467bd,fill:#f3e5f5,rx:6px,ry:6px
+    classDef literal stroke:#7f7f7f,fill:#f5f5f5,rx:6px,ry:6px
+    classDef type stroke:#d62728,fill:#ffebee,rx:6px,ry:6px
+
+    O3["Telegram No. 561<br/>HumanMadeObject"]:::object
+    O3 -->|classified_as| T3["Telegram<br/>Type"]:::type
+    O3 -->|carries| TX2["Transcription<br/>LinguisticObject"]:::infoobj
+    TX2 -->|content| C1["OCR text<br/>Literal"]:::literal
+    O3 -->|produced_by| P3["Dispatch<br/>Production"]:::infoobj
+    P3 -->|carried_out_by| A3["John Le Rougetel<br/>Person"]:::actor
 ```
 
 The carrier (the telegram paper) and the content (the transcription) are separate. This lets you cite the image of the page without claiming the image is the paper, and quote the text without claiming the transcription is error-free.
