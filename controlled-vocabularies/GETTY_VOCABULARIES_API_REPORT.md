@@ -278,6 +278,11 @@ An empty `search` array means that this API search found no candidates for that 
 https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q678664&format=json
 ```
 
+```text
+https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Sven%20Hedin&language=en&format=json
+```
+
+
 That entity JSON is not Linked Art JSON-LD. Also distinguish it from Wikidata Query Service output: a SPARQL `SELECT` request with `format=json` returns SPARQL Results JSON (variables and row bindings), while `wbsearchentities` returns ranked entity-search matches.
 
 For Farsi specifically, Wikidata also records the ISO 639-1 code `fa` on the Persian language item. Query by the code rather than searching for the string `fa` in labels:
