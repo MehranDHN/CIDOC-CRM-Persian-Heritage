@@ -13,7 +13,7 @@ Getty's redesigned Vocabularies services are publicly available. The current API
 - Backward-compatible record URIs at `vocab.getty.edu`.
 - Full data downloads in progress, according to the documentation.
 
-For finding a concept by a word or phrase, use SPARQL: the documentation does not describe a separate keyword-search REST endpoint. A SPARQL `SELECT` query returns rows (commonly SPARQL Results JSON); a `CONSTRUCT` query returns an RDF graph that can be serialized as Turtle. To retrieve a known concept record as JSON-LD, request its record URI instead.
+Getty does not document a separate keyword-search REST endpoint. For exact labels, SPARQL can return matching records; Wikidata's `wbsearchentities` API is another discovery option. A SPARQL `SELECT` query returns rows (commonly SPARQL Results JSON); a `CONSTRUCT` query returns an RDF graph that can be serialized as Turtle. To retrieve a known concept record as JSON-LD, request its record URI instead.
 
 ## Services and status
 
@@ -38,50 +38,48 @@ It helps to distinguish the following:
 
 Similarly, a SPARQL `CONSTRUCT` query returns an RDF graph. Request Turtle to serialize that graph as Turtle. The returned graph is defined by the query; it is not automatically the complete record.
 
-## Searching for AAT concepts by keyword
+## Searching for AAT concepts by exact label
 
-Use the SPARQL UI for interactive searches, or send a GET request to the endpoint with a SPARQL query in the `query` parameter. The query below searches Getty AAT labels for the phrase `Persian rugs`:
+Use the SPARQL UI for interactive queries, or send a GET request to the endpoint with a SPARQL query in the `query` parameter. This query looks up the exact English labels and variants `Persian rugs`, `Persian rug`, and `Persian carpet`:
 
 ```sparql
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 
 SELECT DISTINCT ?aat ?label
 WHERE {
-  ?aat crm:P1_is_identified_by ?name .
+  VALUES ?label { "Persian rugs" "Persian rug" "Persian carpet" }
   ?name crm:P190_has_symbolic_content ?label .
-  FILTER(
-    STRSTARTS(STR(?aat), "https://data.getty.edu/vocab/aat/") ||
-    STRSTARTS(STR(?aat), "http://vocab.getty.edu/aat/")
-  )
-  FILTER(CONTAINS(LCASE(STR(?label)), "persian rugs"))
+  ?aat crm:P1_is_identified_by ?name .
+  FILTER(STRSTARTS(STR(?aat), "http://vocab.getty.edu/aat/"))
 }
 LIMIT 25
 ```
 
-The result includes the concept URI and matching term. `CONTAINS` is a case-insensitive substring check here; it is not fuzzy matching, stemming, or a full-text search service. Change the text in the last `FILTER` to try terms such as `"safavid carpets"`, `"kufic"`, or another English term. Labels may be available in multiple languages; the filter above searches their text without restricting language.
+This returns the AAT URI and the exact label that matched. The SPARQL graph uses `http://vocab.getty.edu/...` identifiers, even though the current JSON-LD record API uses `https://data.getty.edu/vocab/...`. `VALUES` is exact matching, not fuzzy or substring search: add spelling variants as separate values, and use the returned AAT ID to fetch the JSON-LD record.
 
-### Sending the keyword query as a URL query string
+### Sending the exact-label query as a URL query string
 
-The endpoint accepts the query in the `query` parameter and the requested result format in `format`. The following PowerShell-friendly `curl.exe` command safely URL-encodes both parameters:
+The endpoint accepts the query in the `query` parameter and the requested result format in `format`. In PowerShell, put the SPARQL in a here-string and URL-encode it before making the request. This avoids native-command quoting problems with the quotes in SPARQL string literals:
 
 ```powershell
-curl.exe --get "https://data.getty.edu/vocab/sparql" `
-  --data-urlencode 'query=PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+$query = @'
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 SELECT DISTINCT ?aat ?label
 WHERE {
-  ?aat crm:P1_is_identified_by ?name .
+  VALUES ?label { "Persian rugs" "Persian rug" "Persian carpet" }
   ?name crm:P190_has_symbolic_content ?label .
-  FILTER(
-    STRSTARTS(STR(?aat), "https://data.getty.edu/vocab/aat/") ||
-    STRSTARTS(STR(?aat), "http://vocab.getty.edu/aat/")
-  )
-  FILTER(CONTAINS(LCASE(STR(?label)), "persian rugs"))
+  ?aat crm:P1_is_identified_by ?name .
+  FILTER(STRSTARTS(STR(?aat), "http://vocab.getty.edu/aat/"))
 }
-LIMIT 25' `
-  --data-urlencode 'format=application/sparql-results+json'
+LIMIT 25
+'@
+$encodedQuery = [uri]::EscapeDataString($query)
+$requestUri = "https://data.getty.edu/vocab/sparql?query=$encodedQuery&format=application%2Fsparql-results%2Bjson"
+$response = Invoke-RestMethod -Uri $requestUri -TimeoutSec 60
+$response | ConvertTo-Json -Depth 10
 ```
 
-This is an HTTP GET request: `--get` puts the encoded parameters into the query string. A browser or HTTP client can use the same endpoint and parameters, provided the SPARQL query is URL-encoded. The SPARQL UI is more convenient for longer queries.
+This sends an HTTP GET request and prints the SPARQL Results JSON response. A browser or HTTP client can use the same endpoint and parameters, provided the query is URL-encoded. The SPARQL UI is more convenient for longer queries.
 
 ## Persian art example: find Persian rugs and retrieve the concept
 
@@ -117,13 +115,13 @@ To serialize the Persian rugs concept's direct triples and its term-label string
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 
 CONSTRUCT {
-  <https://data.getty.edu/vocab/aat/300451764> ?p ?o .
+  <http://vocab.getty.edu/aat/300451764> ?p ?o .
   ?name crm:P190_has_symbolic_content ?label .
 }
 WHERE {
-  <https://data.getty.edu/vocab/aat/300451764> ?p ?o .
+  <http://vocab.getty.edu/aat/300451764> ?p ?o .
   OPTIONAL {
-    <https://data.getty.edu/vocab/aat/300451764>
+    <http://vocab.getty.edu/aat/300451764>
       crm:P1_is_identified_by ?name .
     ?name crm:P190_has_symbolic_content ?label .
   }
@@ -136,13 +134,13 @@ Request Turtle with `format=text/turtle`:
 curl.exe --get "https://data.getty.edu/vocab/sparql" `
   --data-urlencode 'query=PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 CONSTRUCT {
-  <https://data.getty.edu/vocab/aat/300451764> ?p ?o .
+  <http://vocab.getty.edu/aat/300451764> ?p ?o .
   ?name crm:P190_has_symbolic_content ?label .
 }
 WHERE {
-  <https://data.getty.edu/vocab/aat/300451764> ?p ?o .
+  <http://vocab.getty.edu/aat/300451764> ?p ?o .
   OPTIONAL {
-    <https://data.getty.edu/vocab/aat/300451764>
+    <http://vocab.getty.edu/aat/300451764>
       crm:P1_is_identified_by ?name .
     ?name crm:P190_has_symbolic_content ?label .
   }
@@ -150,11 +148,11 @@ WHERE {
   --data-urlencode 'format=text/turtle'
 ```
 
-To save the Turtle result to a file, append `-o persian-rugs.ttl` to the command. The constructed graph above includes direct statements about the concept and label strings it finds. It is an intentionally bounded graph, not necessarily every statement and nested term-detail included in the full JSON-LD record.
+The API's JSON-LD record URI is `https://data.getty.edu/vocab/aat/300451764`, but the SPARQL graph's subject URI is `http://vocab.getty.edu/aat/300451764`. Using the API URI as the `CONSTRUCT` subject returns an empty graph (HTTP 200), because that URI does not occur as a subject in the queried RDF graph. To save the Turtle result to a file, append `-o persian-rugs.ttl` to the command. The constructed graph is intentionally bounded; it is not the complete JSON-LD record.
 
 ## Other Persian culture and art query patterns
 
-The keyword query above searches labels attached to AAT concepts. Use these terms as discovery candidates, not as claims that every phrase has an exact Getty match:
+The exact-label query above searches terms attached to AAT concepts. Use these as candidate labels, not as claims that every phrase has an exact Getty match:
 
 | Candidate label text | Example research angle |
 |---|---|
@@ -165,38 +163,34 @@ The keyword query above searches labels attached to AAT concepts. Use these term
 | `Persian rugs`, `Safavid carpets`, `Kufic` | Existing examples elsewhere in this report |
 | `Isfahan` | Search TGN for the geographic place; AAT is for generic concepts |
 
-For each candidate, replace the final string in the `FILTER` with the phrase to search, for example `"nastaliq"` or `"miniature painting"`. Getty's current record for **caravanserais** is AAT `300007148`; the redesigned record is available at [data.getty.edu/vocab/aat/300007148](https://data.getty.edu/vocab/aat/300007148), and the backward-compatible URI is [vocab.getty.edu/aat/300007148.json](https://vocab.getty.edu/aat/300007148.json). Its preferred term is plural; the singular string `caravanserai` is also a substring of `caravanserais` for the `CONTAINS` query used here, but exact-label and token-based searches may behave differently.
+For each candidate, add exact labels and spelling variants to the query's `VALUES ?label` list, for example `"Nastaliq"` and `"Nasta'liq"`, or `"miniature painting"` and `"Persian miniature"`. Getty's current record for **caravanserais** is AAT `300007148`; the redesigned record is available at [data.getty.edu/vocab/aat/300007148](https://data.getty.edu/vocab/aat/300007148), and the backward-compatible URI is [vocab.getty.edu/aat/300007148.json](https://vocab.getty.edu/aat/300007148.json). Its preferred term is plural, so include the form present in the record when doing exact matching.
 
 ### When an AAT search returns no rows
 
-A successful `SELECT` can return an empty result set (`results.bindings: []`). For example, try a narrow search for the exact phrase `"Persian miniature painting"` using the query above. An empty set means that this query found no AAT label containing that exact contiguous text; it does **not** prove that Getty has no related concept. The endpoint may also be temporarily unavailable or the query may have an error, which is different from a valid empty result.
+A successful `SELECT` can return an empty result set (`results.bindings: []`). For example, replace the `VALUES ?label` list with just `"Persian miniature painting"`. An empty set means that exact label was not found; it does **not** prove that Getty has no related concept. The endpoint may also be temporarily unavailable or the query may have an error, which is different from a valid empty result.
 
 For a valid empty result:
 
 1. Check that the endpoint returned a successful response and that the SPARQL query has no syntax error.
-2. Try likely variants and related terms: `"Persian miniature"`, `"miniature"`, `"manuscript illumination"`, or alternate transliterations such as `"Nasta'liq"` and `"Nastaliq"`.
+2. Try likely exact variants and related terms: `"Persian miniature"`, `"miniature"`, `"manuscript illumination"`, or alternate transliterations such as `"Nasta'liq"` and `"Nastaliq"`.
 3. Check language and vocabulary scope. Searching AAT labels is not a search across TGN places, ULAN people/groups, every language code, or all cultural-heritage sources.
 4. If Getty still has no useful match, use another authority such as Wikidata as a discovery source, then assess its scope, labels, references, and identifiers before deciding whether it suits the catalog.
 
-The Getty SPARQL endpoint timed out during a live check for this report update. The candidate searches above are therefore query examples, not claims about current hit counts; rerun them in the [Getty SPARQL UI](https://data.getty.edu/vocab/sparql-ui) before relying on result counts or absence.
+Broad substring scans over all Getty labels timed out during testing. The exact-label `VALUES` query returned HTTP 200 with three Persian-rug label matches; the exact phrase `"Persian miniature painting"` returned a valid empty result. The [Getty SPARQL UI](https://data.getty.edu/vocab/sparql-ui) is useful for adding and testing candidate label variants.
 
 ## Similar discovery query with Wikidata
 
-Wikidata's Query Service can search both labels and alternate labels using SPARQL. This query searches English and Persian labels for the four example themes. It can return multiple items for broad terms, so inspect each item's description and statements rather than treating a text match as an authority decision:
+Use `wbsearchentities` above for broad keyword discovery; broad Wikidata label scans can also time out. Once candidate IDs are known, this bounded Query Service example retrieves English labels and descriptions for the four verified candidate records:
 
 ```sparql
+PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
 PREFIX bd: <http://www.bigdata.com/rdf#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX schema: <http://schema.org/>
 
-SELECT DISTINCT ?term ?item ?matchedLabel ?itemLabel ?description
+SELECT ?item ?itemLabel ?description
 WHERE {
-  VALUES ?term { "nastaliq" "miniature" "farsi" "caravanserai" }
-  ?item (rdfs:label|skos:altLabel) ?matchedLabel .
-  FILTER(LANG(?matchedLabel) IN ("en", "fa"))
-  FILTER(CONTAINS(LCASE(STR(?matchedLabel)), ?term))
+  VALUES ?item { wd:Q1133121 wd:Q678664 wd:Q9168 wd:Q186347 }
   OPTIONAL {
     ?item schema:description ?description .
     FILTER(LANG(?description) = "en")
@@ -208,7 +202,7 @@ WHERE {
 LIMIT 100
 ```
 
-Run it in the [Wikidata Query Service](https://query.wikidata.org/). This is still a literal substring search, not fuzzy matching. It searches Wikidata labels and aliases, which differ from Getty's AAT label data; results should not be assumed equivalent or interchangeable. Useful starting records found in Wikidata include [Nastaʿlīq (Q1133121)](https://www.wikidata.org/wiki/Q1133121), [Persian miniature (Q678664)](https://www.wikidata.org/wiki/Q678664), [Persian language (Q9168)](https://www.wikidata.org/wiki/Q9168), and [caravanserai (Q186347)](https://www.wikidata.org/wiki/Q186347). The caravanserai record cites Getty AAT `300007148`. Wikidata's Query Service is also migrating its backend; check the current [migration guidance](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update) if an endpoint or query feature changes.
+Run it in the [Wikidata Query Service](https://query.wikidata.org/). It returns four rows when those candidate records are present, including their English descriptions. This is a bounded record lookup, not text reconciliation; the earlier `wbsearchentities` endpoint handles that discovery step. Inspect each item's statements before treating a result as an authority match. The caravanserai record cites Getty AAT `300007148`. Wikidata's Query Service is also migrating its backend; check the current [migration guidance](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update) if an endpoint or query feature changes.
 
 ### Wikidata entity search API: JSON results
 
@@ -312,7 +306,7 @@ PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 
 SELECT ?label
 WHERE {
-  <https://data.getty.edu/vocab/aat/300194434>
+  <http://vocab.getty.edu/aat/300194434>
     crm:P1_is_identified_by ?name .
   ?name crm:P190_has_symbolic_content ?label .
 }
@@ -399,14 +393,10 @@ def search_getty(term, vocabulary):
     query = f"""
         PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
         SELECT DISTINCT ?entity ?label WHERE {{
-          ?entity crm:P1_is_identified_by ?name .
+          VALUES ?label {{ {literal} }}
           ?name crm:P190_has_symbolic_content ?label .
-          FILTER(
-            STRSTARTS(STR(?entity), "https://data.getty.edu/vocab/{vocabulary}/") ||
-            STRSTARTS(STR(?entity), "https://vocab.getty.edu/{vocabulary}/") ||
-            STRSTARTS(STR(?entity), "http://vocab.getty.edu/{vocabulary}/")
-          )
-          FILTER(CONTAINS(LCASE(STR(?label)), LCASE({literal})))
+          ?entity crm:P1_is_identified_by ?name .
+          FILTER(STRSTARTS(STR(?entity), "http://vocab.getty.edu/{vocabulary}/"))
         }}
         LIMIT 10
     """
@@ -494,7 +484,7 @@ Each printed line is a JSON record suitable for a review queue or conversion to 
 ## Recommendations and caveats
 
 - **Use the SPARQL UI first** to iterate on query syntax, then automate with GET requests and URL-encoded parameters.
-- **Use keyword SPARQL for discovery** and the record URI for full JSON-LD retrieval after selecting a concept.
+- **Use exact-label SPARQL lookups for Getty** and Wikidata's `wbsearchentities` for keyword discovery; use a record URI for full JSON-LD retrieval after selecting a concept.
 - **Use `SELECT` for result rows and `CONSTRUCT` for RDF graphs.** Do not expect a `SELECT` response to be a complete concept record.
 - **Use AAT, TGN, and ULAN for their respective entities.** AAT represents generic concepts; TGN places; ULAN people and groups. For Isfahan as a place, search TGN rather than restricting the query to AAT.
 - **Use AAT URIs as identifiers, not labels alone**, in catalog data. Getty recommends citing the URI and acknowledging the vocabulary.
