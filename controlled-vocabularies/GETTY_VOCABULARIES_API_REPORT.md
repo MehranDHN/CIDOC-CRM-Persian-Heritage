@@ -210,6 +210,76 @@ LIMIT 100
 
 Run it in the [Wikidata Query Service](https://query.wikidata.org/). This is still a literal substring search, not fuzzy matching. It searches Wikidata labels and aliases, which differ from Getty's AAT label data; results should not be assumed equivalent or interchangeable. Useful starting records found in Wikidata include [Nastaʿlīq (Q1133121)](https://www.wikidata.org/wiki/Q1133121), [Persian miniature (Q678664)](https://www.wikidata.org/wiki/Q678664), [Persian language (Q9168)](https://www.wikidata.org/wiki/Q9168), and [caravanserai (Q186347)](https://www.wikidata.org/wiki/Q186347). The caravanserai record cites Getty AAT `300007148`. Wikidata's Query Service is also migrating its backend; check the current [migration guidance](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update) if an endpoint or query feature changes.
 
+### Wikidata entity search API: JSON results
+
+For a simpler keyword lookup, Wikidata also exposes the MediaWiki `wbsearchentities` API. Unlike the SPARQL query above, this is a search endpoint: it returns a ranked list of likely entities as JSON, including each entity ID, label, description, and match details. It is useful for interactive lookup, but a text match is only a candidate, not an authority decision.
+
+For example, search for Persian miniature terminology from PowerShell:
+
+```powershell
+curl.exe --get "https://www.wikidata.org/w/api.php" `
+  --data-urlencode "action=wbsearchentities" `
+  --data-urlencode "search=Persian miniature" `
+  --data-urlencode "language=en" `
+  --data-urlencode "uselang=en" `
+  --data-urlencode "format=json"
+```
+
+`language=en` controls the language used to select matching entities; `uselang=en` requests English labels and descriptions in the response.
+
+An abbreviated response for that query looks like:
+
+```json
+{
+  "searchinfo": {
+    "search": "Persian miniature"
+  },
+  "search": [
+    {
+      "id": "Q678664",
+      "concepturi": "http://www.wikidata.org/entity/Q678664",
+      "label": "Persian miniature",
+      "description": "small Persian painting on paper",
+      "match": {
+        "type": "label",
+        "language": "en",
+        "text": "Persian miniature"
+      }
+    }
+  ],
+  "success": 1
+}
+```
+
+The API's search results for the other candidate terms also provide useful starting points:
+
+| `search` value | Example result | Match note |
+|---|---|---|
+| `Nastaliq` | [Nastaʿlīq (Q1133121)](https://www.wikidata.org/wiki/Q1133121) | Result label uses a diacritic; inspect the description and item statements |
+| `Persian miniature` | [Persian miniature (Q678664)](https://www.wikidata.org/wiki/Q678664) | Described as a small Persian painting on paper |
+| `Farsi language` | [Persian language (Q9168)](https://www.wikidata.org/wiki/Q9168) | The search matched the English alias “Farsi language” |
+| `Caravanserai` | [caravanserai (Q186347)](https://www.wikidata.org/wiki/Q186347) | A generic type of roadside inn; Getty AAT alignment is recorded on the item |
+
+This endpoint can also return an empty list. For example, the English search `Persian miniature painting` returned:
+
+```json
+{
+  "searchinfo": {
+    "search": "Persian miniature painting"
+  },
+  "search": [],
+  "success": 1
+}
+```
+
+An empty `search` array means that this API search found no candidates for that wording and language; it does not prove that the concept is absent from Wikidata. Try alternate labels such as `Persian miniature`, then inspect and verify a candidate's item page. Once an ID is selected, retrieve the entity's full Wikibase JSON with:
+
+```text
+https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q678664&format=json
+```
+
+That entity JSON is not Linked Art JSON-LD. Also distinguish it from Wikidata Query Service output: a SPARQL `SELECT` request with `format=json` returns SPARQL Results JSON (variables and row bindings), while `wbsearchentities` returns ranked entity-search matches.
+
 For Farsi specifically, Wikidata also records the ISO 639-1 code `fa` on the Persian language item. Query by the code rather than searching for the string `fa` in labels:
 
 ```sparql
@@ -285,6 +355,137 @@ https://vocab.getty.edu/aat/300451764.json
 
 Use the SPARQL `format` parameter to select SPARQL result serialization, and record URI content negotiation (or `.json`) to select a record representation. These are related but distinct interfaces.
 
+## A small Python reconciliation pipeline
+
+A lightweight OpenRefine-like workflow can accept a list of source terms, search Getty's AAT, TGN, and ULAN through SPARQL, and search Wikidata with `wbsearchentities`. Normalize the different response shapes into candidate records, but keep the source and original match details so a curator can compare them:
+
+1. Read each term with optional context such as entity kind, source language, and collection.
+2. Query the relevant Getty vocabularies and Wikidata; use bounded results and a timeout.
+3. Normalize each hit to a common structure (`source`, `uri`, `label`, `description`, and `matched term`); preserve a search rank only when the service supplies one.
+4. Present candidates for human review. Save an accepted URI and label only after review; keep the original string and record the selected vocabulary and review decision.
+
+This standard-library example shows the main request and normalization steps. It deliberately does not calculate a confidence score: service ranking and string similarity are not evidence that two cultural concepts are equivalent.
+
+```python
+import json
+from urllib.error import URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+GETTY = "https://data.getty.edu/vocab/sparql"
+WIKIDATA = "https://www.wikidata.org/w/api.php"
+VOCABULARIES = ("aat", "tgn", "ulan")
+USER_AGENT = "HeritageReconciliation/0.1 (replace-with-project-contact)"
+
+
+def get_json(endpoint, params):
+    request = Request(
+        endpoint + "?" + urlencode(params),
+        headers={"User-Agent": USER_AGENT},
+    )
+    with urlopen(request, timeout=20) as response:
+        return json.load(response)
+
+
+def search_getty(term, vocabulary):
+    if vocabulary not in VOCABULARIES:
+        raise ValueError("Unsupported Getty vocabulary")
+    literal = json.dumps(term)
+    query = f"""
+        PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+        SELECT DISTINCT ?entity ?label WHERE {{
+          ?entity crm:P1_is_identified_by ?name .
+          ?name crm:P190_has_symbolic_content ?label .
+          FILTER(
+            STRSTARTS(STR(?entity), "https://data.getty.edu/vocab/{vocabulary}/") ||
+            STRSTARTS(STR(?entity), "https://vocab.getty.edu/{vocabulary}/") ||
+            STRSTARTS(STR(?entity), "http://vocab.getty.edu/{vocabulary}/")
+          )
+          FILTER(CONTAINS(LCASE(STR(?label)), LCASE({literal})))
+        }}
+        LIMIT 10
+    """
+    data = get_json(GETTY, {
+        "query": query,
+        "format": "application/sparql-results+json",
+    })
+    bindings = data.get("results", {}).get("bindings")
+    if bindings is None:
+        raise ValueError("Unexpected Getty SPARQL response")
+    return [
+        {
+            "source": "Getty " + vocabulary.upper(),
+            "uri": row["entity"]["value"],
+            "label": row["label"]["value"],
+            "description": None,
+            "matched_term": row["label"]["value"],
+        }
+        for row in bindings
+    ]
+
+
+def search_wikidata(term):
+    data = get_json(WIKIDATA, {
+        "action": "wbsearchentities",
+        "search": term,
+        "language": "en",
+        "uselang": "en",
+        "format": "json",
+    })
+    hits = data.get("search")
+    if hits is None:
+        raise ValueError("Unexpected Wikidata search response")
+    return [
+        {
+            "source": "Wikidata",
+            "id": hit["id"],
+            "uri": hit.get("concepturi"),
+            "label": hit.get("label"),
+            "description": hit.get("description"),
+            "matched_term": (hit.get("match") or {}).get("text"),
+            "rank": rank,
+        }
+        for rank, hit in enumerate(hits, 1)
+    ]
+
+
+def reconcile(term):
+    candidates, errors, successful_searches = [], [], 0
+    for vocabulary in VOCABULARIES:
+        try:
+            found = search_getty(term, vocabulary)
+            successful_searches += 1
+            candidates.extend(found)
+        except (URLError, TimeoutError, json.JSONDecodeError, ValueError) as exc:
+            errors.append({"source": "Getty " + vocabulary.upper(), "error": str(exc)})
+    try:
+        found = search_wikidata(term)
+        successful_searches += 1
+        candidates.extend(found)
+    except (URLError, TimeoutError, json.JSONDecodeError, ValueError) as exc:
+        errors.append({"source": "Wikidata", "error": str(exc)})
+
+    status = (
+        "partial" if errors and successful_searches else
+        "error" if errors else
+        "candidates" if candidates else
+        "no_match"
+    )
+    return {
+        "input": term,
+        "status": status,
+        "candidates": candidates,
+        "errors": errors,
+    }
+
+
+if __name__ == "__main__":
+    for term in ("Nastaliq", "Persian miniature", "Farsi language", "Caravanserai"):
+        print(json.dumps(reconcile(term), ensure_ascii=False))
+```
+
+Each printed line is a JSON record suitable for a review queue or conversion to CSV. `no_match` means all queried services responded successfully but returned no candidates; `error` means no source completed successfully; `partial` records a mixture of successful queries and failures. In a production tool, add caching, polite request pacing, retry/backoff for transient failures, a configurable result limit, and input language/context. Use exact identifiers for later record retrieval, and let a reviewer accept or reject a candidate; do not silently replace source terms based only on similar labels.
+
 ## Recommendations and caveats
 
 - **Use the SPARQL UI first** to iterate on query syntax, then automate with GET requests and URL-encoded parameters.
@@ -309,3 +510,5 @@ Use the SPARQL `format` parameter to select SPARQL result serialization, and rec
 - [Wikidata Query Service](https://query.wikidata.org/)
 - [Wikidata SPARQL query service help](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service)
 - [Wikidata Query Service backend migration](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update)
+- [Wikidata `wbsearchentities` API](https://www.wikidata.org/w/api.php?action=help&modules=wbsearchentities)
+- [Wikidata `wbgetentities` API](https://www.wikidata.org/w/api.php?action=help&modules=wbgetentities)
