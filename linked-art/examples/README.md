@@ -1,10 +1,10 @@
 # Linked Art examples for Persian heritage
 
-This directory contains illustrative Linked Art JSON-LD records for Persian cultural-heritage resources. Each example is a teaching sketch that follows the Linked Art Model 1.0 patterns described in [chapter 07](../learning-path/07-linked-art-rdf-crm-jsonld.md).
+This directory contains illustrative Linked Art JSON-LD records for Persian cultural-heritage resources. Each example is a teaching sketch that follows the Linked Art Model 1.0 patterns described in [chapter 07](../../learning-path/07-linked-art-rdf-crm-jsonld.md).
 
 These examples use the provisional `example.org` namespace. Replace it with a project-controlled namespace before publication.
 
-For a Persian-focused introduction to Linked Art's basic modeling patterns, see [Basic Patterns through Persian art examples](model/basic_pattern.md).
+Start with the [Persian Linked Art model index](model/README.md) to find topics and examples. [How to read the guides](model/how-to-read.md) explains the intended audience, reading paths, and JSON-LD/Mermaid conventions. The progressive [Basic Patterns through Persian art examples](model/basic_pattern.md) guide develops a Hafiz Folio record step by step.
 
 ## Files
 

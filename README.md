@@ -41,7 +41,7 @@ The materials are organised as a progressive path. Start here:
 
 Each section can be read independently, but they are designed to be followed in order. The [Sven Hedin case study](examples/sven-hedin/README.md) applies Event, Time, Place, and Actor: Hedin is one endurant; birth, expeditions, and productions are perdurants that change his state. The second worked example, the [TÜYEK Seal Database case study](examples/tuyek-seals/README.md), uses a curated set of 40 records to distinguish a seal impression on a manuscript leaf from the page and from their IIIF images. Its [generated report](examples/tuyek-seals/report.md) demonstrates another human-readable projection of the RDF graph. The third, the [QDL Aitchison Album case study](examples/aitchison-album/README.md), models 17 photographic Canvases, their album and leaf context, image subjects, and cautious compiler attribution. The fourth, [Iran 1947 correspondence](examples/iran-1947-correspondence/README.md), models the QDL file's 702 supplied Canvases, controlled page typing, and a telegram transcription/event example prepared for further human enrichment. Its [Linked Art comparison](examples/iran-1947-correspondence/linked-art-report.md) contrasts the 702-Canvas QDL Manifest with the TÜYEK source Collection of 3,600 Manifests.
 
-The [Linked Art examples directory](linked-art/examples/README.md) provides six illustrative JSON-LD records for Persian heritage — a manuscript page, a seal impression, a person, a place, a telegram, and a set of photographs — each with notes on the CRM mapping decisions. These are teaching sketches using the provisional `example.org` namespace; replace it with a project-controlled namespace before publication.
+The [Linked Art examples directory](linked-art/examples/README.md) provides six illustrative JSON-LD records for Persian heritage — a manuscript page, a seal impression, a person, a place, a telegram, and a set of photographs — each with notes on the CRM mapping decisions. The [Persian Linked Art model index](linked-art/examples/model/README.md) organizes the topic guides; its [How to Read article](linked-art/examples/model/how-to-read.md) explains how to use them, the [Objects guide](linked-art/examples/model/objects.md) maps the source chapter to Persian examples, and the progressive [Hafiz Folio guide](linked-art/examples/model/basic_pattern.md) develops a single record step by step. These are teaching sketches using the provisional `example.org` namespace; replace it with a project-controlled namespace before publication.
 
 ## Repository Structure
 
@@ -89,7 +89,12 @@ CIDOC-CRM-Persian-Heritage/
 │   │   ├── 03-person-sven-hedin.jsonld
 │   │   ├── 04-place-tabas.jsonld
 │   │   ├── 05-telegram-561.jsonld
-│   │   └── 06-qajar-photograph-set.jsonld
+│   │   ├── 06-qajar-photograph-set.jsonld
+│   │   └── model/
+│   │       ├── README.md
+│   │       ├── how-to-read.md
+│   │       ├── objects.md
+│   │       └── basic_pattern.md
 ├── queries/
 │   ├── sven-hedin-report/
 │   ├── tuyek-seals-report/
