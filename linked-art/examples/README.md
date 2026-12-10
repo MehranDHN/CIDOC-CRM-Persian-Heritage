@@ -4,6 +4,8 @@ This directory contains illustrative Linked Art JSON-LD records for Persian cult
 
 These examples use the provisional `example.org` namespace. Replace it with a project-controlled namespace before publication.
 
+For a Persian-focused introduction to Linked Art's basic modeling patterns, see [Basic Patterns through Persian art examples](model/basic_pattern.md).
+
 ## Files
 
 | File | Entity type | What it models |

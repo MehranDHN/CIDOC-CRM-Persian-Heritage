@@ -1,4 +1,4 @@
-# Learn CIDOC CRM with Persian Cultural Heritage
+# Learn CIDOC CRM with Persian Cultural Heritage Examples
 
 **Learning CIDOC CRM through Persian art, architecture, and history**  
 Beginner-friendly visual introductions to entities, events, RDF, CRM, Linked Art, JSON-LD, OWL, SKOS, and linked cultural-heritage data.
